@@ -1,13 +1,30 @@
-# Hemligheter, till exempel API-nycklar till LLM-tjänsten
+# Environment variables and secrets
 .env
-*.env.local
+.env.*
+!.env.example
 
-# Byggresultat
+# Java / Maven
 target/
 build/
+out/
+*.class
 
 # IDE
 .idea/
 *.iml
+*.ipr
+*.iws
 .vscode/
+
+# Frontend / Node.js
+node_modules/
+dist/
+coverage/
+
+# Logs
+*.log
+logs/
+
+# Operating system
 .DS_Store
+Thumbs.db
