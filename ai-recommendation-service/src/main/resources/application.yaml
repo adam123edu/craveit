@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: ai-recommendation-service
+
+server:
+  port: 8081
