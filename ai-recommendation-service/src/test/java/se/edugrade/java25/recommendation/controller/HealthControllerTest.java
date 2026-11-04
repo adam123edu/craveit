@@ -1,7 +1,8 @@
-package se.edugrade.java25.recommendation;
+package se.edugrade.java25.recommendation.controller;
 
 
 import org.junit.jupiter.api.Test;
+import se.edugrade.java25.recommendation.controller.HealthController;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
