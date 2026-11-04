@@ -1,0 +1,65 @@
+name: CraveIT CI
+
+# Run CI on pushes to main, pull requests, or manually
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+# Grant read-only access to repository contents
+permissions:
+  contents: read
+
+jobs:
+
+  # Build and test the Restaurant microservice
+  restaurant-service:
+    name: Restaurant Service - Build & Test
+    runs-on: ubuntu-latest
+
+    steps:
+      # Download the repository code
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      # Install Java 25 and cache Maven dependencies
+      - name: Set up Java 25
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      # Compile the application and run tests
+      - name: Build and test Restaurant Service
+        working-directory: ./restaurant-service
+        run: mvn --batch-mode verify
+
+  # Build and test the AI Recommendation microservice
+  ai-recommendation-service:
+    name: AI Recommendation Service - Build & Test
+    runs-on: ubuntu-latest
+
+    steps:
+      # Download the repository code
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      # Install Java 25 and cache Maven dependencies
+      - name: Set up Java 25
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      # Compile the application and run tests
+      - name: Build and test AI Recommendation Service
+        working-directory: ./ai-recommendation-service
+        run: mvn --batch-mode verify
