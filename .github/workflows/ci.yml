@@ -63,3 +63,37 @@ jobs:
       - name: Build and test AI Recommendation Service
         working-directory: ./ai-recommendation-service
         run: mvn --batch-mode verify
+
+  # Build and lint the React frontend
+  frontend:
+    name: Frontend - Build & Lint
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: ./frontend
+
+    steps:
+      # Download the repository code
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Install Node.js 22 and cache npm dependencies
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      # Install dependencies using the lockfile
+      - name: Install dependencies
+        run: npm ci
+
+      # Check frontend code quality
+      - name: Lint frontend
+        run: npm run lint
+
+      # Compile TypeScript and build the Vite application
+      - name: Build frontend
+        run: npm run build
