@@ -24,4 +24,12 @@ public class HealthControllerTest {
                 .andExpect(jsonPath("$.status").value("UP"))
                 .andExpect(jsonPath("$.code").value(200));
     }
+
+    // Kontrollerar att frontenden på localhost:5173 får läsa svaret från /health (CORS)
+    @Test
+    void healthAllowsFrontendOrigin() throws Exception {
+        mockMvc.perform(get("/health").header("Origin", "http://localhost:5173"))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Access-Control-Allow-Origin", "http://localhost:5173"));
+    }
 }

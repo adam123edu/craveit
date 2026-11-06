@@ -1,0 +1,226 @@
+/* Färger och typsnitt för hela sidan */
+:root {
+  --bg: #fff8f0;
+  --surface: #ffffff;
+  --text: #2b2118;
+  --muted: #6f6257;
+  --border: #f0e2d3;
+  --accent: #e8492e;
+  --accent-2: #ff9f1c;
+  --up: #22a55a;
+  --down: #d93636;
+  --checking: #a59a90;
+
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* Mörkt läge när datorn står i mörkt läge */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1612;
+    --surface: #2a221c;
+    --text: #f6ece2;
+    --muted: #b8a999;
+    --border: #3d322a;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background:
+          radial-gradient(circle at 15% 20%, rgba(255, 159, 28, 0.18), transparent 40%),
+          radial-gradient(circle at 85% 85%, rgba(232, 73, 46, 0.15), transparent 45%),
+          var(--bg);
+}
+
+#root {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Översta raden: logga till vänster, statusbrickor till höger */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem clamp(1rem, 4vw, 3rem);
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.logo-accent {
+  color: var(--accent);
+}
+
+/* Statusbrickorna för mikrotjänsterna */
+.health {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.health-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.85rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.health-name {
+  font-weight: 600;
+}
+
+.health-text {
+  color: var(--muted);
+}
+
+.dot {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: var(--checking);
+}
+
+.health-item.checking .dot {
+  animation: blink 1s ease-in-out infinite;
+}
+
+.health-item.up .dot {
+  background: var(--up);
+  animation: pulse 2s infinite;
+}
+
+.health-item.down .dot {
+  background: var(--down);
+}
+
+/* Mitten av sidan med slogan och maträtter */
+.hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem clamp(1rem, 4vw, 3rem);
+  text-align: center;
+}
+
+.badge {
+  margin: 0 0 1.25rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+h1 {
+  max-width: 22ch;
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 4rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+h1 em {
+  font-style: normal;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lead {
+  max-width: 36rem;
+  margin: 1.25rem 0 0;
+  color: var(--muted);
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  line-height: 1.6;
+}
+
+.foods {
+  display: flex;
+  gap: clamp(0.75rem, 3vw, 1.5rem);
+  margin-top: 2.5rem;
+  font-size: clamp(2rem, 7vw, 3rem);
+}
+
+.foods span {
+  animation: bob 2.4s ease-in-out infinite;
+}
+
+.footer {
+  padding: 1.5rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px) rotate(-6deg);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(34, 165, 90, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 0.5rem rgba(34, 165, 90, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 165, 90, 0);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* Mobil: statusbrickorna hamnar under loggan */
+@media (max-width: 640px) {
+  .topbar {
+    flex-direction: column;
+  }
+
+  .health {
+    justify-content: flex-start;
+  }
+}
+
+/* Inga animationer om användaren har valt reducerad rörelse */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+  }
+}
