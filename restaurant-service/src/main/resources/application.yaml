@@ -1,6 +1,17 @@
 spring:
   application:
     name: restaurant-service
+  # Användare och lösenord läses från .env i projektets rotmapp, en saknad fil är okej
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: jdbc:mysql://localhost:3307/craveit
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      # Hibernate skapar och uppdaterar tabellerna från entiteterna
+      ddl-auto: update
 
 server:
   port: 8080

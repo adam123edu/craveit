@@ -1,2 +1,21 @@
 services:
-  
+  # MySQL-databasen för restaurant-service
+  mysql:
+    image: mysql:9.4
+    container_name: craveit-mysql
+    environment:
+      # Lösenorden läses från .env i samma mapp, .env commitas aldrig
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: craveit
+      MYSQL_USER: ${DB_USERNAME}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    ports:
+      # 3307 på datorn, så att den inte krockar med en annan MySQL på 3306
+      - "3307:3306"
+    restart: unless-stopped
+    volumes:
+      # Sparar datan när containern startas om
+      - mysql_data:/var/lib/mysql
+
+volumes:
+  mysql_data:
