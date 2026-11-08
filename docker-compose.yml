@@ -17,5 +17,21 @@ services:
       # Sparar datan när containern startas om
       - mysql_data:/var/lib/mysql
 
+  # Keycloak för inloggning, importerar realmen craveit vid start
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.1
+    container_name: craveit-keycloak
+    command: start-dev --import-realm
+    environment:
+      # Adminkonto för adminkonsolen, bara för lokal utveckling
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+    ports:
+      # 8180 på datorn, eftersom restaurant-service redan använder 8080
+      - "8180:8080"
+    volumes:
+      # Mappen keycloak med craveit-realm.json, ro = bara läsa
+      - ./keycloak:/opt/keycloak/data/import:ro
+
 volumes:
   mysql_data:
