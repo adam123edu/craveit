@@ -1,4 +1,5 @@
 import HealthStatus from './components/HealthStatus'
+import { isLoggedIn, login, logout, username } from './auth'
 
 // Maträtterna som gungar på startsidan
 const FOODS = ['🍔', '🍣', '🌮', '🍕', '🥗']
@@ -10,7 +11,14 @@ export default function App() {
                 <span className="logo">
                     <span aria-hidden="true">🍽️</span> Crave<span className="logo-accent">IT</span>
                 </span>
-                <HealthStatus/>
+                <div className="topbar-right">
+                    <HealthStatus/>
+                    {isLoggedIn() ? (
+                        <button onClick={logout}>Logga ut {username()}</button>
+                    ) : (
+                        <button className="primary" onClick={login}>Logga in</button>
+                    )}
+                </div>
             </header>
 
             <main className="hero">
