@@ -116,6 +116,46 @@ body {
   background: var(--down);
 }
 
+
+/* Höger del av översta raden: statusbrickor och inloggningsknapp */
+.topbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Knappar, samma runda form som statusbrickorna */
+button {
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+/* Huvudknappen, till exempel Logga in */
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+button.primary:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
 /* Mitten av sidan med slogan och maträtter */
 .hero {
   flex: 1;
@@ -214,6 +254,10 @@ h1 em {
   }
 
   .health {
+    justify-content: flex-start;
+  }
+
+  .topbar-right {
     justify-content: flex-start;
   }
 }
