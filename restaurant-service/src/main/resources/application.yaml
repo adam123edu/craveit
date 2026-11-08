@@ -12,6 +12,16 @@ spring:
     hibernate:
       # Hibernate skapar och uppdaterar tabellerna från entiteterna
       ddl-auto: update
+  # Adressen till realmen craveit i Keycloak, Spring hämtar nycklarna där och kontrollerar varje token
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8180/realms/craveit
 
 server:
   port: 8080
+
+# Frontendens adress, används i CORS-reglerna i SecurityConfig
+app:
+  frontend-url: http://localhost:5173

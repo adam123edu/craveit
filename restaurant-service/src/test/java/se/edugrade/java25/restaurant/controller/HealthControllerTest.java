@@ -4,17 +4,27 @@ package se.edugrade.java25.restaurant.controller;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.context.annotation.Import;
+import org.springframework.security.oauth2.jwt.JwtDecoder;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
+import se.edugrade.java25.restaurant.config.SecurityConfig;
 
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
+// SecurityConfig importeras, så att testet går igenom samma säkerhetsregler som appen
 @WebMvcTest(HealthController.class)
+@Import(SecurityConfig.class)
 public class HealthControllerTest {
 
     @Autowired
     private MockMvc mockMvc;
+
+    // Låtsasversion av JwtDecoder i testet, så att testerna går att köra utan att Keycloak är igång
+    @MockitoBean
+    private JwtDecoder jwtDecoder;
 
     @Test
     void healthReturnsUp() throws Exception {
