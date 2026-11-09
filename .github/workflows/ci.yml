@@ -97,3 +97,21 @@ jobs:
       # Compile TypeScript and build the Vite application
       - name: Build frontend
         run: npm run build
+
+  # Verify that both microservices can be packaged as Docker images
+  docker-build:
+    name: Docker - Build Images
+    runs-on: ubuntu-latest
+
+    steps:
+      # Download the repository code
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Build the Restaurant Service Docker image
+      - name: Build Restaurant Service Docker image
+        run: docker build -t craveit-restaurant:ci ./restaurant-service
+
+      # Build the AI Recommendation Service Docker image
+      - name: Build AI Recommendation Service Docker image
+        run: docker build -t craveit-ai:ci ./ai-recommendation-service

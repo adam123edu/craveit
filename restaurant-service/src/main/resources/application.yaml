@@ -1,27 +1,32 @@
 spring:
   application:
     name: restaurant-service
-  # Användare och lösenord läses från .env i projektets rotmapp, en saknad fil är okej
+
+  # Load environment variables from .env if the file exists
   config:
     import: optional:file:.env[.properties]
+
   datasource:
-    url: jdbc:mysql://localhost:3307/craveit
+    url: ${DB_URL:jdbc:mysql://localhost:3307/craveit}
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
+
   jpa:
     hibernate:
-      # Hibernate skapar och uppdaterar tabellerna från entiteterna
+      # Automatically create and update database tables based on entities
       ddl-auto: update
-  # Adressen till realmen craveit i Keycloak, Spring hämtar nycklarna där och kontrollerar varje token
+
+  # Keycloak realm URL used by Spring Security to validate JWT tokens
   security:
     oauth2:
       resourceserver:
         jwt:
-          issuer-uri: http://localhost:8180/realms/craveit
+          issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:8180/realms/craveit}
 
 server:
-  port: 8080
+  # Use the environment variable PORT or default to 8080
+  port: ${PORT:8080}
 
-# Frontendens adress, används i CORS-reglerna i SecurityConfig
+# Frontend URL used for CORS configuration in SecurityConfig
 app:
-  frontend-url: http://localhost:5173
+  frontend-url: ${FRONTEND_URL:http://localhost:5173}

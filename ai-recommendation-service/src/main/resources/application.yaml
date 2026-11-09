@@ -3,4 +3,5 @@ spring:
     name: ai-recommendation-service
 
 server:
-  port: 8081
+  # Use the environment variable PORT or default to 8081
+  port: ${PORT:8081}
