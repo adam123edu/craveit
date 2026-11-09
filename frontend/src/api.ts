@@ -1,8 +1,16 @@
 // Mikrotjänsterna som frontenden kollar, adresserna gäller när de körs lokalt
 export const SERVICES = [
-    { name: 'restaurant-service', url: 'http://localhost:8080' },
-    { name: 'ai-recommendation-service', url: 'http://localhost:8081' },
-]
+    {
+        name: 'restaurant-service',
+        url: import.meta.env.VITE_RESTAURANT_API_URL
+            || 'http://localhost:8080',
+    },
+    {
+        name: 'ai-recommendation-service',
+        url: import.meta.env.VITE_AI_API_URL
+            || (import.meta.env.DEV ? 'http://localhost:8081' : ''),
+    },
+].filter(service => service.url)
 
 // Svaret från /health, samma fält som Health-recorden i HealthController
 export type Health = { name: string; status: string; code: number }

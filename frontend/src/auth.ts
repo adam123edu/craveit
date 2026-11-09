@@ -4,7 +4,10 @@ import Keycloak from 'keycloak-js'
 
 // Keycloak-objektet för realmen craveit, samma klient som i keycloak/craveit-realm.json
 export const keycloak = new Keycloak({
-    url: 'http://localhost:8180', realm: 'craveit', clientId: 'craveit-frontend',
+    url: import.meta.env.VITE_KEYCLOAK_URL
+        || 'http://localhost:8180',
+    realm: 'craveit',
+    clientId: 'craveit-frontend',
 })
 
 export function isLoggedIn(): boolean { return keycloak.authenticated === true }
