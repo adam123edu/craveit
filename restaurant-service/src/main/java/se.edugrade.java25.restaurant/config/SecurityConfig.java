@@ -27,6 +27,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/health").permitAll()
                         // Sökningen fungerar utan inloggning
                         .requestMatchers(HttpMethod.GET, "/api/restaurants/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/dishes", "/api/dishes/{id}").permitAll()
                         // Allt annat kräver en giltig token, annars 401 (Unauthorized)
                         .anyRequest().authenticated())
                 // Token kontrolleras mot Keycloak, med issuer-uri i application.yaml
