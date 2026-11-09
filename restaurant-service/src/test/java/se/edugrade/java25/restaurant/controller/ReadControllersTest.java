@@ -18,8 +18,8 @@ import java.util.List;
 import java.util.Optional;
 
 import static org.mockito.Mockito.*;
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 // Samma säkerhetsregler som i appen, men utan databas eller Keycloak-server.
@@ -83,10 +83,10 @@ class ReadControllersTest {
     }
 
     @Test
-    void authenticatedUserCanReadDishes() throws Exception {
+    void anyoneCanReadDishes() throws Exception {
         when(dishService.getAll()).thenReturn(List.of(dish));
 
-        mvc.perform(get("/api/dishes").with(jwt()))
+        mvc.perform(get("/api/dishes"))
                 .andExpect(status().isOk())
                 .andExpect(content().json("""
                         [{"id":10,"restaurantId":1,"restaurantName":"Testrestaurangen","name":"Pasta","price":129.00}]
@@ -94,10 +94,10 @@ class ReadControllersTest {
     }
 
     @Test
-    void authenticatedUserCanReadDishById() throws Exception {
+    void anyoneCanReadDishById() throws Exception {
         when(dishService.getById(10L)).thenReturn(Optional.of(dish));
 
-        mvc.perform(get("/api/dishes/10").with(jwt()))
+        mvc.perform(get("/api/dishes/10"))
                 .andExpect(status().isOk())
                 .andExpect(content().json("""
                         {"id":10,"restaurantId":1,"restaurantName":"Testrestaurangen","name":"Pasta","price":129.00}
@@ -108,22 +108,21 @@ class ReadControllersTest {
     void missingDishReturnsNotFound() throws Exception {
         when(dishService.getById(99L)).thenReturn(Optional.empty());
 
-        mvc.perform(get("/api/dishes/99").with(jwt())).andExpect(status().isNotFound());
+        mvc.perform(get("/api/dishes/99")).andExpect(status().isNotFound());
     }
 
     @Test
     void emptyDishesReturnEmptyJsonArray() throws Exception {
         when(dishService.getAll()).thenReturn(List.of());
 
-        mvc.perform(get("/api/dishes").with(jwt()))
+        mvc.perform(get("/api/dishes"))
                 .andExpect(status().isOk())
                 .andExpect(content().json("[]"));
     }
 
     @Test
-    void dishesRequireAuthentication() throws Exception {
-        mvc.perform(get("/api/dishes")).andExpect(status().isUnauthorized());
-        mvc.perform(get("/api/dishes/10")).andExpect(status().isUnauthorized());
+    void creatingDishesRequiresAuthentication() throws Exception {
+        mvc.perform(post("/api/dishes")).andExpect(status().isUnauthorized());
 
         verifyNoInteractions(dishService);
     }
@@ -137,7 +136,7 @@ class ReadControllersTest {
 
     @Test
     void invalidDishIdReturnsBadRequest() throws Exception {
-        mvc.perform(get("/api/dishes/not-a-number").with(jwt())).andExpect(status().isBadRequest());
+        mvc.perform(get("/api/dishes/not-a-number")).andExpect(status().isBadRequest());
 
         verifyNoInteractions(dishService);
     }
