@@ -1,0 +1,88 @@
+.crave-search-demo {
+    width: min(100%, 48rem);
+    margin-top: 2rem;
+    padding: clamp(1.25rem, 4vw, 2.5rem);
+    border: 1px solid #39333f;
+    border-radius: 1.5rem;
+    background: #19171d;
+    color: #f4f0f6;
+    color-scheme: dark;
+    text-align: left;
+}
+
+.crave-search label {
+    display: block;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-weight: 400;
+    line-height: 1.25;
+}
+
+.crave-search-hint,
+.crave-search-status {
+    color: #c0b7c9;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.crave-search-hint { margin: 0.75rem 0 1.5rem; }
+.crave-search-status { margin: 1rem 0 0; overflow-wrap: anywhere; }
+.crave-search-controls { display: flex; gap: 0.75rem; }
+.crave-search-input-wrap {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    padding: 0 0.5rem 0 1rem;
+    border: 1px solid #63576f;
+    border-radius: 1rem;
+    background: #242029;
+}
+
+.crave-search-icon { width: 1.25rem; height: 1.25rem; flex-shrink: 0; color: #c8b5da; }
+.crave-search input {
+    width: 100%;
+    min-width: 0;
+    min-height: 3.5rem;
+    padding: 0.75rem;
+    border: 0;
+    background: transparent;
+    color: #f4f0f6;
+    font: inherit;
+    font-size: 1rem;
+}
+.crave-search input::placeholder { color: #b7adbf; opacity: 1; }
+.crave-search input::-webkit-search-cancel-button { appearance: none; }
+.crave-search input:focus { outline: none; }
+.crave-search-input-wrap:focus-within { outline: 2px solid #c8acdf; outline-offset: 3px; }
+.crave-search button:focus-visible { outline: 2px solid #e1c5f6; outline-offset: 4px; }
+.crave-search button { box-shadow: none; }
+.crave-search .crave-search-clear {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0.65rem;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #d4c8dd;
+}
+.crave-search-clear svg { width: 100%; height: 100%; }
+.crave-search .crave-search-submit {
+    min-height: 3.5rem;
+    padding: 0.75rem 1.75rem;
+    border: 1px solid #b49bc7;
+    border-radius: 1rem;
+    background: #b49bc7;
+    color: #211828;
+    font-size: 1rem;
+    font-weight: 600;
+}
+.crave-search .crave-search-submit:hover:not(:disabled) { background: #c5afd5; border-color: #c5afd5; }
+.crave-search .crave-search-submit:disabled { opacity: 0.5; cursor: default; }
+
+@media (max-width: 480px) {
+    .crave-search-controls { flex-direction: column; }
+    .crave-search .crave-search-submit { width: 100%; }
+}

@@ -1,10 +1,15 @@
+import { useState } from 'react'
 import HealthStatus from './components/HealthStatus'
+import SearchField from './components/SearchField'
 import { isLoggedIn, login, logout, username } from './auth'
 
 // Maträtterna som gungar på startsidan
 const FOODS = ['🍔', '🍣', '🌮', '🍕', '🥗']
 
 export default function App() {
+    const [query, setQuery] = useState('')
+    const [submittedQuery, setSubmittedQuery] = useState('')
+
     return (
         <>
             <header className="topbar">
@@ -30,6 +35,21 @@ export default function App() {
                     Snart kan du skriva vad du är sugen på, din budget och var du är.
                     CraveIT hittar stället åt dig.
                 </p>
+                <section className="crave-search-demo" aria-label="Prova matsökningen">
+                    <SearchField
+                        value={query}
+                        onChange={value => {
+                            setQuery(value)
+                            setSubmittedQuery('')
+                        }}
+                        onSearch={setSubmittedQuery}
+                    />
+                    <p className="crave-search-status" role="status">
+                        {submittedQuery
+                            ? `Du söker efter ”${submittedQuery}”. Sökningen är inte ansluten ännu, så inga restaurangresultat visas.`
+                            : 'Prova sökfältet. Restaurangsökningen kommer senare.'}
+                    </p>
+                </section>
                 <div className="foods" aria-hidden="true">
                     {FOODS.map((food, index) => (
                         <span key={food} style={{animationDelay: index * 0.2 + 's'}}>
