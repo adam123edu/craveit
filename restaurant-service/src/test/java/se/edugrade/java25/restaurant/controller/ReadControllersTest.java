@@ -40,9 +40,10 @@ class ReadControllersTest {
     private JwtDecoder jwtDecoder;
 
     private final RestaurantResponse restaurant =
-            new RestaurantResponse(1L, "Testrestaurangen", "Stockholm", "Testgatan 1");
+            new RestaurantResponse(1L, "Testrestaurangen", "Stockholm", "Testgatan 1","Italienskt",
+                    "https://example.com");
     private final DishResponse dish =
-            new DishResponse(10L, 1L, "Testrestaurangen", "Pasta", new BigDecimal("129.00"));
+            new DishResponse(10L, 1L, "Testrestaurangen", "Pasta", "Pasta med tomatsås", new BigDecimal("129.00"));
 
     @Test
     void anyoneCanReadRestaurants() throws Exception {
@@ -51,7 +52,7 @@ class ReadControllersTest {
         mvc.perform(get("/api/restaurants"))
                 .andExpect(status().isOk())
                 .andExpect(content().json("""
-                        [{"id":1,"name":"Testrestaurangen","city":"Stockholm","address":"Testgatan 1"}]
+                        [{"id":1,"name":"Testrestaurangen","city":"Stockholm","address":"Testgatan 1","category":"Italienskt","website":"https://example.com"}]
                         """));
     }
 
@@ -62,7 +63,7 @@ class ReadControllersTest {
         mvc.perform(get("/api/restaurants/1"))
                 .andExpect(status().isOk())
                 .andExpect(content().json("""
-                        {"id":1,"name":"Testrestaurangen","city":"Stockholm","address":"Testgatan 1"}
+                        {"id":1,"name":"Testrestaurangen","city":"Stockholm","address":"Testgatan 1","category":"Italienskt","website":"https://example.com"}
                         """));
     }
 
@@ -89,7 +90,7 @@ class ReadControllersTest {
         mvc.perform(get("/api/dishes"))
                 .andExpect(status().isOk())
                 .andExpect(content().json("""
-                        [{"id":10,"restaurantId":1,"restaurantName":"Testrestaurangen","name":"Pasta","price":129.00}]
+                        [{"id":10,"restaurantId":1,"restaurantName":"Testrestaurangen","name":"Pasta","description":"Pasta med tomatsås","price":129.00}]
                         """));
     }
 
@@ -100,7 +101,7 @@ class ReadControllersTest {
         mvc.perform(get("/api/dishes/10"))
                 .andExpect(status().isOk())
                 .andExpect(content().json("""
-                        {"id":10,"restaurantId":1,"restaurantName":"Testrestaurangen","name":"Pasta","price":129.00}
+                        {"id":10,"restaurantId":1,"restaurantName":"Testrestaurangen","name":"Pasta","description":"Pasta med tomatsås","price":129.00}
                         """));
     }
 

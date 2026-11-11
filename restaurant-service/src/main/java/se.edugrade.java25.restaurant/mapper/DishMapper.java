@@ -15,6 +15,7 @@ public class DishMapper {
                 dish.getRestaurant().getId(),
                 dish.getRestaurant().getName(),
                 dish.getName(),
+                dish.getDescription(),
                 dish.getPrice()
         );
     }

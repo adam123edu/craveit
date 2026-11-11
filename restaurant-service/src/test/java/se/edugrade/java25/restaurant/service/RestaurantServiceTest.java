@@ -27,11 +27,13 @@ class RestaurantServiceTest {
 
     @Test
     void getAllReturnsMappedResponses() {
-        Restaurant entity = new Restaurant("Testrestaurangen", "Stockholm", "Testgatan 1");
+        Restaurant entity = new Restaurant("Testrestaurangen", "Stockholm", "Testgatan 1" ,"Italienskt",
+                "https://example.com");
         entity.setId(10L);
         when(repository.findAll()).thenReturn(List.of(entity));
 
-        assertEquals(List.of(new RestaurantResponse(10L, "Testrestaurangen", "Stockholm", "Testgatan 1")), service.getAll());
+        assertEquals(List.of(new RestaurantResponse(10L, "Testrestaurangen", "Stockholm", "Testgatan 1", "Italienskt",
+                "https://example.com")), service.getAll());
     }
 
     @Test
@@ -43,11 +45,13 @@ class RestaurantServiceTest {
 
     @Test
     void getByIdReturnsMappedResponse() {
-        Restaurant entity = new Restaurant("Testrestaurangen", "Stockholm", "Testgatan 1");
+        Restaurant entity = new Restaurant("Testrestaurangen", "Stockholm", "Testgatan 1", "Italienskt",
+                "https://example.com");
         entity.setId(10L);
         when(repository.findById(10L)).thenReturn(Optional.of(entity));
 
-        assertEquals(Optional.of(new RestaurantResponse(10L, "Testrestaurangen", "Stockholm", "Testgatan 1")), service.getById(10L));
+        assertEquals(Optional.of(new RestaurantResponse(10L, "Testrestaurangen", "Stockholm", "Testgatan 1","Italienskt",
+                "https://example.com")), service.getById(10L));
     }
 
     @Test
