@@ -1,0 +1,10 @@
+### AI-tjänsten: hälsokontroll
+GET http://localhost:8081/health
+
+### AI-tjänsten: rekommendationer
+POST http://localhost:8081/api/recommendations
+Content-Type: application/json
+
+{
+  "query": "hamburgare i Stockholm, max 200 kr"
+}
