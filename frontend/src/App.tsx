@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import HealthStatus from './components/HealthStatus'
 import SearchField from './components/SearchField'
+import ThemeSelector from './components/ThemeSelector'
 import { isLoggedIn, login, logout, username } from './auth'
 
 // Maträtterna som gungar på startsidan
@@ -17,6 +18,7 @@ export default function App() {
                     <span aria-hidden="true">🍽️</span> Crave<span className="logo-accent">IT</span>
                 </span>
                 <div className="topbar-right">
+                    <ThemeSelector />
                     <HealthStatus/>
                     {isLoggedIn() ? (
                         <button onClick={logout}>Logga ut {username()}</button>

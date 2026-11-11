@@ -31,9 +31,9 @@ textsökning. När sökkontraktet finns kan föräldern koppla callbacken till
 API-lagret och hantera laddning, fel och resultat där.
 
 Stilarna ligger i `components/SearchField.css` och är avgränsade till
-söksektionen. Den mörka ytan, lila detaljerna och serifrubriken följer
-uppgiftens visuella riktning utan att ändra startsidans gemensamma tema,
-inloggning eller hälsokontroller. Ingen temaväxling har lagts till.
+söksektionen. Efter CRAVE-80 använder färgerna startsidans gemensamma
+temavariabler för Dark, Light och System. Se [THEME.md](THEME.md).
+Sökfältets beteende, inloggningen och hälsokontrollerna är oförändrade.
 
 ## Kontroller
 
