@@ -1,31 +1,40 @@
 /* Färger och typsnitt för hela sidan */
 :root {
-  --bg: #fff8f0;
+  --bg: #f7f5f9;
   --surface: #ffffff;
-  --text: #2b2118;
-  --muted: #6f6257;
-  --border: #f0e2d3;
-  --accent: #e8492e;
-  --accent-2: #ff9f1c;
+  --text: #28222e;
+  --muted: #655b6e;
+  --border: #d5cddb;
+  --input-bg: #faf8fc;
+  --input-border: #8c7a9a;
+  --accent: #705584;
+  --accent-hover: #604773;
+  --on-accent: #ffffff;
+  --focus: #705584;
   --up: #22a55a;
   --down: #d93636;
   --checking: #a59a90;
 
   font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
-  color-scheme: light dark;
+  color-scheme: light;
   color: var(--text);
   background: var(--bg);
 }
 
-/* Mörkt läge när datorn står i mörkt läge */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #1c1612;
-    --surface: #2a221c;
-    --text: #f6ece2;
-    --muted: #b8a999;
-    --border: #3d322a;
-  }
+/* Systemvalet löses av theme.ts och delar samma färger som manuellt Dark. */
+:root[data-theme='dark'] {
+  --bg: #121015;
+  --surface: #19171d;
+  --text: #f4f0f6;
+  --muted: #c0b7c9;
+  --border: #39333f;
+  --input-bg: #242029;
+  --input-border: #82718f;
+  --accent: #b49bc7;
+  --accent-hover: #c5afd5;
+  --on-accent: #211828;
+  --focus: #c8acdf;
+  color-scheme: dark;
 }
 
 * {
@@ -34,10 +43,7 @@
 
 body {
   margin: 0;
-  background:
-          radial-gradient(circle at 15% 20%, rgba(255, 159, 28, 0.18), transparent 40%),
-          radial-gradient(circle at 85% 85%, rgba(232, 73, 46, 0.15), transparent 45%),
-          var(--bg);
+  background: var(--bg);
 }
 
 #root {
@@ -126,6 +132,31 @@ body {
   gap: 0.75rem;
 }
 
+.theme-selector {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.theme-selector select {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--input-border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
 /* Knappar, samma runda form som statusbrickorna */
 button {
   font: inherit;
@@ -148,12 +179,13 @@ button:hover:not(:disabled) {
 button.primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: #ffffff;
+  color: var(--on-accent);
   font-weight: 600;
 }
 
 button.primary:hover:not(:disabled) {
-  filter: brightness(1.1);
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
 }
 
 /* Mitten av sidan med slogan och maträtter */
@@ -172,7 +204,7 @@ button.primary:hover:not(:disabled) {
   padding: 0.35rem 0.9rem;
   border-radius: 999px;
   background: var(--accent);
-  color: #ffffff;
+  color: var(--on-accent);
   font-size: 0.85rem;
   font-weight: 600;
 }
@@ -187,10 +219,7 @@ h1 {
 
 h1 em {
   font-style: normal;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--accent);
 }
 
 .lead {

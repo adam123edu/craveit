@@ -3,6 +3,9 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
 import { keycloak } from './auth'
+import { initializeTheme } from './theme'
+
+initializeTheme()
 
 // Ritar upp appen
 function render() {

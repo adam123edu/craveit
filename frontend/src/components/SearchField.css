@@ -2,11 +2,10 @@
     width: min(100%, 48rem);
     margin-top: 2rem;
     padding: clamp(1.25rem, 4vw, 2.5rem);
-    border: 1px solid #39333f;
+    border: 1px solid var(--border);
     border-radius: 1.5rem;
-    background: #19171d;
-    color: #f4f0f6;
-    color-scheme: dark;
+    background: var(--surface);
+    color: var(--text);
     text-align: left;
 }
 
@@ -20,7 +19,7 @@
 
 .crave-search-hint,
 .crave-search-status {
-    color: #c0b7c9;
+    color: var(--muted);
     font-size: 0.9rem;
     line-height: 1.6;
 }
@@ -34,12 +33,12 @@
     flex: 1;
     min-width: 0;
     padding: 0 0.5rem 0 1rem;
-    border: 1px solid #63576f;
+    border: 1px solid var(--input-border);
     border-radius: 1rem;
-    background: #242029;
+    background: var(--input-bg);
 }
 
-.crave-search-icon { width: 1.25rem; height: 1.25rem; flex-shrink: 0; color: #c8b5da; }
+.crave-search-icon { width: 1.25rem; height: 1.25rem; flex-shrink: 0; color: var(--accent); }
 .crave-search input {
     width: 100%;
     min-width: 0;
@@ -47,15 +46,15 @@
     padding: 0.75rem;
     border: 0;
     background: transparent;
-    color: #f4f0f6;
+    color: var(--text);
     font: inherit;
     font-size: 1rem;
 }
-.crave-search input::placeholder { color: #b7adbf; opacity: 1; }
+.crave-search input::placeholder { color: var(--muted); opacity: 1; }
 .crave-search input::-webkit-search-cancel-button { appearance: none; }
 .crave-search input:focus { outline: none; }
-.crave-search-input-wrap:focus-within { outline: 2px solid #c8acdf; outline-offset: 3px; }
-.crave-search button:focus-visible { outline: 2px solid #e1c5f6; outline-offset: 4px; }
+.crave-search-input-wrap:focus-within { outline: 2px solid var(--focus); outline-offset: 3px; }
+.crave-search button:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
 .crave-search button { box-shadow: none; }
 .crave-search .crave-search-clear {
     display: grid;
@@ -66,20 +65,20 @@
     padding: 0.65rem;
     border: 1px solid transparent;
     background: transparent;
-    color: #d4c8dd;
+    color: var(--muted);
 }
 .crave-search-clear svg { width: 100%; height: 100%; }
 .crave-search .crave-search-submit {
     min-height: 3.5rem;
     padding: 0.75rem 1.75rem;
-    border: 1px solid #b49bc7;
+    border: 1px solid var(--accent);
     border-radius: 1rem;
-    background: #b49bc7;
-    color: #211828;
+    background: var(--accent);
+    color: var(--on-accent);
     font-size: 1rem;
     font-weight: 600;
 }
-.crave-search .crave-search-submit:hover:not(:disabled) { background: #c5afd5; border-color: #c5afd5; }
+.crave-search .crave-search-submit:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
 .crave-search .crave-search-submit:disabled { opacity: 0.5; cursor: default; }
 
 @media (max-width: 480px) {
