@@ -16,8 +16,8 @@ public class WebMvcCorsConfig implements WebMvcConfigurer {
         // Reglerna gäller alla adresser i tjänsten, till exempel /health
         registry.addMapping("/**")
                 .allowedOrigins(FRONTEND_ORIGIN)
-                // Frontenden behöver bara läsa, därför bara GET
-                .allowedMethods("GET")
+                // GET för att läsa, POST för att skicka en fråga till rekommendationerna
+                .allowedMethods("GET", "POST")
                 // Webbläsaren får spara svaret på en preflight i 1800 sekunder (30 minuter)
                 .maxAge(1800);
     }
