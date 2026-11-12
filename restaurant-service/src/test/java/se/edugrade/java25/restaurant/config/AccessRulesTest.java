@@ -2,6 +2,7 @@ package se.edugrade.java25.restaurant.config;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import org.junit.jupiter.api.Test;
@@ -34,5 +35,17 @@ class AccessRulesTest {
     @Test
     void loggedOutCannotCreateRestaurant() throws Exception {
         mvc.perform(post("/api/restaurants")).andExpect(status().isUnauthorized());
+    }
+
+    // GET på /api/dishes/1 är öppen, men att ändra kräver token, annars 401 (Unauthorized)
+    @Test
+    void loggedOutCannotChangeDish() throws Exception {
+        mvc.perform(put("/api/dishes/1")).andExpect(status().isUnauthorized());
+    }
+
+    // En adress som inte står i SecurityConfig kräver token, annars 401 (Unauthorized)
+    @Test
+    void loggedOutCannotReadUnknownPath() throws Exception {
+        mvc.perform(get("/api/admin")).andExpect(status().isUnauthorized());
     }
 }
