@@ -64,9 +64,9 @@ jobs:
         working-directory: ./ai-recommendation-service
         run: mvn --batch-mode verify
 
-  # Build and lint the React frontend
+  # Build, lint and test the React frontend
   frontend:
-    name: Frontend - Build & Lint
+    name: Frontend - Build, Lint & Test
     runs-on: ubuntu-latest
 
     defaults:
@@ -93,6 +93,10 @@ jobs:
       # Check frontend code quality
       - name: Lint frontend
         run: npm run lint
+
+      # Run theme behavior and contrast tests
+      - name: Test frontend
+        run: npm test
 
       # Compile TypeScript and build the Vite application
       - name: Build frontend
