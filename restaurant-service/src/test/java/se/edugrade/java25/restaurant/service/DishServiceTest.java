@@ -29,13 +29,13 @@ class DishServiceTest {
 
     @Test
     void getAllReturnsMappedResponses() {
-        Restaurant restaurant = new Restaurant("Testrestaurangen", "Stockholm", "Testgatan 1");
+        Restaurant restaurant = new Restaurant("Testrestaurangen", "Stockholm", "Testgatan 1", "Italienskt", "https://example.com");
         restaurant.setId(1L);
-        Dish entity = new Dish("Pasta", new BigDecimal("129.00"), restaurant);
+        Dish entity = new Dish("Pasta", "Pasta med tomatsås", new BigDecimal("129.00"), restaurant);
         entity.setId(10L);
         when(repository.findAll()).thenReturn(List.of(entity));
 
-        assertEquals(List.of(new DishResponse(10L, 1L, "Testrestaurangen", "Pasta", new BigDecimal("129.00"))), service.getAll());
+        assertEquals(List.of(new DishResponse(10L, 1L, "Testrestaurangen", "Pasta", "Pasta med tomatsås", new BigDecimal("129.00"))), service.getAll());
     }
 
     @Test
@@ -47,13 +47,13 @@ class DishServiceTest {
 
     @Test
     void getByIdReturnsMappedResponse() {
-        Restaurant restaurant = new Restaurant("Testrestaurangen", "Stockholm", "Testgatan 1");
+        Restaurant restaurant = new Restaurant("Testrestaurangen", "Stockholm", "Testgatan 1", "Italienskt", "https://example.com");
         restaurant.setId(1L);
-        Dish entity = new Dish("Pasta", new BigDecimal("129.00"), restaurant);
+        Dish entity = new Dish("Pasta", "Pasta med tomatsås", new BigDecimal("129.00"), restaurant);
         entity.setId(10L);
         when(repository.findById(10L)).thenReturn(Optional.of(entity));
 
-        assertEquals(Optional.of(new DishResponse(10L, 1L, "Testrestaurangen", "Pasta", new BigDecimal("129.00"))), service.getById(10L));
+        assertEquals(Optional.of(new DishResponse(10L, 1L, "Testrestaurangen", "Pasta","Pasta med tomatsås",  new BigDecimal("129.00"))), service.getById(10L));
     }
 
     @Test

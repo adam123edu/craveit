@@ -17,16 +17,20 @@ public class Restaurant {
     private String name;
     private String city;
     private String address;
+    private String category;
+    private String website;
     @OneToMany(mappedBy = "restaurant", cascade = CascadeType.ALL)
     private List<Dish> dishes = new ArrayList<>();
 
     public Restaurant() {
     }
 
-    public Restaurant(String name, String city, String address) {
+    public Restaurant(String name, String city, String address, String category, String website) {
         this.name = name;
         this.city = city;
         this.address = address;
+        this.category = category;
+        this.website = website;
     }
 
     public Long getId() {
@@ -67,6 +71,22 @@ public class Restaurant {
 
     public void setDishes(List<Dish> dishes) {
         this.dishes = dishes;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
+    }
+
+    public String getWebsite() {
+        return website;
+    }
+
+    public void setWebsite(String website) {
+        this.website = website;
     }
 
 

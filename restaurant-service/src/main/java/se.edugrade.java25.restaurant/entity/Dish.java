@@ -16,6 +16,9 @@ public class Dish {
     @Column(nullable = false)
     private String name;
 
+    @Column(columnDefinition = "TEXT")
+    private String description;
+
     // BigDecimal används för priser eftersom det ger extra decimalvärden
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal price;
@@ -27,8 +30,9 @@ public class Dish {
     public Dish() {
     }
 
-    public Dish(String name, BigDecimal price, Restaurant restaurant) {
+    public Dish(String name, String description, BigDecimal price, Restaurant restaurant) {
         this.name = name;
+        this.description = description;
         this.price = price;
         this.restaurant = restaurant;
     }
@@ -65,6 +69,12 @@ public class Dish {
         this.restaurant = restaurant;
     }
 
+    public String getDescription() {
+        return description;
+    }
 
+    public void setDescription(String description) {
+        this.description = description;
+    }
 }
 

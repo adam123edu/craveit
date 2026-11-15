@@ -5,6 +5,8 @@ public record RestaurantResponse(
         Long id,
         String name,
         String city,
-        String address
+        String address,
+        String category,
+        String website
 ) {
 }

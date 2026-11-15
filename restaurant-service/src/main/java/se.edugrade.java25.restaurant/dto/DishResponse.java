@@ -8,6 +8,7 @@ public record DishResponse(
         Long restaurantId,
         String restaurantName,
         String name,
+        String description,
         BigDecimal price
 ) {
 }

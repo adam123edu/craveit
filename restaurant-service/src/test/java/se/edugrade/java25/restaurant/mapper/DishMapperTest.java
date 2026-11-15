@@ -23,10 +23,12 @@ class DishMapperTest {
     // Kontrollerar att DishResponse får maträttens fält och restaurangens id och namn
     @Test
     void toResponseCopiesDishAndRestaurant() {
-        Restaurant restaurant = new Restaurant("Testrestaurangen", "Stockholm", "Testgatan 1");
+        Restaurant restaurant = new Restaurant("Testrestaurangen", "Stockholm", "Testgatan 1",
+                "Amerikanskt", "https://example.com");
         restaurant.setId(1L);
-        Dish dish = new Dish("Cheeseburger", new BigDecimal("129.00"), restaurant);
+        Dish dish = new Dish("Cheeseburger", "Cheeseburgare med ost och pommes", new BigDecimal("129.00"), restaurant);
         dish.setId(10L);
+
 
         DishResponse response = dishMapper.toResponse(dish);
 
@@ -34,6 +36,7 @@ class DishMapperTest {
         assertEquals(1L, response.restaurantId());
         assertEquals("Testrestaurangen", response.restaurantName());
         assertEquals("Cheeseburger", response.name());
+        assertEquals("Cheeseburgare med ost och pommes", response.description());
         assertEquals(new BigDecimal("129.00"), response.price());
     }
 }
