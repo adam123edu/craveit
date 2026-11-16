@@ -2,6 +2,7 @@ import { useState } from 'react'
 import HealthStatus from './components/HealthStatus'
 import SearchField from './components/SearchField'
 import ThemeSelector from './components/ThemeSelector'
+import RestaurantCardDemo from './components/RestaurantCardDemo'
 import { isLoggedIn, login, logout, username } from './auth'
 
 // Maträtterna som gungar på startsidan
@@ -59,6 +60,7 @@ export default function App() {
                         </span>
                     ))}
                 </div>
+                <RestaurantCardDemo />
             </main>
 
             <footer className="footer">CraveIT © 2026</footer>

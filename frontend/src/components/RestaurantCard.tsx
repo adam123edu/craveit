@@ -1,0 +1,64 @@
+import { useId, useState } from 'react'
+import type { RestaurantCardData } from '../types/restaurant'
+import './RestaurantCard.css'
+
+export type RestaurantCardProps = {
+    restaurant: RestaurantCardData
+    onShowDetails: (restaurant: RestaurantCardData) => void
+}
+
+const decimal = new Intl.NumberFormat('sv-SE', { maximumFractionDigits: 1 })
+const integer = new Intl.NumberFormat('sv-SE', { maximumFractionDigits: 0 })
+
+export default function RestaurantCard({ restaurant, onShowDetails }: RestaurantCardProps) {
+    const titleId = useId()
+    const [failedImage, setFailedImage] = useState<string | null>(null)
+    const { name, category, priceLevel, rating, reviewCount, distanceMeters } = restaurant
+    const imageUrl = restaurant.imageUrl?.trim()
+    const hasRating = typeof rating === 'number' && Number.isFinite(rating) && rating >= 0 && rating <= 5
+    const hasReviews = typeof reviewCount === 'number' && Number.isSafeInteger(reviewCount) && reviewCount >= 0
+    const hasDistance = typeof distanceMeters === 'number' && Number.isFinite(distanceMeters) && distanceMeters >= 0
+
+    return (
+        <article className="restaurant-card" aria-labelledby={titleId}>
+            <div className="restaurant-card-media">
+                {imageUrl && failedImage !== imageUrl ? (
+                    <img
+                        src={imageUrl}
+                        alt={restaurant.imageAlt?.trim() || `Bild av ${name}`}
+                        loading="lazy"
+                        decoding="async"
+                        onError={() => setFailedImage(imageUrl)}
+                    />
+                ) : (
+                    <span className="restaurant-card-placeholder">Bild saknas</span>
+                )}
+            </div>
+            <div className="restaurant-card-body">
+                <h3 id={titleId}>{name}</h3>
+                <dl className="restaurant-card-facts">
+                    <div><dt>Mat</dt><dd>{category?.trim() || 'Mattyp saknas'}</dd></div>
+                    <div><dt>Prisnivå</dt><dd>{priceLevel?.trim() || 'Prisuppgift saknas'}</dd></div>
+                    <div>
+                        <dt>Betyg</dt>
+                        <dd>{hasRating ? `${decimal.format(rating)} av 5` : 'Betyg saknas'}</dd>
+                    </div>
+                    {hasReviews && (
+                        <div><dt>Recensioner</dt><dd>{integer.format(reviewCount)}</dd></div>
+                    )}
+                    {hasDistance && (
+                        <div>
+                            <dt>Avstånd</dt>
+                            <dd>{distanceMeters < 1000
+                                ? `${integer.format(distanceMeters)} m`
+                                : `${decimal.format(distanceMeters / 1000)} km`}</dd>
+                        </div>
+                    )}
+                </dl>
+                <button type="button" className="primary restaurant-card-details" onClick={() => onShowDetails(restaurant)}>
+                    Visa mer <span className="restaurant-card-sr-only">om {name}</span>
+                </button>
+            </div>
+        </article>
+    )
+}
