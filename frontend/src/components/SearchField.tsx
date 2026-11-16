@@ -28,7 +28,7 @@ export default function SearchField({ value, onChange, onSearch }: SearchFieldPr
         <form className="crave-search" role="search" aria-label="Sök efter mat" onSubmit={submit}>
             <label htmlFor={id}>Vad är du sugen på?</label>
             <p id={`${id}-hint`} className="crave-search-hint">
-                En maträtt eller ett kök – till exempel hamburgare, pizza, sushi eller italienskt.
+                Ett restaurangnamn, en maträtt eller ett kök – till exempel hamburgare, pizza, sushi eller italienskt.
             </p>
             <div className="crave-search-controls">
                 <div className="crave-search-input-wrap">

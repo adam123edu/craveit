@@ -1,4 +1,6 @@
-// Matchar restaurant-service/dto/RestaurantResponse.java. Ingen API-koppling här.
+import type { DishResponse } from './dish'
+
+// Matchar restaurant-service/dto/RestaurantResponse.java.
 export type RestaurantResponse = {
     id: number
     name: string
@@ -20,4 +22,5 @@ export type RestaurantCardData = Pick<RestaurantResponse, 'id' | 'name'>
         distanceMeters?: number | null
         imageUrl?: string | null
         imageAlt?: string | null
+        matchedDishes?: Pick<DishResponse, 'id' | 'name' | 'price'>[]
     }

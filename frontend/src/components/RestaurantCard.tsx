@@ -9,6 +9,7 @@ export type RestaurantCardProps = {
 
 const decimal = new Intl.NumberFormat('sv-SE', { maximumFractionDigits: 1 })
 const integer = new Intl.NumberFormat('sv-SE', { maximumFractionDigits: 0 })
+const price = new Intl.NumberFormat('sv-SE', { maximumFractionDigits: 2 })
 
 export default function RestaurantCard({ restaurant, onShowDetails }: RestaurantCardProps) {
     const titleId = useId()
@@ -55,6 +56,21 @@ export default function RestaurantCard({ restaurant, onShowDetails }: Restaurant
                         </div>
                     )}
                 </dl>
+                {restaurant.matchedDishes && restaurant.matchedDishes.length > 0 && (
+                    <div className="restaurant-card-dishes">
+                        <h4>Matchande maträtter</h4>
+                        <ul>
+                            {restaurant.matchedDishes.map(dish => (
+                                <li key={dish.id}>
+                                    <span>{dish.name}</span>
+                                    {typeof dish.price === 'number' && Number.isFinite(dish.price) && dish.price >= 0 && (
+                                        <span>Pris: {price.format(dish.price)}</span>
+                                    )}
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                )}
                 <button type="button" className="primary restaurant-card-details" onClick={() => onShowDetails(restaurant)}>
                     Visa mer <span className="restaurant-card-sr-only">om {name}</span>
                 </button>

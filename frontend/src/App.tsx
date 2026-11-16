@@ -1,17 +1,12 @@
-import { useState } from 'react'
 import HealthStatus from './components/HealthStatus'
-import SearchField from './components/SearchField'
+import RestaurantSearch from './components/RestaurantSearch'
 import ThemeSelector from './components/ThemeSelector'
-import RestaurantCardDemo from './components/RestaurantCardDemo'
 import { isLoggedIn, login, logout, username } from './auth'
 
 // Maträtterna som gungar på startsidan
 const FOODS = ['🍔', '🍣', '🌮', '🍕', '🥗']
 
 export default function App() {
-    const [query, setQuery] = useState('')
-    const [submittedQuery, setSubmittedQuery] = useState('')
-
     return (
         <>
             <header className="topbar">
@@ -35,24 +30,9 @@ export default function App() {
                     Från <em>”Vad är jag sugen på?”</em> till <em>”Här vill jag äta!”</em>
                 </h1>
                 <p className="lead">
-                    Snart kan du skriva vad du är sugen på, din budget och var du är.
-                    CraveIT hittar stället åt dig.
+                    Hitta restauranger efter namn, mattyp eller det du är sugen på.
                 </p>
-                <section className="crave-search-demo" aria-label="Prova matsökningen">
-                    <SearchField
-                        value={query}
-                        onChange={value => {
-                            setQuery(value)
-                            setSubmittedQuery('')
-                        }}
-                        onSearch={setSubmittedQuery}
-                    />
-                    <p className="crave-search-status" role="status">
-                        {submittedQuery
-                            ? `Du söker efter ”${submittedQuery}”. Sökningen är inte ansluten ännu, så inga restaurangresultat visas.`
-                            : 'Prova sökfältet. Restaurangsökningen kommer senare.'}
-                    </p>
-                </section>
+                <RestaurantSearch />
                 <div className="foods" aria-hidden="true">
                     {FOODS.map((food, index) => (
                         <span key={food} style={{animationDelay: index * 0.2 + 's'}}>
@@ -60,7 +40,6 @@ export default function App() {
                         </span>
                     ))}
                 </div>
-                <RestaurantCardDemo />
             </main>
 
             <footer className="footer">CraveIT © 2026</footer>

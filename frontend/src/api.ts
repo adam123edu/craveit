@@ -1,9 +1,10 @@
 // Mikrotjänsterna som frontenden kollar, adresserna gäller när de körs lokalt
+export const RESTAURANT_API_URL = import.meta.env.VITE_RESTAURANT_API_URL || 'http://localhost:8080'
+
 export const SERVICES = [
     {
         name: 'restaurant-service',
-        url: import.meta.env.VITE_RESTAURANT_API_URL
-            || 'http://localhost:8080',
+        url: RESTAURANT_API_URL,
     },
     {
         name: 'ai-recommendation-service',

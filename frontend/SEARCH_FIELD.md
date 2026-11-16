@@ -1,5 +1,9 @@
 # CRAVE-30 – sökfält
 
+Efter CRAVE-92 används sökfältet för riktiga API-resultat på startsidan.
+Aktuella start- och testinstruktioner finns i [SEARCH.md](SEARCH.md).
+Demonstrationsbeskrivningen nedan dokumenterar CRAVE-30:s ursprungliga läge.
+
 ## Starta och prova
 
 Från projektroten, starta befintlig Keycloak om den inte redan körs:
