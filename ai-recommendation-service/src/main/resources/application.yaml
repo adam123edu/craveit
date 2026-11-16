@@ -5,3 +5,11 @@ spring:
 server:
   # Use the environment variable PORT or default to 8081
   port: ${PORT:8081}
+
+# Inställningar för AI-leverantören (1min.ai har ett OpenAI-kompatibelt API)
+ai:
+  base-url: https://api.1min.ai/openai/v1
+  # Nyckeln kommer från miljövariabeln ONEMIN_API_KEY, aldrig från koden.
+  # Tomt som standard, så tjänsten startar även utan nyckel.
+  api-key: ${ONEMIN_API_KEY:}
+  model: gpt-4.1-mini
