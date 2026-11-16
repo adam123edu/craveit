@@ -106,3 +106,21 @@ test('untrusted restaurant text is escaped', () => {
     assert.match(html, /&lt;script&gt;/)
     assert.match(html, /&lt;b&gt;Mat&lt;\/b&gt;/)
 })
+
+test('matching dishes show actual prices with cents and keep missing prices absent', () => {
+    const html = render({ ...base, matchedDishes: [
+        { id: 10, name: 'Pizza', price: 125.25 },
+        { id: 11, name: 'Sallad', price: null },
+        { id: 12, name: 'Tillbehör', price: 0 },
+    ] })
+    assert.match(html, /Matchande maträtter/)
+    assert.match(html, /Pizza/)
+    assert.match(html, /Pris: 125,25/)
+    assert.match(html, /Sallad/)
+    assert.match(html, /Pris: 0/)
+    assert.equal((html.match(/Pris: /g) ?? []).length, 2)
+})
+
+test('a restaurant-only match does not invent matching dishes', () => {
+    assert.doesNotMatch(render({ ...base, matchedDishes: [] }), /Matchande maträtter/)
+})

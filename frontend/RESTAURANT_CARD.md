@@ -1,5 +1,10 @@
 # CRAVE-31 – resultatkort
 
+Efter CRAVE-92 visas riktiga sökresultat på startsidan i dessa kort.
+Demonstrationskomponenten finns kvar men visas inte där. Se
+[SEARCH.md](SEARCH.md) för aktuella startinstruktioner och API-kopplingen.
+Beskrivningen av demonstrationen nedan avser det ursprungliga CRAVE-31-läget.
+
 ## Visa demonstrationen
 
 Starta befintlig Keycloak från projektroten om den inte redan körs:

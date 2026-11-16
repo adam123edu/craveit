@@ -1,0 +1,8 @@
+.restaurant-search-results { width: min(100%, 70rem); margin-top: 2.5rem; text-align: left; }
+.restaurant-search-results h2 { margin: 0 0 1.5rem; font-size: 1.5rem; }
+.restaurant-search-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1.5rem; }
+.restaurant-search-details { margin-top: 1.5rem; padding: 1.5rem; border: 1px solid var(--border); border-radius: 1.25rem; background: var(--surface); overflow-wrap: anywhere; }
+.restaurant-search-details h3 { margin-top: 0; }
+.restaurant-search-details a { display: block; margin-bottom: 1rem; color: var(--accent); line-height: 1.6; }
+.restaurant-search-details:focus,
+.restaurant-search-details a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }

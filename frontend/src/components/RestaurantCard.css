@@ -34,6 +34,12 @@
 .restaurant-card-facts > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; }
 .restaurant-card-facts dt { color: var(--muted); }
 .restaurant-card-facts dd { margin: 0; }
+.restaurant-card-dishes { margin-bottom: 1.5rem; }
+.restaurant-card-dishes h4 { margin: 0 0 0.75rem; font-size: 1rem; font-weight: 600; }
+.restaurant-card-dishes ul { margin: 0; padding-left: 1.25rem; }
+.restaurant-card-dishes li { margin-bottom: 0.5rem; line-height: 1.5; }
+.restaurant-card-dishes li span { display: block; }
+.restaurant-card-dishes li span + span { color: var(--muted); font-size: 0.9rem; }
 .restaurant-card .restaurant-card-details { min-height: 2.75rem; margin-top: auto; width: 100%; }
 .restaurant-card-sr-only {
     position: absolute;
