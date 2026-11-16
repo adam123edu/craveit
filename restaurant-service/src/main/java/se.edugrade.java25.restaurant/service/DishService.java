@@ -30,4 +30,11 @@ public class DishService {
     public Optional<DishResponse> getById(Long id) {
         return dishRepository.findById(id).map(dishMapper::toResponse);
     }
+
+    public List<DishResponse> searchDish(String dishName) {
+        return dishRepository.findDishByNameContainingIgnoreCase(dishName)
+                .stream()
+                .map(dishMapper::toResponse)
+                .toList();
+    }
 }
