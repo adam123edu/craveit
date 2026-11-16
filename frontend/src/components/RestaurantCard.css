@@ -1,0 +1,54 @@
+.restaurant-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: 1.25rem;
+    background: var(--surface);
+    color: var(--text);
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.restaurant-card-media {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 1.25rem 1.25rem 0 0;
+    background: var(--input-bg);
+    border-bottom: 1px solid var(--border);
+}
+
+.restaurant-card-media img { width: 100%; height: 100%; object-fit: cover; }
+.restaurant-card-placeholder { padding: 1rem; color: var(--muted); font-size: 0.85rem; }
+.restaurant-card-body { display: flex; flex-direction: column; flex: 1; padding: 1.5rem; }
+.restaurant-card h3 {
+    margin: 0 0 1.25rem;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1.3;
+}
+.restaurant-card-facts { display: grid; gap: 0.75rem; margin: 0 0 1.5rem; }
+.restaurant-card-facts > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; }
+.restaurant-card-facts dt { color: var(--muted); }
+.restaurant-card-facts dd { margin: 0; }
+.restaurant-card .restaurant-card-details { min-height: 2.75rem; margin-top: auto; width: 100%; }
+.restaurant-card-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+.restaurant-card-demo { width: min(100%, 70rem); margin-top: 3rem; text-align: left; }
+.restaurant-card-demo h2 { margin: 0 0 0.75rem; font-size: 1.5rem; }
+.restaurant-card-demo-intro,
+.restaurant-card-demo-status { color: var(--muted); line-height: 1.6; overflow-wrap: anywhere; }
+.restaurant-card-demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1.5rem; margin-top: 1.5rem; }

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Fiktiv restaurangillustration">
+  <rect width="640" height="360" fill="#242029"/>
+  <g fill="none" stroke="#b49bc7" stroke-width="4">
+    <path d="M160 280V105h320v175M145 105h350l-25-40H170z"/>
+    <path d="M275 280V160h90v120M190 155h55v65h-55zM395 155h55v65h-55zM130 280h380"/>
+    <path d="M300 125h40M345 220h4"/>
+  </g>
+  <text x="320" y="325" text-anchor="middle" fill="#c0b7c9" font-family="sans-serif" font-size="16">EXEMPELBILD</text>
+</svg>
