@@ -1,0 +1,17 @@
+@host = http://localhost:8082
+
+### Backend health check
+GET {{host}}/health
+
+> {%
+    client.test("Health check returns 200 OK", function() {
+        client.assert(response.status === 200, "Expected 200 OK");
+        client.assert(response.body.status === "UP", "Expected status UP");
+        client.assert(response.body.name === "restaurant-service", "Expected restaurant-service");
+    });
+%}
+
+
+### Search for dishes by name
+GET {{host}}/api/dishes/search?dishName=pizza
+Accept: application/json

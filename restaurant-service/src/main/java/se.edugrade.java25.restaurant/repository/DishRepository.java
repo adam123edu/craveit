@@ -17,4 +17,7 @@ public interface DishRepository extends JpaRepository<Dish, Long> {
     @Override
     @EntityGraph(attributePaths = "restaurant")
     Optional<Dish> findById(Long id);
+
+    @EntityGraph(attributePaths = "restaurant")
+    List<Dish> findDishByNameContainingIgnoreCase(String dishName);
 }

@@ -1,10 +1,7 @@
 package se.edugrade.java25.restaurant.controller;
 
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import se.edugrade.java25.restaurant.dto.DishResponse;
 import se.edugrade.java25.restaurant.service.DishService;
 
@@ -28,5 +25,11 @@ public class DishController {
     @GetMapping("/{id}")
     public ResponseEntity<DishResponse> getById(@PathVariable Long id) {
         return ResponseEntity.of(dishService.getById(id));
+    }
+
+    // Find dishes that contain the search word, ignoring uppercase and lowercase letters.
+    @GetMapping("/search")
+    public List<DishResponse> searchDish(@RequestParam String dishName) {
+        return dishService.searchDish(dishName);
     }
 }
