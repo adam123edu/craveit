@@ -60,5 +60,63 @@ class RestaurantServiceTest {
 
         assertTrue(service.getById(99L).isEmpty());
     }
+
+    @Test
+    void getByCityReturnsStockholmRestaurants() {
+        Restaurant restaurant = new Restaurant(
+                "Test Stockholm",
+                "Stockholm",
+                "Testgatan 1",
+                "Italienskt",
+                "https://example.com"
+        );
+        restaurant.setId(1L);
+
+        when(repository.findByCityIgnoreCase("Stockholm"))
+                .thenReturn(List.of(restaurant));
+
+        List<RestaurantResponse> result = service.getByCity("Stockholm");
+
+        assertEquals(1, result.size());
+        assertEquals("Stockholm", result.get(0).city());
+        assertEquals("Test Stockholm", result.get(0).name());
+
+        verify(repository).findByCityIgnoreCase("Stockholm");
+    }
+
+    @Test
+    void getByCityReturnsUppsalaRestaurants() {
+        Restaurant restaurant = new Restaurant(
+                "Test Uppsala",
+                "Uppsala",
+                "Testgatan 2",
+                "Svenskt",
+                "https://example.com"
+        );
+        restaurant.setId(2L);
+
+        when(repository.findByCityIgnoreCase("Uppsala"))
+                .thenReturn(List.of(restaurant));
+
+        List<RestaurantResponse> result = service.getByCity("Uppsala");
+
+        assertEquals(1, result.size());
+        assertEquals("Uppsala", result.get(0).city());
+        assertEquals("Test Uppsala", result.get(0).name());
+
+        verify(repository).findByCityIgnoreCase("Uppsala");
+    }
+
+    @Test
+    void getByCityReturnsEmptyListForUnknownCity() {
+        when(repository.findByCityIgnoreCase("Göteborg"))
+                .thenReturn(List.of());
+
+        List<RestaurantResponse> result = service.getByCity("Göteborg");
+
+        assertTrue(result.isEmpty());
+
+        verify(repository).findByCityIgnoreCase("Göteborg");
+    }
 }
 

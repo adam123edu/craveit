@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import se.edugrade.java25.restaurant.dto.RestaurantResponse;
 import se.edugrade.java25.restaurant.service.RestaurantService;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
@@ -21,8 +22,14 @@ public class RestaurantController {
     }
 
     @GetMapping
-    public List<RestaurantResponse> getAll() {
-        return restaurantService.getAll();
+    public List<RestaurantResponse> getAll(
+            @RequestParam(required = false) String city
+    ) {
+        if (city == null || city.isBlank()) {
+            return restaurantService.getAll();
+        }
+
+        return restaurantService.getByCity(city.trim());
     }
 
     @GetMapping("/{id}")

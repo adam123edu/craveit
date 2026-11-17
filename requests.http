@@ -8,3 +8,15 @@ Content-Type: application/json
 {
   "query": "hamburgare i Stockholm, max 200 kr"
 }
+
+### All restaurants
+GET http://localhost:8080/api/restaurants
+
+### Stockholm
+GET http://localhost:8080/api/restaurants?city=Stockholm
+
+### Uppsala
+GET http://localhost:8080/api/restaurants?city=Uppsala
+
+### Check existing dishes
+GET http://localhost:8080/api/dishes
