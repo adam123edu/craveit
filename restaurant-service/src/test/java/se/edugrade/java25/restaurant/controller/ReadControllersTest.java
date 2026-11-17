@@ -141,4 +141,59 @@ class ReadControllersTest {
 
         verifyNoInteractions(dishService);
     }
+
+    @Test
+    void anyoneCanFilterRestaurantsByStockholm() throws Exception {
+        when(restaurantService.getByCity("Stockholm"))
+                .thenReturn(List.of(restaurant));
+
+        mvc.perform(get("/api/restaurants")
+                        .param("city", "Stockholm"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].name").value("Testrestaurangen"))
+                .andExpect(jsonPath("$[0].city").value("Stockholm"))
+                .andExpect(jsonPath("$.length()").value(1));
+
+        verify(restaurantService).getByCity("Stockholm");
+        verify(restaurantService, never()).getAll();
+    }
+
+    @Test
+    void anyoneCanFilterRestaurantsByUppsala() throws Exception {
+        RestaurantResponse uppsalaRestaurant =
+                new RestaurantResponse(
+                        2L,
+                        "Uppsala Restaurang",
+                        "Uppsala",
+                        "Testgatan 2",
+                        "Svenskt",
+                        "https://example.com"
+                );
+
+        when(restaurantService.getByCity("Uppsala"))
+                .thenReturn(List.of(uppsalaRestaurant));
+
+        mvc.perform(get("/api/restaurants")
+                        .param("city", "Uppsala"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].name").value("Uppsala Restaurang"))
+                .andExpect(jsonPath("$[0].city").value("Uppsala"))
+                .andExpect(jsonPath("$.length()").value(1));
+
+        verify(restaurantService).getByCity("Uppsala");
+        verify(restaurantService, never()).getAll();
+    }
+
+    @Test
+    void unknownCityReturnsEmptyJsonArray() throws Exception {
+        when(restaurantService.getByCity("Göteborg"))
+                .thenReturn(List.of());
+
+        mvc.perform(get("/api/restaurants")
+                        .param("city", "Göteborg"))
+                .andExpect(status().isOk())
+                .andExpect(content().json("[]"));
+
+        verify(restaurantService).getByCity("Göteborg");
+    }
 }

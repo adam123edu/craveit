@@ -27,6 +27,13 @@ public class RestaurantService {
                 .toList();
     }
 
+    public List<RestaurantResponse> getByCity(String city) {
+        return restaurantRepository.findByCityIgnoreCase(city)
+                .stream()
+                .map(restaurantMapper::toResponse)
+                .toList();
+    }
+
     public Optional<RestaurantResponse> getById(Long id) {
         return restaurantRepository.findById(id).map(restaurantMapper::toResponse);
     }
