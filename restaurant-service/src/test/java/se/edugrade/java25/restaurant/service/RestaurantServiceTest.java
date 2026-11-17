@@ -7,6 +7,7 @@ import se.edugrade.java25.restaurant.entity.Restaurant;
 import se.edugrade.java25.restaurant.mapper.RestaurantMapper;
 import se.edugrade.java25.restaurant.repository.RestaurantRepository;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
@@ -29,11 +30,12 @@ class RestaurantServiceTest {
     void getAllReturnsMappedResponses() {
         Restaurant entity = new Restaurant("Testrestaurangen", "Stockholm", "Testgatan 1" ,"Italienskt",
                 "https://example.com");
+        entity.setRating(new BigDecimal("4.5"));
         entity.setId(10L);
         when(repository.findAll()).thenReturn(List.of(entity));
 
         assertEquals(List.of(new RestaurantResponse(10L, "Testrestaurangen", "Stockholm", "Testgatan 1", "Italienskt",
-                "https://example.com")), service.getAll());
+                "https://example.com", new BigDecimal("4.5"))), service.getAll());
     }
 
     @Test
@@ -47,11 +49,12 @@ class RestaurantServiceTest {
     void getByIdReturnsMappedResponse() {
         Restaurant entity = new Restaurant("Testrestaurangen", "Stockholm", "Testgatan 1", "Italienskt",
                 "https://example.com");
+        entity.setRating(new BigDecimal("4.5"));
         entity.setId(10L);
         when(repository.findById(10L)).thenReturn(Optional.of(entity));
 
         assertEquals(Optional.of(new RestaurantResponse(10L, "Testrestaurangen", "Stockholm", "Testgatan 1","Italienskt",
-                "https://example.com")), service.getById(10L));
+                "https://example.com",new BigDecimal("4.5"))), service.getById(10L));
     }
 
     @Test

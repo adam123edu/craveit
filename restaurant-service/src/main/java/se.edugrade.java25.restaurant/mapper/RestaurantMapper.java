@@ -16,7 +16,8 @@ public class RestaurantMapper {
                 restaurant.getCity(),
                 restaurant.getAddress(),
                 restaurant.getCategory(),
-                restaurant.getWebsite()
+                restaurant.getWebsite(),
+                restaurant.getRating()
         );
     }
 }

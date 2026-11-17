@@ -41,7 +41,7 @@ class ReadControllersTest {
 
     private final RestaurantResponse restaurant =
             new RestaurantResponse(1L, "Testrestaurangen", "Stockholm", "Testgatan 1","Italienskt",
-                    "https://example.com");
+                    "https://example.com", new BigDecimal("4.5"));
     private final DishResponse dish =
             new DishResponse(10L, 1L, "Testrestaurangen", "Pasta", "Pasta med tomatsås", new BigDecimal("129.00"));
 
@@ -167,7 +167,8 @@ class ReadControllersTest {
                         "Uppsala",
                         "Testgatan 2",
                         "Svenskt",
-                        "https://example.com"
+                        "https://example.com",
+                        new BigDecimal("4.5")
                 );
 
         when(restaurantService.getByCity("Uppsala"))
@@ -178,6 +179,7 @@ class ReadControllersTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].name").value("Uppsala Restaurang"))
                 .andExpect(jsonPath("$[0].city").value("Uppsala"))
+                .andExpect(jsonPath("$[0].rating").value(4.5))
                 .andExpect(jsonPath("$.length()").value(1));
 
         verify(restaurantService).getByCity("Uppsala");
