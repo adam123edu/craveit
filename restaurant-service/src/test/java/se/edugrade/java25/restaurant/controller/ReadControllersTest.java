@@ -12,6 +12,7 @@ import se.edugrade.java25.restaurant.dto.DishResponse;
 import se.edugrade.java25.restaurant.dto.RestaurantResponse;
 import se.edugrade.java25.restaurant.service.DishService;
 import se.edugrade.java25.restaurant.service.RestaurantService;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -197,5 +198,50 @@ class ReadControllersTest {
                 .andExpect(content().json("[]"));
 
         verify(restaurantService).getByCity("Göteborg");
+    }
+
+    @Test
+    void searchDishesByPriceRangeReturnsMatchingDishes() throws Exception {
+        when(dishService.searchByFilters(
+                null,
+                new BigDecimal("100.01"),
+                new BigDecimal("200.00")
+        )).thenReturn(List.of(dish));
+
+        mvc.perform(get("/api/dishes/search")
+                        .param("minPrice", "100.01")
+                        .param("maxPrice", "200.00")
+                        .with(user("testuser")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].name").value("Pasta"))
+                .andExpect(jsonPath("$[0].price").value(129.00));
+
+        verify(dishService).searchByFilters(
+                null,
+                new BigDecimal("100.01"),
+                new BigDecimal("200.00")
+        );
+    }
+
+    @Test
+    void searchDishesWithInvalidPriceRangeReturnsBadRequest() throws Exception {
+
+        when(dishService.searchByFilters(
+                null,
+                new BigDecimal("300.00"),
+                new BigDecimal("100.00")
+        )).thenThrow(new IllegalArgumentException(
+                "Minimum price cannot be greater than maximum price"
+        ));
+
+        mvc.perform(get("/api/dishes/search")
+                        .param("minPrice", "300.00")
+                        .param("maxPrice", "100.00")
+                        .with(user("testuser")))
+                .andExpect(status().isBadRequest())
+                .andExpect(content().string(
+                        "Minimum price cannot be greater than maximum price"
+                ));
     }
 }

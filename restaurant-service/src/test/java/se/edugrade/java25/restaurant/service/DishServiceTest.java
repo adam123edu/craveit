@@ -62,5 +62,122 @@ class DishServiceTest {
 
         assertTrue(service.getById(99L).isEmpty());
     }
+
+    @Test
+    void searchByFiltersReturnsDishesWithinPriceRange() {
+        Restaurant restaurant = new Restaurant(
+                "Testrestaurangen",
+                "Stockholm",
+                "Testgatan 1",
+                "Italienskt",
+                "https://example.com"
+        );
+        restaurant.setId(1L);
+
+        Dish dish = new Dish(
+                "Pasta",
+                "Pasta med tomatsås",
+                new BigDecimal("129.00"),
+                restaurant
+        );
+        dish.setId(10L);
+
+        when(repository.searchByFilters(
+                null,
+                new BigDecimal("100.01"),
+                new BigDecimal("200.00")
+        )).thenReturn(List.of(dish));
+
+        List<DishResponse> result = service.searchByFilters(
+                null,
+                new BigDecimal("100.01"),
+                new BigDecimal("200.00")
+        );
+
+        assertEquals(1, result.size());
+        assertEquals("Pasta", result.getFirst().name());
+        assertEquals(new BigDecimal("129.00"), result.getFirst().price());
+
+        verify(repository).searchByFilters(
+                null,
+                new BigDecimal("100.01"),
+                new BigDecimal("200.00")
+        );
+    }
+
+    @Test
+    void searchByFiltersRejectsInvalidPriceRange() {
+        BigDecimal minPrice = new BigDecimal("300.00");
+        BigDecimal maxPrice = new BigDecimal("100.00");
+
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> service.searchByFilters(null, minPrice, maxPrice)
+        );
+
+        assertEquals(
+                "Minimum price cannot be greater than maximum price",
+                exception.getMessage()
+        );
+
+        verifyNoInteractions(repository);
+    }
+
+    @Test
+    void searchByFiltersRejectsNegativeMinimumPrice() {
+        BigDecimal minPrice = new BigDecimal("-50.00");
+
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> service.searchByFilters(null, minPrice, null)
+        );
+
+        assertEquals(
+                "Minimum price cannot be negative",
+                exception.getMessage()
+        );
+
+        verifyNoInteractions(repository);
+    }
+
+    @Test
+    void searchByFiltersRejectsNegativeMaximumPrice() {
+        BigDecimal maxPrice = new BigDecimal("-100.00");
+
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> service.searchByFilters(null, null, maxPrice)
+        );
+
+        assertEquals(
+                "Maximum price cannot be negative",
+                exception.getMessage()
+        );
+
+        verifyNoInteractions(repository);
+    }
+
+    @Test
+    void searchByFiltersNormalizesBlankSearchTerm() {
+        when(repository.searchByFilters(
+                null,
+                null,
+                new BigDecimal("100.00")
+        )).thenReturn(List.of());
+
+        List<DishResponse> results = service.searchByFilters(
+                "   ",
+                null,
+                new BigDecimal("100.00")
+        );
+
+        assertTrue(results.isEmpty());
+
+        verify(repository).searchByFilters(
+                null,
+                null,
+                new BigDecimal("100.00")
+        );
+    }
 }
 
