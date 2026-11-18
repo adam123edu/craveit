@@ -2,16 +2,20 @@ import HealthStatus from './components/HealthStatus'
 import RestaurantSearch from './components/RestaurantSearch'
 import ThemeSelector from './components/ThemeSelector'
 import { isLoggedIn, login, logout, username } from './auth'
+import './layout.css'
 
-// Maträtterna som gungar på startsidan
-const FOODS = ['🍔', '🍣', '🌮', '🍕', '🥗']
+function BrandMark() {
+    return <svg viewBox="0 0 100 90" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
+        <path d="M12 74h76M18 68a32 32 0 0 1 64 0M46 35a4 4 0 0 1 8 0M48 22c-7-7 7-9 1-17M59 25c-6-7 7-9 2-16" />
+    </svg>
+}
 
 export default function App() {
     return (
         <>
             <header className="topbar">
                 <span className="logo">
-                    <span aria-hidden="true">🍽️</span> Crave<span className="logo-accent">IT</span>
+                    <BrandMark /> CraveIt
                 </span>
                 <div className="topbar-right">
                     <ThemeSelector />
@@ -25,24 +29,15 @@ export default function App() {
             </header>
 
             <main className="hero">
-                <p className="badge">AI-tips på restauranger i Stockholm och Uppsala</p>
+                <div className="hero-brand" aria-hidden="true"><BrandMark /><span>CraveIt</span></div>
                 <h1>
-                    Från <em>”Vad är jag sugen på?”</em> till <em>”Här vill jag äta!”</em>
+                    <span className="slogan-line">Från <em>”Vad är jag sugen på?”</em></span>{' '}
+                    <span className="slogan-line">till <em>”Här vill jag äta!”</em></span>
                 </h1>
-                <p className="lead">
-                    Hitta restauranger efter namn, mattyp eller det du är sugen på.
-                </p>
                 <RestaurantSearch />
-                <div className="foods" aria-hidden="true">
-                    {FOODS.map((food, index) => (
-                        <span key={food} style={{animationDelay: index * 0.2 + 's'}}>
-                            {food}
-                        </span>
-                    ))}
-                </div>
             </main>
 
-            <footer className="footer">CraveIT © 2026</footer>
+            <footer className="footer">CraveIt © 2026 · Stockholm & Uppsala</footer>
         </>
     )
 }

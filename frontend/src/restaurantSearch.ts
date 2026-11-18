@@ -70,14 +70,13 @@ function isDish(item: unknown) {
 
 export async function searchRestaurants(query: string, options: {
     baseUrl: string
-    accessToken: string
+    accessToken?: string
     signal?: AbortSignal
 }): Promise<RestaurantSearchResult[]> {
     const term = query.trim()
     if (!term) return []
-    if (!options.accessToken) throw new RestaurantSearchError(401)
     const base = options.baseUrl.replace(/\/+$/, '')
-    const request = { signal: options.signal, headers: { Authorization: `Bearer ${options.accessToken}` } }
+    const request: RequestInit = { signal: options.signal, headers: options.accessToken ? { Authorization: `Bearer ${options.accessToken}` } : {} }
     const [restaurants, dishes] = await Promise.all([
         fetch(`${base}/api/restaurants`, request).then(response => readList<RestaurantResponse>(response, isRestaurant)),
         fetch(`${base}/api/dishes/search?${new URLSearchParams({ dishName: term })}`, request)

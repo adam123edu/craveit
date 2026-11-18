@@ -1,0 +1,111 @@
+/* Gemensamt visuellt skal. Framtida sidor kan använda samma header och main
+   utan att införa frågesteg, routing eller nya behörigheter här. */
+:root {
+    --display-font: Georgia, 'Times New Roman', serif;
+    --ambient: rgba(112, 85, 132, 0.08);
+}
+
+/* Startsidan: fotografisk miljö och höjdanpassad första vy. */
+body {
+    background: linear-gradient(rgba(247,245,249,.86), rgba(247,245,249,.74)), url('/restaurant-interior.png') center / cover fixed;
+}
+:root[data-theme='dark'] body {
+    background: linear-gradient(rgba(13,10,17,.25), rgba(13,10,17,.2)), url('/restaurant-interior.png') center / cover fixed;
+}
+
+:root[data-theme='dark'] { --ambient: rgba(180, 155, 199, 0.09); }
+
+body {
+    background: radial-gradient(ellipse at 85% 35%, var(--ambient), transparent 55%),
+        radial-gradient(ellipse at 10% 90%, var(--ambient), transparent 50%), var(--bg);
+}
+
+.topbar { align-items: center; max-width: 90rem; width: 100%; margin-inline: auto; padding-block: 1.5rem; }
+.logo { display: inline-flex; align-items: center; gap: 0.5rem; flex-shrink: 0; font: 400 1.8rem var(--display-font); letter-spacing: -0.04em; }
+.logo svg { width: 2.25rem; height: 2.25rem; color: var(--accent); }
+.topbar-right { min-width: 0; }
+.health-item { font-size: 0.75rem; box-shadow: none; }
+.health-name { overflow-wrap: anywhere; }
+
+.hero { justify-content: flex-start; padding-top: clamp(2rem, 7vw, 5rem); padding-bottom: 4rem; }
+.hero-brand { display: flex; flex-direction: column; align-items: center; margin-bottom: 2rem; }
+.hero-brand svg { width: 5.5rem; height: 5rem; color: var(--accent); }
+.hero-brand span { font: 400 clamp(3.75rem, 10vw, 5.5rem)/1.1 var(--display-font); letter-spacing: -0.055em; }
+.hero-brand::after { content: ''; width: 4rem; height: 1px; background: var(--accent); margin-top: 1.75rem; opacity: 0.75; }
+.hero h1 { max-width: 30ch; font: italic 400 clamp(1.65rem, 4vw, 2.65rem)/1.3 var(--display-font); letter-spacing: -0.025em; text-wrap: balance; }
+.hero h1 em { color: var(--text); }
+.lead { max-width: 40ch; font-size: 1rem; margin-top: 1.25rem; }
+
+button { min-height: 2.75rem; box-shadow: none; }
+button.primary { border-radius: 999px; padding-inline: 1.5rem; }
+.crave-search-demo { max-width: 42rem; margin-top: 2.5rem; padding: clamp(1rem, 3vw, 2rem); background: var(--surface); border-radius: 1.75rem; }
+.crave-search label { font-size: clamp(1.4rem, 3vw, 1.75rem); }
+.crave-search-input-wrap { border-radius: 1.5rem; }
+.crave-search .crave-search-submit { border-radius: 999px; }
+.restaurant-search-results { margin-top: 3.5rem; }
+.restaurant-search-results h2 { font: 400 2rem var(--display-font); }
+.restaurant-card { border-radius: 1.5rem; }
+.restaurant-card-media { border-radius: 1.5rem 1.5rem 0 0; }
+.footer { border-top: 1px solid var(--border); letter-spacing: 0.04em; }
+
+@media (max-width: 640px) {
+    .topbar { align-items: flex-start; gap: 1rem; }
+    .topbar-right { width: 100%; gap: 0.75rem; }
+    .health { width: 100%; order: 1; justify-content: flex-start; }
+    .hero { padding-top: 2rem; }
+    .hero-brand { margin-bottom: 1.5rem; }
+    .crave-search-demo { margin-top: 2rem; }
+}
+/* Dessa regler ligger sist f r att ers tta det tidigare luftiga sidskalet. */
+body { background: linear-gradient(rgba(247,245,249,.86), rgba(247,245,249,.74)), url('/restaurant-interior.png') center / cover fixed; }
+:root[data-theme='dark'] body { background: linear-gradient(rgba(13,10,17,.22), rgba(13,10,17,.18)), url('/restaurant-interior.png') center / cover fixed; }
+.topbar { padding-block: clamp(.5rem, 1.8svh, 1rem); }
+.topbar .logo { font-size: 1.35rem; }
+.topbar .logo svg { width: 1.75rem; height: 1.75rem; }
+.health { display: none; }
+.hero { flex: 1; padding: clamp(.75rem, 3svh, 2rem) 1.25rem 1rem; justify-content: center; }
+.hero-brand { margin-bottom: clamp(.75rem, 2.5svh, 1.75rem); }
+.hero-brand svg { height: clamp(3rem, 8svh, 5rem); width: 5rem; }
+.hero-brand span { font-size: clamp(3.25rem, 9svh, 5.5rem); }
+.hero-brand::after { margin-top: clamp(.75rem, 2svh, 1.5rem); }
+.hero h1 { font-size: clamp(1.4rem, 3.6svh, 2.5rem); max-width: 28ch; }
+.crave-search-demo { margin-top: clamp(1.25rem, 4svh, 2.75rem); width: min(100%, 30rem); padding: 0; border: 0; background: transparent; }
+.crave-search label { font-family: inherit; font-size: clamp(1.1rem, 2.8svh, 1.5rem); margin-bottom: 1rem; }
+.crave-search-hint { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.crave-search-controls { flex-direction: column; gap: clamp(.75rem, 2svh, 1.25rem); }
+.crave-search-input-wrap { background: var(--input-bg); border-color: var(--input-border); box-shadow: 0 8px 32px #00000012; }
+:root[data-theme='dark'] .crave-search-input-wrap { background: rgba(50,40,58,.86); }
+.crave-search .crave-search-submit { width: 100%; min-height: 3.25rem; background: linear-gradient(155deg, var(--accent-hover), var(--accent)); }
+.crave-search-status:empty { display: none; }
+.footer { padding: .75rem; border: 0; font-size: .7rem; }
+.restaurant-search-results { padding: 1.5rem; border-radius: 1.5rem; background: var(--bg); }
+@media (max-width: 640px) {
+    .topbar { flex-direction: row; align-items: center; padding-inline: 1rem; }
+    .topbar-right { width: auto; gap: .5rem; }
+    .topbar .logo { display: none; }
+    .topbar-right { margin-left: auto; }
+    .hero { padding-top: .5rem; }
+    body, :root[data-theme='dark'] body { background-position: 38% center; }
+    .hero-brand { margin-bottom: 1.25rem; }
+    .crave-search-demo { margin-top: 2rem; }
+}
+@media (max-height: 600px) {
+    .hero-brand svg { height: 2.5rem; }
+    .hero-brand span { font-size: 2.75rem; }
+    .hero-brand::after { margin-top: .5rem; }
+    .hero-brand { margin-bottom: .75rem; }
+    .hero h1 { font-size: 1.3rem; }
+    .crave-search-demo { margin-top: 1rem; }
+    .crave-search label { margin-bottom: .5rem; }
+}
+
+/* Två sammanhållna sloganrader, även på smala skärmar. */
+.hero h1 {
+    width: 100%;
+    max-width: 36rem;
+    text-align: center;
+    font-size: clamp(1rem, min(5.5vw, 3.6svh), 2.5rem);
+}
+.slogan-line { display: block; white-space: nowrap; }
+.crave-search label,
+.crave-search-status { text-align: center; }
