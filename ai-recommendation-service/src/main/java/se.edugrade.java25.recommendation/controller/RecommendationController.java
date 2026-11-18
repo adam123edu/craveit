@@ -1,24 +1,27 @@
 package se.edugrade.java25.recommendation.controller;
 
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import se.edugrade.java25.recommendation.dto.RankedRestaurant;
 import se.edugrade.java25.recommendation.dto.RecommendationRequest;
 import se.edugrade.java25.recommendation.dto.RecommendationResponse;
-
-import java.util.List;
+import se.edugrade.java25.recommendation.service.RecommendationService;
 
 @RestController
 @RequestMapping("/api/recommendations")
 public class RecommendationController {
 
-    @PostMapping
-    public RecommendationResponse recommend(@RequestBody RecommendationRequest request) {
-        RankedRestaurant first = new RankedRestaurant(1, 1L, "Burger House", "Good quality meat");
-        RankedRestaurant second = new RankedRestaurant(2, 2L, "Sushi Life", "Cheaper options");
+    private final RecommendationService recommendationService;
 
-        return new RecommendationResponse(List.of(first, second));
+    public RecommendationController(RecommendationService recommendationService) {
+        this.recommendationService = recommendationService;
+
+    }
+
+    @PostMapping
+    public RecommendationResponse recommend(@Valid @RequestBody RecommendationRequest request) {
+        return recommendationService.recommend(request.query());
     }
 }
