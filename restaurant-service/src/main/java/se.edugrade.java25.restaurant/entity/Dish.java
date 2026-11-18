@@ -6,7 +6,8 @@ import java.math.BigDecimal;
 
 
 @Entity
-@Table(name = "dishes")
+// Prevents duplicate dishes at the same restaurant.
+@Table(name = "dishes", uniqueConstraints = @UniqueConstraint(columnNames = {"restaurant_id", "name"}))
 public class Dish {
 
     @Id
