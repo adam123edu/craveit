@@ -1,5 +1,7 @@
 package se.edugrade.java25.restaurant.dto;
 
+import java.math.BigDecimal;
+
 // Det klienten får tillbaka för en restaurang, aldrig själva entiteten
 public record RestaurantResponse(
         Long id,
@@ -7,6 +9,7 @@ public record RestaurantResponse(
         String city,
         String address,
         String category,
-        String website
+        String website,
+        BigDecimal rating
 ) {
 }

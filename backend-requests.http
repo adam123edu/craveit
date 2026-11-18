@@ -1,4 +1,4 @@
-@host = http://localhost:8082
+@host = http://localhost:8080
 
 ### Backend health check
 GET {{host}}/health
@@ -14,4 +14,21 @@ GET {{host}}/health
 
 ### Search for dishes by name
 GET {{host}}/api/dishes/search?dishName=pizza
+Accept: application/json
+
+
+### Stockholm – Lilla Ego (4.9)
+GET {{host}}/api/restaurants/149
+Accept: application/json
+
+### Pelikan – 4.4
+GET {{host}}/api/restaurants/166
+Accept: application/json
+
+### Hambergs Fisk – 4.5
+GET {{host}}/api/restaurants/102
+Accept: application/json
+
+### Grillhouse Uppsala – 3.7
+GET {{host}}/api/restaurants/100
 Accept: application/json
