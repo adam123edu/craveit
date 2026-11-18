@@ -2,11 +2,15 @@ package se.edugrade.java25.restaurant.entity;
 
 import jakarta.persistence.*;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.ArrayList;
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.DecimalMax;
 
 @Entity
-@Table(name = "restaurants")
+// Prevents duplicate restaurants in the same city.
+@Table(name = "restaurants", uniqueConstraints = @UniqueConstraint(columnNames = {"name", "city"}))
 public class Restaurant {
 
     @Id
@@ -15,10 +19,16 @@ public class Restaurant {
 
     @Column(nullable = false)
     private String name;
+    @Column(nullable = false)
     private String city;
     private String address;
     private String category;
     private String website;
+    // Fictional average rating between 1.0 and 5.0.
+    @DecimalMin("1.0")
+    @DecimalMax("5.0")
+    @Column(precision = 2, scale = 1)
+    private BigDecimal rating;
     @OneToMany(mappedBy = "restaurant", cascade = CascadeType.ALL)
     private List<Dish> dishes = new ArrayList<>();
 
@@ -88,6 +98,12 @@ public class Restaurant {
     public void setWebsite(String website) {
         this.website = website;
     }
+    public BigDecimal getRating() {
+        return rating;
+    }
 
+    public void setRating(BigDecimal rating) {
+        this.rating = rating;
+    }
 
 }
