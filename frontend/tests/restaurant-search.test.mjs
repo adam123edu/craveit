@@ -62,10 +62,13 @@ test('empty query makes no network requests', async t => {
     assert.equal(mock.mock.callCount(), 0)
 })
 
-test('missing token fails before network requests', async t => {
-    const mock = t.mock.method(globalThis, 'fetch', () => { throw new Error('Unexpected fetch') })
-    await assert.rejects(searchRestaurants('pizza', { baseUrl: '', accessToken: '' }), error => error.status === 401)
-    assert.equal(mock.mock.callCount(), 0)
+test('guests search without sending an Authorization header', async t => {
+    const mock = t.mock.method(globalThis, 'fetch', async (_url, options) => {
+        assert.equal(options.headers.Authorization, undefined)
+        return Response.json([])
+    })
+    assert.deepEqual(await searchRestaurants('pizza', { baseUrl: '' }), [])
+    assert.equal(mock.mock.callCount(), 2)
 })
 
 for (const status of [401, 403, 500]) {
