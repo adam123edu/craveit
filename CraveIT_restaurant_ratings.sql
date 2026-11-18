@@ -43,6 +43,7 @@ UPDATE restaurants SET rating = 4.1 WHERE LOWER(TRIM(name)) = LOWER(TRIM('Restau
 UPDATE restaurants SET rating = 4.6 WHERE LOWER(TRIM(name)) = LOWER(TRIM('Riche')) AND LOWER(TRIM(city)) = LOWER(TRIM('Stockholm'));
 UPDATE restaurants SET rating = 4.2 WHERE LOWER(TRIM(name)) = LOWER(TRIM('Ristorante Portofino')) AND LOWER(TRIM(city)) = LOWER(TRIM('Stockholm'));
 UPDATE restaurants SET rating = 4.7 WHERE LOWER(TRIM(name)) = LOWER(TRIM('Shanti Classic')) AND LOWER(TRIM(city)) = LOWER(TRIM('Stockholm'));
+UPDATE restaurants SET rating = 4.7 WHERE LOWER(TRIM(name)) = LOWER(TRIM('Shanti Touch of Bengal')) AND LOWER(TRIM(city)) = LOWER(TRIM('Stockholm'));
 UPDATE restaurants SET rating = 4.2 WHERE LOWER(TRIM(name)) = LOWER(TRIM('Slingerbulten')) AND LOWER(TRIM(city)) = LOWER(TRIM('Stockholm'));
 UPDATE restaurants SET rating = 4.9 WHERE LOWER(TRIM(name)) = LOWER(TRIM('STHLM Brunch Club')) AND LOWER(TRIM(city)) = LOWER(TRIM('Stockholm'));
 UPDATE restaurants SET rating = 4.0 WHERE LOWER(TRIM(name)) = LOWER(TRIM('Stockholms Fisk')) AND LOWER(TRIM(city)) = LOWER(TRIM('Stockholm'));
