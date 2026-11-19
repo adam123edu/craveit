@@ -8,6 +8,9 @@ import org.springframework.web.bind.annotation.RestController;
 import se.edugrade.java25.restaurant.dto.RestaurantResponse;
 import se.edugrade.java25.restaurant.service.RestaurantService;
 import org.springframework.web.bind.annotation.RequestParam;
+import se.edugrade.java25.restaurant.dto.RestaurantSearchResponse;
+import java.math.BigDecimal;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 
 import java.util.List;
 
@@ -32,8 +35,23 @@ public class RestaurantController {
         return restaurantService.getByCity(city.trim());
     }
 
+    @GetMapping("/search")
+    public List<RestaurantSearchResponse> searchRestaurants(
+            @RequestParam String city,
+            @RequestParam BigDecimal maxPrice
+    ) {
+        return restaurantService.searchRestaurants(city, maxPrice);
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<RestaurantResponse> getById(@PathVariable Long id) {
         return ResponseEntity.of(restaurantService.getById(id));
+    }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<String> handleInvalidSearch(
+            IllegalArgumentException ex
+    ) {
+        return ResponseEntity.badRequest().body(ex.getMessage());
     }
 }

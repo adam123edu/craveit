@@ -37,4 +37,15 @@ public interface DishRepository extends JpaRepository<Dish, Long> {
             @Param("minPrice") BigDecimal minPrice,
             @Param("maxPrice") BigDecimal maxPrice
     );
+
+    @EntityGraph(attributePaths = "restaurant")
+    @Query("""
+    SELECT d FROM Dish d
+    WHERE LOWER(d.restaurant.city) = LOWER(:city)
+      AND d.price <= :maxPrice
+    """)
+    List<Dish> findByCityAndMaxPrice(
+            @Param("city") String city,
+            @Param("maxPrice") BigDecimal maxPrice
+    );
 }

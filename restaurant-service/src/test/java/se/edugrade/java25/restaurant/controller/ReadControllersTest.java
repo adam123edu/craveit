@@ -13,6 +13,8 @@ import se.edugrade.java25.restaurant.dto.RestaurantResponse;
 import se.edugrade.java25.restaurant.service.DishService;
 import se.edugrade.java25.restaurant.service.RestaurantService;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
+import se.edugrade.java25.restaurant.dto.DishSearchResponse;
+import se.edugrade.java25.restaurant.dto.RestaurantSearchResponse;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -243,5 +245,137 @@ class ReadControllersTest {
                 .andExpect(content().string(
                         "Minimum price cannot be greater than maximum price"
                 ));
+    }
+
+
+    // Combined restaurant search endpoint
+    @Test
+    void searchRestaurantsReturns200WithResults() throws Exception {
+        RestaurantSearchResponse response = new RestaurantSearchResponse(
+                1L,
+                "Bella Italia",
+                "Stockholm",
+                "Testgatan 1",
+                "Italian",
+                "https://example.com",
+                new BigDecimal("4.7"),
+                List.of(
+                        new DishSearchResponse(
+                                10L,
+                                "Pasta",
+                                "Fresh pasta",
+                                new BigDecimal("150.00")
+                        ),
+                        new DishSearchResponse(
+                                11L,
+                                "Pizza",
+                                "Margherita pizza",
+                                new BigDecimal("200.00")
+                        )
+                )
+        );
+
+        when(restaurantService.searchRestaurants(
+                "Stockholm",
+                new BigDecimal("250.00")
+        )).thenReturn(List.of(response));
+
+        mvc.perform(get("/api/restaurants/search")
+                        .param("city", "Stockholm")
+                        .param("maxPrice", "250.00"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].id").value(1))
+                .andExpect(jsonPath("$[0].name").value("Bella Italia"))
+                .andExpect(jsonPath("$[0].city").value("Stockholm"))
+                .andExpect(jsonPath("$[0].rating").value(4.7))
+                .andExpect(jsonPath("$[0].dishes.length()").value(2))
+                .andExpect(jsonPath("$[0].dishes[0].name").value("Pasta"))
+                .andExpect(jsonPath("$[0].dishes[0].price").value(150.00))
+                .andExpect(jsonPath("$[0].dishes[1].name").value("Pizza"))
+                .andExpect(jsonPath("$[0].dishes[1].price").value(200.00));
+
+        verify(restaurantService).searchRestaurants(
+                "Stockholm",
+                new BigDecimal("250.00")
+        );
+    }
+
+    @Test
+    void searchRestaurantsReturnsEmptyArrayWhenNoMatches() throws Exception {
+        when(restaurantService.searchRestaurants(
+                "Stockholm",
+                new BigDecimal("50.00")
+        )).thenReturn(List.of());
+
+        mvc.perform(get("/api/restaurants/search")
+                        .param("city", "Stockholm")
+                        .param("maxPrice", "50.00"))
+                .andExpect(status().isOk())
+                .andExpect(content().json("[]"));
+
+        verify(restaurantService).searchRestaurants(
+                "Stockholm",
+                new BigDecimal("50.00")
+        );
+    }
+
+    @Test
+    void searchRestaurantsReturns400ForNegativePrice() throws Exception {
+        when(restaurantService.searchRestaurants(
+                "Stockholm",
+                new BigDecimal("-50.00")
+        )).thenThrow(new IllegalArgumentException(
+                "Maximum price must be zero or greater"
+        ));
+
+        mvc.perform(get("/api/restaurants/search")
+                        .param("city", "Stockholm")
+                        .param("maxPrice", "-50.00"))
+                .andExpect(status().isBadRequest())
+                .andExpect(content().string(
+                        "Maximum price must be zero or greater"
+                ));
+    }
+
+    @Test
+    void searchRestaurantsReturns400ForEmptyCity() throws Exception {
+        when(restaurantService.searchRestaurants(
+                "",
+                new BigDecimal("250.00")
+        )).thenThrow(new IllegalArgumentException(
+                "City is required"
+        ));
+
+        mvc.perform(get("/api/restaurants/search")
+                        .param("city", "")
+                        .param("maxPrice", "250.00"))
+                .andExpect(status().isBadRequest())
+                .andExpect(content().string("City is required"));
+    }
+
+    @Test
+    void searchRestaurantsReturns400ForMissingParameters() throws Exception {
+        // Missing maxPrice
+        mvc.perform(get("/api/restaurants/search")
+                        .param("city", "Stockholm"))
+                .andExpect(status().isBadRequest());
+
+        // Missing city
+        mvc.perform(get("/api/restaurants/search")
+                        .param("maxPrice", "250.00"))
+                .andExpect(status().isBadRequest());
+
+        verifyNoInteractions(restaurantService);
+    }
+
+    @Test
+    void searchRestaurantsReturns400ForInvalidPriceFormat() throws Exception {
+        mvc.perform(get("/api/restaurants/search")
+                        .param("city", "Stockholm")
+                        .param("maxPrice", "not-a-number"))
+                .andExpect(status().isBadRequest());
+
+        verifyNoInteractions(restaurantService);
     }
 }
