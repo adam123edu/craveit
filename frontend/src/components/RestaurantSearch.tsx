@@ -7,11 +7,8 @@ import { searchRestaurants } from '../restaurantSearch'
 import type { RestaurantSearchResult } from '../restaurantSearch'
 import './RestaurantSearch.css'
 
-type SearchState =
-    | { status: 'idle' }
-    | { status: 'loading'; query: string }
-    | { status: 'success'; query: string; results: RestaurantSearchResult[] }
-    | { status: 'error'; message: string }
+import { executeSearch, emptySearchMessage, SearchError } from '../searchSupport'
+import type { SearchState } from '../searchSupport'
 
 function safeWebsite(value: string | null) {
     if (!value) return null
@@ -23,7 +20,7 @@ function safeWebsite(value: string | null) {
 
 export default function RestaurantSearch() {
     const [query, setQuery] = useState('')
-    const [state, setState] = useState<SearchState>({ status: 'idle' })
+    const [state, setState] = useState<SearchState<RestaurantSearchResult>>({ status: 'idle' })
     const [selected, setSelected] = useState<RestaurantSearchResult | null>(null)
     const request = useRef<AbortController | null>(null)
     const details = useRef<HTMLElement | null>(null)
@@ -47,28 +44,22 @@ export default function RestaurantSearch() {
         setSelected(null)
         if (!term) { setState({ status: 'idle' }); return }
         setState({ status: 'loading', query: term })
-        try {
+        const outcome = await executeSearch(term, async (text, signal) => {
             try {
                 if (isLoggedIn()) await keycloak.updateToken(30)
             } catch {
-                throw new Error('Din inloggning behöver förnyas. Logga in igen och försök på nytt.')
+                throw new SearchError('Din inloggning behöver förnyas. Logga in igen och försök på nytt.')
             }
-            if (controller.signal.aborted) return
-            const results = await searchRestaurants(term, {
+            signal.throwIfAborted()
+            return searchRestaurants(text, {
                 baseUrl: RESTAURANT_API_URL,
                 accessToken: keycloak.token ?? '',
-                signal: AbortSignal.any([controller.signal, AbortSignal.timeout(15_000)]),
+                signal,
             })
-            if (!controller.signal.aborted) setState({ status: 'success', query: term, results })
-        } catch (error) {
-            if (!controller.signal.aborted) {
-                setState({ status: 'error', message: error instanceof TypeError
-                    ? 'Kunde inte kontakta restaurangtjänsten. Kontrollera anslutningen och försök igen.'
-                    : error instanceof Error && error.name === 'TimeoutError'
-                        ? 'Sökningen tog för lång tid. Försök igen.'
-                        : error instanceof Error ? error.message : 'Sökningen misslyckades. Försök igen.' })
-            }
-        }
+        }, { signal: controller.signal })
+        if (controller.signal.aborted || outcome.status === 'cancelled') return
+        if (outcome.status === 'success') setState({ ...outcome, query: term })
+        else setState(outcome)
     }
 
     const website = selected ? safeWebsite(selected.website) : null
@@ -79,7 +70,7 @@ export default function RestaurantSearch() {
                 <p className="crave-search-status" role="status">
                     {state.status === 'loading' ? `Söker efter ”${state.query}”…`
                         : state.status === 'success' ? state.results.length === 0
-                            ? `Inga restauranger hittades för ”${state.query}”. Prova en annan maträtt, mattyp eller ett restaurangnamn.`
+                            ? emptySearchMessage(state.query)
                             : `${state.results.length} restauranger hittades för ”${state.query}”.`
                             : ''}
                 </p>
