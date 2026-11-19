@@ -13,6 +13,8 @@ import se.edugrade.java25.restaurant.entity.Restaurant;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -462,5 +464,202 @@ class DishRepositoryIntegrationTest {
 
         assertEquals(1, results.size());
         assertEquals("Exact Budget", results.getFirst().getName());
+    }
+
+
+    //Combined restaurant search - city and max price
+    @Test
+    void findByCityAndMaxPriceFiltersCorrectly() {
+        // Arrange: restaurants in two different cities
+        Restaurant stockholm = new Restaurant(
+                "Stockholm Restaurant",
+                "Stockholm",
+                "Test Street 10",
+                "Italian",
+                "https://example.com"
+        );
+
+        Restaurant uppsala = new Restaurant(
+                "Uppsala Restaurant",
+                "Uppsala",
+                "Test Street 11",
+                "Italian",
+                "https://example.com"
+        );
+
+        entityManager.persist(stockholm);
+        entityManager.persist(uppsala);
+
+        entityManager.persist(new Dish(
+                "Stockholm Cheap",
+                "Budget meal",
+                new BigDecimal("100.00"),
+                stockholm
+        ));
+
+        entityManager.persist(new Dish(
+                "Stockholm Medium",
+                "Regular meal",
+                new BigDecimal("200.00"),
+                stockholm
+        ));
+
+        entityManager.persist(new Dish(
+                "Stockholm Expensive",
+                "Premium meal",
+                new BigDecimal("300.00"),
+                stockholm
+        ));
+
+        entityManager.persist(new Dish(
+                "Uppsala Cheap",
+                "Budget meal",
+                new BigDecimal("90.00"),
+                uppsala
+        ));
+
+        entityManager.flush();
+        entityManager.clear();
+
+        // Act
+        List<Dish> results = dishRepository.findByCityAndMaxPrice(
+                "Stockholm",
+                new BigDecimal("250.00")
+        );
+
+        // Assert: only two Stockholm dishes within budget
+        assertEquals(2, results.size());
+
+        Set<String> names = results.stream()
+                .map(Dish::getName)
+                .collect(Collectors.toSet());
+
+        assertEquals(
+                Set.of("Stockholm Cheap", "Stockholm Medium"),
+                names
+        );
+
+        assertTrue(results.stream().allMatch(
+                dish -> dish.getRestaurant()
+                        .getCity()
+                        .equals("Stockholm")
+        ));
+
+        assertTrue(results.stream().allMatch(
+                dish -> dish.getPrice()
+                        .compareTo(new BigDecimal("250.00")) <= 0
+        ));
+    }
+
+    @Test
+    void findByCityAndMaxPriceIsCaseInsensitive() {
+        Restaurant restaurant = new Restaurant(
+                "Case Restaurant",
+                "Stockholm",
+                "Test Street 12",
+                "Italian",
+                "https://example.com"
+        );
+
+        entityManager.persist(restaurant);
+
+        entityManager.persist(new Dish(
+                "Test Pasta",
+                "Pasta dish",
+                new BigDecimal("120.00"),
+                restaurant
+        ));
+
+        entityManager.flush();
+        entityManager.clear();
+
+        List<Dish> lowercase = dishRepository.findByCityAndMaxPrice(
+                "stockholm",
+                new BigDecimal("200.00")
+        );
+
+        List<Dish> uppercase = dishRepository.findByCityAndMaxPrice(
+                "STOCKHOLM",
+                new BigDecimal("200.00")
+        );
+
+        assertEquals(1, lowercase.size());
+        assertEquals(1, uppercase.size());
+
+        assertEquals(
+                lowercase.getFirst().getId(),
+                uppercase.getFirst().getId()
+        );
+    }
+
+    @Test
+    void findByCityAndMaxPriceIncludesExactPrice() {
+        Restaurant restaurant = new Restaurant(
+                "Exact Price Restaurant",
+                "Stockholm",
+                "Test Street 13",
+                "Italian",
+                "https://example.com"
+        );
+
+        entityManager.persist(restaurant);
+
+        entityManager.persist(new Dish(
+                "Exact Price Dish",
+                "Exactly at budget limit",
+                new BigDecimal("250.00"),
+                restaurant
+        ));
+
+        entityManager.persist(new Dish(
+                "Above Limit Dish",
+                "Just above budget",
+                new BigDecimal("250.01"),
+                restaurant
+        ));
+
+        entityManager.flush();
+        entityManager.clear();
+
+        List<Dish> results = dishRepository.findByCityAndMaxPrice(
+                "Stockholm",
+                new BigDecimal("250.00")
+        );
+
+        assertEquals(1, results.size());
+        assertEquals(
+                "Exact Price Dish",
+                results.getFirst().getName()
+        );
+    }
+
+    @Test
+    void findByCityAndMaxPriceReturnsEmptyWhenNoMatches() {
+        Restaurant restaurant = new Restaurant(
+                "Expensive Restaurant",
+                "Stockholm",
+                "Test Street 14",
+                "Italian",
+                "https://example.com"
+        );
+
+        entityManager.persist(restaurant);
+
+        entityManager.persist(new Dish(
+                "Expensive Dish",
+                "Premium meal",
+                new BigDecimal("500.00"),
+                restaurant
+        ));
+
+        entityManager.flush();
+        entityManager.clear();
+
+        List<Dish> results = dishRepository.findByCityAndMaxPrice(
+                "Stockholm",
+                new BigDecimal("100.00")
+        );
+
+        assertTrue(results.isEmpty());
     }
 }
