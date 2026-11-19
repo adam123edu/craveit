@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import SearchField from './SearchField'
 import RestaurantCard from './RestaurantCard'
-import { isLoggedIn, keycloak, login } from '../auth'
+import { isLoggedIn, keycloak } from '../auth'
 import { RESTAURANT_API_URL } from '../api'
 import { searchRestaurants } from '../restaurantSearch'
 import type { RestaurantSearchResult } from '../restaurantSearch'
@@ -43,16 +43,12 @@ export default function RestaurantSearch() {
         const term = value.trim()
         setSelected(null)
         if (!term) { setState({ status: 'idle' }); return }
-        if (!isLoggedIn()) {
-            setState({ status: 'error', message: 'Logga in för att söka efter restauranger och maträtter.' })
-            return
-        }
         setState({ status: 'loading', query: term })
         const outcome = await executeSearch(term, async (text, signal) => {
             try {
-                await keycloak.updateToken(30)
+                if (isLoggedIn()) await keycloak.updateToken(30)
             } catch {
-                throw new SearchError('Din inloggning beh?ver f?rnyas. Logga in igen och f?rs?k p? nytt.')
+                throw new SearchError('Din inloggning behöver förnyas. Logga in igen och försök på nytt.')
             }
             signal.throwIfAborted()
             return searchRestaurants(text, {
@@ -76,10 +72,9 @@ export default function RestaurantSearch() {
                         : state.status === 'success' ? state.results.length === 0
                             ? emptySearchMessage(state.query)
                             : `${state.results.length} restauranger hittades för ”${state.query}”.`
-                            : state.status === 'idle' ? 'Sök efter ett restaurangnamn, en maträtt eller en mattyp.' : ''}
+                            : ''}
                 </p>
                 {state.status === 'error' && <p className="crave-search-status" role="alert">{state.message}</p>}
-                {!isLoggedIn() && <button type="button" className="primary" onClick={login}>Logga in för att söka</button>}
             </section>
             {state.status === 'success' && state.results.length > 0 && (
                 <section className="restaurant-search-results" aria-labelledby="search-results-title">

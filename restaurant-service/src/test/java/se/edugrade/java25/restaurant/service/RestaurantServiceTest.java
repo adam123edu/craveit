@@ -6,6 +6,8 @@ import se.edugrade.java25.restaurant.dto.RestaurantResponse;
 import se.edugrade.java25.restaurant.entity.Restaurant;
 import se.edugrade.java25.restaurant.mapper.RestaurantMapper;
 import se.edugrade.java25.restaurant.repository.RestaurantRepository;
+import se.edugrade.java25.restaurant.entity.Dish;
+import se.edugrade.java25.restaurant.repository.DishRepository;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -18,12 +20,19 @@ import static org.mockito.Mockito.*;
 class RestaurantServiceTest {
 
     private RestaurantRepository repository;
+    private DishRepository dishRepository;
     private RestaurantService service;
 
     @BeforeEach
     void setUp() {
         repository = mock(RestaurantRepository.class);
-        service = new RestaurantService(repository, new RestaurantMapper());
+        dishRepository = mock(DishRepository.class);
+
+        service = new RestaurantService(
+                repository,
+                new RestaurantMapper(),
+                dishRepository
+        );
     }
 
     @Test
@@ -120,6 +129,156 @@ class RestaurantServiceTest {
         assertTrue(result.isEmpty());
 
         verify(repository).findByCityIgnoreCase("Göteborg");
+    }
+
+    // CRAVE-95: Combined restaurant search
+
+    @Test
+    void searchRestaurantsReturnsMatchingRestaurantsWithDishes() {
+        Restaurant restaurant = new Restaurant(
+                "Bella Italia", "Stockholm", "Testgatan 1",
+                "Italian", "https://example.com"
+        );
+        restaurant.setId(1L);
+        restaurant.setRating(new BigDecimal("4.7"));
+
+        Dish pasta = new Dish(
+                "Pasta Carbonara", "Creamy pasta",
+                new BigDecimal("150.00"), restaurant
+        );
+        pasta.setId(10L);
+
+        Dish pizza = new Dish(
+                "Margherita", "Classic pizza",
+                new BigDecimal("200.00"), restaurant
+        );
+        pizza.setId(11L);
+
+        when(dishRepository.findByCityAndMaxPrice(
+                "Stockholm", new BigDecimal("250.00")
+        )).thenReturn(List.of(pasta, pizza));
+
+        var result = service.searchRestaurants(
+                "Stockholm", new BigDecimal("250.00")
+        );
+
+        assertEquals(1, result.size());
+        assertEquals("Bella Italia", result.getFirst().name());
+        assertEquals("Stockholm", result.getFirst().city());
+        assertEquals(0, new BigDecimal("4.7")
+                .compareTo(result.getFirst().rating()));
+
+        assertEquals(2, result.getFirst().dishes().size());
+        assertEquals("Pasta Carbonara",
+                result.getFirst().dishes().get(0).name());
+        assertEquals("Margherita",
+                result.getFirst().dishes().get(1).name());
+
+        verify(dishRepository).findByCityAndMaxPrice(
+                "Stockholm", new BigDecimal("250.00")
+        );
+    }
+
+    @Test
+    void searchRestaurantsGroupsDishesByRestaurant() {
+        Restaurant italian = new Restaurant(
+                "Bella Italia", "Stockholm", "Testgatan 1",
+                "Italian", "https://example.com"
+        );
+        italian.setId(1L);
+
+        Restaurant japanese = new Restaurant(
+                "Sushi House", "Stockholm", "Testgatan 2",
+                "Japanese", "https://example.com"
+        );
+        japanese.setId(2L);
+
+        Dish pasta = new Dish(
+                "Pasta", "Pasta dish",
+                new BigDecimal("150.00"), italian
+        );
+
+        Dish pizza = new Dish(
+                "Pizza", "Pizza dish",
+                new BigDecimal("180.00"), italian
+        );
+
+        Dish sushi = new Dish(
+                "Sushi", "Sushi dish",
+                new BigDecimal("120.00"), japanese
+        );
+
+        when(dishRepository.findByCityAndMaxPrice(
+                "Stockholm", new BigDecimal("200.00")
+        )).thenReturn(List.of(pasta, sushi, pizza));
+
+        var result = service.searchRestaurants(
+                "Stockholm", new BigDecimal("200.00")
+        );
+
+        assertEquals(2, result.size());
+
+        var italianResult = result.stream()
+                .filter(r -> r.name().equals("Bella Italia"))
+                .findFirst()
+                .orElseThrow();
+
+        var japaneseResult = result.stream()
+                .filter(r -> r.name().equals("Sushi House"))
+                .findFirst()
+                .orElseThrow();
+
+        assertEquals(2, italianResult.dishes().size());
+        assertEquals(1, japaneseResult.dishes().size());
+    }
+
+    @Test
+    void searchRestaurantsReturnsEmptyListWhenNoMatches() {
+        when(dishRepository.findByCityAndMaxPrice(
+                "Stockholm", new BigDecimal("50.00")
+        )).thenReturn(List.of());
+
+        var result = service.searchRestaurants(
+                "Stockholm", new BigDecimal("50.00")
+        );
+
+        assertTrue(result.isEmpty());
+    }
+
+    @Test
+    void searchRestaurantsTrimsCity() {
+        service.searchRestaurants(
+                "  Stockholm  ", new BigDecimal("250.00")
+        );
+
+        verify(dishRepository).findByCityAndMaxPrice(
+                "Stockholm", new BigDecimal("250.00")
+        );
+    }
+
+    @Test
+    void searchRestaurantsRejectsInvalidParameters() {
+        assertThrows(IllegalArgumentException.class,
+                () -> service.searchRestaurants(
+                        null, new BigDecimal("250.00")));
+
+        assertThrows(IllegalArgumentException.class,
+                () -> service.searchRestaurants(
+                        "", new BigDecimal("250.00")));
+
+        assertThrows(IllegalArgumentException.class,
+                () -> service.searchRestaurants(
+                        "   ", new BigDecimal("250.00")));
+
+        assertThrows(IllegalArgumentException.class,
+                () -> service.searchRestaurants(
+                        "Stockholm", null));
+
+        assertThrows(IllegalArgumentException.class,
+                () -> service.searchRestaurants(
+                        "Stockholm", new BigDecimal("-1.00")));
+
+        verifyNoInteractions(dishRepository);
     }
 }
 
