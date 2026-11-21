@@ -33,7 +33,7 @@ class RecommendationControllerTest {
     @Test
     void returnsTheRankedList() throws Exception {
         when(recommendationService.recommend("ramen")).thenReturn(
-                new RecommendationResponse(List.of(new RankedRestaurant(1, 3L, "Ai Japansk Restaurang", "Bra ramen"))));
+                new RecommendationResponse(List.of(new RankedRestaurant(1, 3L, "Ai Japansk Restaurang", "Bra ramen")), null));
 
         mockMvc.perform(post("/api/recommendations")
                         .contentType(MediaType.APPLICATION_JSON)

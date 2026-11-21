@@ -10,7 +10,8 @@ import tools.jackson.databind.json.JsonMapper;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class RecommendationServiceTest {
@@ -31,6 +32,7 @@ class RecommendationServiceTest {
         assertEquals("Amazing Thai", response.recommendations().get(0).restaurantName());
         assertEquals(2, response.recommendations().get(1).rank());
         assertEquals("Kvarnen", response.recommendations().get(1).restaurantName());
+        assertNull(response.message());
     }
 
     @Test
@@ -62,10 +64,26 @@ class RecommendationServiceTest {
     }
 
     @Test
-    void throwsWhenTheAnswerIsWrongEveryTime() {
+    void showsAllRestaurantsWhenTheAnswerIsWrongEveryTime() {
         RecommendationService service = new RecommendationService(prompt -> "Jag vet inte", catalog, mapper);
 
-        assertThrows(AiClientException.class, () -> service.recommend("mat"));
+        RecommendationResponse response = service.recommend("mat");
+
+        assertEquals(catalog.all().size(), response.recommendations().size());
+        assertNotNull(response.message());
+    }
+
+    @Test
+    void showsAllRestaurantsWhenAiIsDown() {
+        RecommendationService service = new RecommendationService(prompt -> {
+            throw new AiClientException("AI nere");
+        }, catalog, mapper);
+
+        RecommendationResponse response = service.recommend("mat");
+
+        assertEquals(catalog.all().size(), response.recommendations().size());
+        assertNull(response.recommendations().get(0).reason());
+        assertNotNull(response.message());
     }
 
     @Test
