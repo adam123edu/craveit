@@ -2,6 +2,13 @@ spring:
   application:
     name: ai-recommendation-service
 
+  # Keycloak-realmens adress, Spring Security kontrollerar token mot den
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:8180/realms/craveit}
+
 server:
   # Use the environment variable PORT or default to 8081
   port: ${PORT:8081}
@@ -14,6 +21,10 @@ ai:
   api-key: ${ONEMIN_API_KEY:}
   model: gpt-4.1-mini
 
+# Frontendens adress, används för CORS i SecurityConfig
+app:
+  frontend-url: ${FRONTEND_URL:http://localhost:5173}
+  
 # Adressen till restaurant-service
 restaurant-service:
     base-url: ${RESTAURANT_SERVICE_URL:http://localhost:8080}
