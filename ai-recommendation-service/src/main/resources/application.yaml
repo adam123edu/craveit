@@ -14,6 +14,6 @@ ai:
   api-key: ${ONEMIN_API_KEY:}
   model: gpt-4.1-mini
 
-  # Adressen till restaurant-service
-  restaurant-service:
+# Adressen till restaurant-service
+restaurant-service:
     base-url: ${RESTAURANT_SERVICE_URL:http://localhost:8080}
