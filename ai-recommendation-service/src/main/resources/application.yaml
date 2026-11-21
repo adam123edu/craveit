@@ -24,3 +24,7 @@ ai:
 # Frontendens adress, används för CORS i SecurityConfig
 app:
   frontend-url: ${FRONTEND_URL:http://localhost:5173}
+  
+# Adressen till restaurant-service
+restaurant-service:
+    base-url: ${RESTAURANT_SERVICE_URL:http://localhost:8080}
