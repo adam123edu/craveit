@@ -26,6 +26,8 @@ public class RecommendationService {
 
     private static final Logger log = LoggerFactory.getLogger(RecommendationService.class);
     private static final int MAX_ATTEMPTS = 2;
+    private static final int MAX_RESTAURANTS_TO_AI = 20;
+    private static final int MAX_DISHES_PER_RESTAURANT = 10;
 
     private final AiClient aiClient;
     private final RestaurantServiceClient restaurantServiceClient;
@@ -61,12 +63,13 @@ public class RecommendationService {
     // Frågar AI:n och försöker igen en gång om svaret har fel format
     private List<RankedRestaurant> pickWithAi(RecommendationRequest request,
                                               List<RestaurantSearchResponse> restaurants) {
-        String prompt = buildPrompt(request, restaurants);
+        List<RestaurantSearchResponse> forPrompt = limitForPrompt(restaurants);
+        String prompt = buildPrompt(request, forPrompt);
 
         for (int attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
             String answer = aiClient.ask(prompt);
             try {
-                return parse(answer, restaurants);
+                return parse(answer, forPrompt);
             } catch (IllegalArgumentException e) {
                 log.warn("AI:ns svar hade fel format (försök {}): {}", attempt, e.getMessage());
             }
@@ -90,6 +93,25 @@ public class RecommendationService {
                         .comparing(RestaurantSearchResponse::rating,
                                 Comparator.nullsLast(Comparator.reverseOrder()))
                         .thenComparing(RestaurantSearchResponse::name))
+                .toList();
+    }
+
+    // Prompten kostar per tecken och har en övre gräns, så vi skickar bara de högst
+    // betygsatta restaurangerna och ett urval av varje restaurangs billigaste rätter
+    private List<RestaurantSearchResponse> limitForPrompt(List<RestaurantSearchResponse> restaurants) {
+        return sortByRating(restaurants).stream()
+                .limit(MAX_RESTAURANTS_TO_AI)
+                .map(r -> {
+                    if (r.dishes() == null || r.dishes().size() <= MAX_DISHES_PER_RESTAURANT) {
+                        return r;
+                    }
+                    List<DishSearchResponse> fewer = r.dishes().stream()
+                            .sorted(Comparator.comparing(DishSearchResponse::price))
+                            .limit(MAX_DISHES_PER_RESTAURANT)
+                            .toList();
+                    return new RestaurantSearchResponse(r.id(), r.name(), r.city(), r.address(),
+                            r.category(), r.website(), r.rating(), fewer);
+                })
                 .toList();
     }
 
