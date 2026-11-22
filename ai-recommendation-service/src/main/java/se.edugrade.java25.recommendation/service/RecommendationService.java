@@ -6,14 +6,18 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import se.edugrade.java25.recommendation.client.AiClient;
 import se.edugrade.java25.recommendation.client.AiClientException;
+import se.edugrade.java25.recommendation.client.RestaurantServiceClient;
+import se.edugrade.java25.recommendation.dto.DishSearchResponse;
 import se.edugrade.java25.recommendation.dto.RankedRestaurant;
+import se.edugrade.java25.recommendation.dto.RecommendationRequest;
 import se.edugrade.java25.recommendation.dto.RecommendationResponse;
-import se.edugrade.java25.recommendation.model.RestaurantCatalog;
-import se.edugrade.java25.recommendation.model.RestaurantOption;
+import se.edugrade.java25.recommendation.dto.RestaurantSearchResponse;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.ObjectMapper;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 
@@ -24,34 +28,45 @@ public class RecommendationService {
     private static final int MAX_ATTEMPTS = 2;
 
     private final AiClient aiClient;
-    private final RestaurantCatalog catalog;
+    private final RestaurantServiceClient restaurantServiceClient;
     private final ObjectMapper objectMapper;
 
-    public RecommendationService(AiClient aiClient, RestaurantCatalog catalog, ObjectMapper objectMapper) {
+    public RecommendationService(AiClient aiClient,
+                                 RestaurantServiceClient restaurantServiceClient,
+                                 ObjectMapper objectMapper) {
         this.aiClient = aiClient;
-        this.catalog = catalog;
+        this.restaurantServiceClient = restaurantServiceClient;
         this.objectMapper = objectMapper;
     }
 
-    // Ber AI:n rangordna. Svarar AI:n inte visas restaurangerna utan rangordning, i stället för 502 (Bad Gateway)
-    public RecommendationResponse recommend(String query) {
+    // Hämtar restauranger från restaurant-service och låter AI:n välja ut de som passar.
+    // Svarar inte AI:n visas restaurangerna ändå, sorterade på betyg men utan motivering
+    public RecommendationResponse recommend(RecommendationRequest request) {
+        List<RestaurantSearchResponse> restaurants =
+                restaurantServiceClient.search(request.city(), request.maxPrice());
+
+        if (restaurants.isEmpty()) {
+            return new RecommendationResponse(List.of(), null);
+        }
+
         try {
-            return new RecommendationResponse(rankWithAi(query), null);
+            return new RecommendationResponse(pickWithAi(request, restaurants), null);
         } catch (AiClientException e) {
-            log.warn("AI-tjänsten svarade inte, visar restauranger utan rangordning: {}", e.getMessage());
-            return new RecommendationResponse(withoutRanking(),
-                    "AI-rangordningen är inte tillgänglig just nu. Här är restaurangerna utan rangordning.");
+            log.warn("AI-tjänsten svarade inte, visar restaurangerna utan AI-urval: {}", e.getMessage());
+            return new RecommendationResponse(withoutAi(restaurants),
+                    "AI-urvalet är inte tillgängligt just nu. Här är restaurangerna sorterade på betyg.");
         }
     }
 
     // Frågar AI:n och försöker igen en gång om svaret har fel format
-    private List<RankedRestaurant> rankWithAi(String query) {
-        String prompt = buildPrompt(query);
+    private List<RankedRestaurant> pickWithAi(RecommendationRequest request,
+                                              List<RestaurantSearchResponse> restaurants) {
+        String prompt = buildPrompt(request, restaurants);
 
         for (int attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
             String answer = aiClient.ask(prompt);
             try {
-                return parse(answer);
+                return parse(answer, restaurants);
             } catch (IllegalArgumentException e) {
                 log.warn("AI:ns svar hade fel format (försök {}): {}", attempt, e.getMessage());
             }
@@ -59,89 +74,143 @@ public class RecommendationService {
         throw new AiClientException("AI-tjänsten svarade inte i rätt format");
     }
 
-    // Alla restauranger i listans ordning, utan motivering från AI:n
-    private List<RankedRestaurant> withoutRanking() {
+    // Alla restauranger sorterade på betyg, utan motivering från AI:n
+    private List<RankedRestaurant> withoutAi(List<RestaurantSearchResponse> restaurants) {
         List<RankedRestaurant> result = new ArrayList<>();
-        for (RestaurantOption restaurant : catalog.all()) {
-            result.add(new RankedRestaurant(result.size() + 1, restaurant.id(), restaurant.name(), null));
+        for (RestaurantSearchResponse r : sortByRating(restaurants)) {
+            result.add(toRanked(r, result.size() + 1, r.dishes(), null));
         }
         return result;
     }
 
-    String buildPrompt(String query) {
-        StringBuilder list = new StringBuilder();
-        for (RestaurantOption r : catalog.all()) {
-            list.append("- id ").append(r.id()).append(": ").append(r.name())
-                    .append(" (").append(r.city()).append(", ").append(r.category()).append(")");
-            if (!r.menu().isBlank()) {
-                list.append(". Meny: ").append(r.menu());
-            }
-            list.append("\n");
-        }
-
-        return """
-                Du är en restaurangguide. Välj de restauranger i listan som bäst passar \
-                användarens önskemål och rangordna dem, bästa först. Välj högst 3.
-                
-                Regler:
-                - Använd BARA restauranger ur listan nedan. Hitta aldrig på egna restauranger, rätter, priser eller recensioner.
-                - Priser är i kronor. Om användaren anger en budget, nämn bara rätter som kostar under budgeten.
-                - Saknas meny för en restaurang, gissa inte på rätter eller priser. Gå då på kategori.
-                - Om ingen restaurang passar, svara med en tom lista.
-                - Svara ENDAST med JSON, utan förklaringar och utan kodblock, i exakt detta format:
-                {"recommendations":[{"restaurantId":1,"reason":"kort motivering på svenska"}]}
-                
-                Restauranger:
-                %s
-                Användarens önskemål: %s
-                """.formatted(list, query);
+    // Högst betyg först, lika betyg sorteras A-Ö. Saknas betyg hamnar restaurangen sist.
+    private List<RestaurantSearchResponse> sortByRating(List<RestaurantSearchResponse> restaurants) {
+        return restaurants.stream()
+                .sorted(Comparator
+                        .comparing(RestaurantSearchResponse::rating,
+                                Comparator.nullsLast(Comparator.reverseOrder()))
+                        .thenComparing(RestaurantSearchResponse::name))
+                .toList();
     }
 
-    private List<RankedRestaurant> parse(String answer) {
-// AI:n lägger ibland ```json runt svaret, så vi plockar ut allt mellan första { och sista
+    private RankedRestaurant toRanked(RestaurantSearchResponse r, int rank,
+                                      List<DishSearchResponse> dishes, String reason) {
+        return new RankedRestaurant(rank, r.id(), r.name(), r.city(), r.address(),
+                r.category(), r.website(), r.rating(), dishes, reason);
+    }
+
+    String buildPrompt(RecommendationRequest request, List<RestaurantSearchResponse> restaurants) {
+        StringBuilder list = new StringBuilder();
+        for (RestaurantSearchResponse r : restaurants) {
+            list.append("- id ").append(r.id()).append(": ").append(r.name())
+                    .append(" (").append(r.city()).append(", ").append(r.category()).append(")\n");
+            if (r.dishes() != null) {
+                for (DishSearchResponse d : r.dishes()) {
+                    list.append("    rätt-id ").append(d.id()).append(": ").append(d.name())
+                            .append(" ").append(d.price()).append(" kr");
+                    if (d.description() != null && !d.description().isBlank()) {
+                        list.append(" - ").append(d.description());
+                    }
+                    list.append("\n");
+                }
+            }
+        }
+
+        String allergens = (request.allergens() == null || request.allergens().isEmpty())
+                ? "inga angivna"
+                : String.join(", ", request.allergens());
+
+        return """
+                Du är en restaurangguide. Välj ut de restauranger i listan som passar användarens \
+                önskemål. Välj högst 5. Rangordna dem inte, det gör vi själva.
+
+                Regler:
+                - Använd BARA restauranger och rätter ur listan nedan. Hitta aldrig på egna.
+                - Välj också ut vilka av restaurangens rätter som passar önskemålet.
+                - Allergener: listan nedan har bara rättens namn och beskrivning, inte ingredienser. \
+                Välj bort rätter som uppenbart innehåller ett allergen användaren vill undvika. \
+                Påstå aldrig att en rätt är fri från ett allergen.
+                - Om ingen restaurang passar, svara med en tom lista.
+                - Svara ENDAST med JSON, utan förklaringar och utan kodblock, i exakt detta format:
+                {"recommendations":[{"restaurantId":1,"dishIds":[10,11],"reason":"kort motivering på svenska"}]}
+
+                Restauranger och rätter:
+                %s
+                Användarens önskemål: %s
+                Allergener att undvika: %s
+                """.formatted(list, request.query(), allergens);
+    }
+
+    private List<RankedRestaurant> parse(String answer, List<RestaurantSearchResponse> restaurants) {
+        // AI:n lägger ibland ```json runt svaret, så vi plockar ut allt mellan första { och sista }
         int start = answer.indexOf('{');
         int end = answer.lastIndexOf('}');
         if (start < 0 || end < start) {
-            throw new IllegalArgumentException("Ingen json i svaret");
+            throw new IllegalArgumentException("Ingen JSON i svaret");
         }
 
-        AiRanking ranking;
+        AiPicks picks;
         try {
-            ranking = objectMapper.readValue(answer.substring(start, end + 1), AiRanking.class);
+            picks = objectMapper.readValue(answer.substring(start, end + 1), AiPicks.class);
         } catch (JacksonException e) {
             throw new IllegalArgumentException("Ogiltig JSON", e);
         }
-        if (ranking == null || ranking.recommendations() == null) {
+        if (picks == null || picks.recommendations() == null) {
             throw new IllegalArgumentException("Fältet recommendations saknas");
         }
 
-        List<RankedRestaurant> result = new ArrayList<>();
-        for (AiPick pick : ranking.recommendations()) {
-            Optional<RestaurantOption> found = catalog.all().stream()
+        // Plocka ut de restauranger AI:n valde, och kasta allt som inte finns i listan
+        List<RestaurantSearchResponse> chosen = new ArrayList<>();
+        List<AiPick> validPicks = new ArrayList<>();
+        for (AiPick pick : picks.recommendations()) {
+            Optional<RestaurantSearchResponse> found = restaurants.stream()
                     .filter(r -> r.id().equals(pick.restaurantId()))
                     .findFirst();
             if (found.isEmpty()) {
                 continue; // AI:n hittade på en restaurang, den kastar vi
             }
-            RestaurantOption restaurant = found.get();
-            boolean alreadyAdded = result.stream().anyMatch(r -> r.restaurantId().equals(restaurant.id()));
-            if (!alreadyAdded) {
-                result.add(new RankedRestaurant(result.size() + 1, restaurant.id(), restaurant.name(), pick.reason()));
+            RestaurantSearchResponse restaurant = found.get();
+            if (chosen.stream().noneMatch(r -> r.id().equals(restaurant.id()))) {
+                chosen.add(restaurant);
+                validPicks.add(pick);
             }
         }
 
-        if (result.isEmpty() && !ranking.recommendations().isEmpty()) {
+        if (chosen.isEmpty() && !picks.recommendations().isEmpty()) {
             throw new IllegalArgumentException("Inget av förslagen fanns i listan");
+        }
+
+        // Vår kod bestämmer ordningen, inte AI:n
+        List<RankedRestaurant> result = new ArrayList<>();
+        for (RestaurantSearchResponse r : sortByRating(chosen)) {
+            AiPick pick = validPicks.stream()
+                    .filter(p -> p.restaurantId().equals(r.id()))
+                    .findFirst()
+                    .orElseThrow();
+            result.add(toRanked(r, result.size() + 1, pickDishes(r, pick), pick.reason()));
         }
         return result;
     }
 
+    // Bara rätter som AI:n valde och som faktiskt finns hos restaurangen
+    private List<DishSearchResponse> pickDishes(RestaurantSearchResponse restaurant, AiPick pick) {
+        if (restaurant.dishes() == null) {
+            return List.of();
+        }
+        if (pick.dishIds() == null || pick.dishIds().isEmpty()) {
+            return restaurant.dishes();
+        }
+        return restaurant.dishes().stream()
+                .filter(d -> pick.dishIds().contains(d.id()))
+                .toList();
+    }
+
     // Det vi förväntar oss att AI:n svarar med
     @JsonIgnoreProperties(ignoreUnknown = true)
-    record AiRanking(List<AiPick> recommendations) {
+    record AiPicks(List<AiPick> recommendations) {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    record AiPick(Long restaurantId, String reason) {
+    record AiPick(Long restaurantId, List<Long> dishIds, String reason) {
     }
 }

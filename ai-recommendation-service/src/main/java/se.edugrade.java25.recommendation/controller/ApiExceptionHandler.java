@@ -7,6 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import se.edugrade.java25.recommendation.client.AiClientException;
+import se.edugrade.java25.recommendation.client.RestaurantServiceException;
 
 
 @RestControllerAdvice
@@ -23,5 +24,12 @@ public class ApiExceptionHandler {
         log.warn("AI-anrop misslyckades: {}", e.getMessage(), e);
         return ResponseEntity.status(HttpStatus.BAD_GATEWAY)
                 .body(new ErrorResponse("AI-tjänsten kunde inte svara just nu"));
+    }
+
+    @ExceptionHandler(RestaurantServiceException.class)
+    public ResponseEntity<ErrorResponse> handleRestaurantServiceFailure(RestaurantServiceException e) {
+        log.warn("Anropet till restaurant-service misslyckades: {}", e.getMessage(), e);
+        return ResponseEntity.status(HttpStatus.BAD_GATEWAY)
+                .body(new ErrorResponse("Kunde inte hämta resuranger just nu"));
     }
 }

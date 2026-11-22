@@ -22,6 +22,6 @@ public class RecommendationController {
 
     @PostMapping
     public RecommendationResponse recommend(@Valid @RequestBody RecommendationRequest request) {
-        return recommendationService.recommend(request.query());
+        return recommendationService.recommend(request);
     }
 }
