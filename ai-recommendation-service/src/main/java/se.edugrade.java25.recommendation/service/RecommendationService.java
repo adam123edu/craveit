@@ -33,18 +33,39 @@ public class RecommendationService {
         this.objectMapper = objectMapper;
     }
 
+    // Ber AI:n rangordna. Svarar AI:n inte visas restaurangerna utan rangordning, i stället för 502 (Bad Gateway)
     public RecommendationResponse recommend(String query) {
+        try {
+            return new RecommendationResponse(rankWithAi(query), null);
+        } catch (AiClientException e) {
+            log.warn("AI-tjänsten svarade inte, visar restauranger utan rangordning: {}", e.getMessage());
+            return new RecommendationResponse(withoutRanking(),
+                    "AI-rangordningen är inte tillgänglig just nu. Här är restaurangerna utan rangordning.");
+        }
+    }
+
+    // Frågar AI:n och försöker igen en gång om svaret har fel format
+    private List<RankedRestaurant> rankWithAi(String query) {
         String prompt = buildPrompt(query);
 
         for (int attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
             String answer = aiClient.ask(prompt);
             try {
-                return new RecommendationResponse(parse(answer));
+                return parse(answer);
             } catch (IllegalArgumentException e) {
                 log.warn("AI:ns svar hade fel format (försök {}): {}", attempt, e.getMessage());
             }
         }
         throw new AiClientException("AI-tjänsten svarade inte i rätt format");
+    }
+
+    // Alla restauranger i listans ordning, utan motivering från AI:n
+    private List<RankedRestaurant> withoutRanking() {
+        List<RankedRestaurant> result = new ArrayList<>();
+        for (RestaurantOption restaurant : catalog.all()) {
+            result.add(new RankedRestaurant(result.size() + 1, restaurant.id(), restaurant.name(), null));
+        }
+        return result;
     }
 
     String buildPrompt(String query) {
