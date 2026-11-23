@@ -1,0 +1,17 @@
+.question-flow { width: min(100%, 42rem); margin-top: clamp(1rem, 3svh, 2rem); text-align: center; }
+.question-flow h2 { font: 400 clamp(1.4rem, 3svh, 2rem)/1.25 var(--display-font); margin: 0 0 1.25rem; }
+.question-flow h2:focus { outline: none; }
+.flow-progress { color: var(--muted); font-size: .8rem; margin: 0 0 .75rem; }
+.question-flow input { width: 100%; padding: 1rem; border: 1px solid var(--input-border); border-radius: 1.5rem; background: var(--input-bg); color: var(--text); font: inherit; }
+.question-flow input:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.flow-choices { display: flex; justify-content: center; flex-wrap: wrap; gap: .75rem; }
+.flow-choices span { display: contents; }
+.flow-choices button { min-width: 8rem; padding: .75rem 1.25rem; }
+.flow-choices button[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.flow-navigation { display: flex; justify-content: center; gap: 1rem; margin-top: 1.25rem; }
+.flow-navigation button { min-width: 7rem; }
+.flow-navigation button:disabled { opacity: .5; cursor: default; }
+.flow-warning { font-size: .8rem; line-height: 1.5; color: var(--muted); }
+.flow-results { display: grid; gap: 1rem; }
+.flow-results > div { text-align: left; background: var(--surface); border-radius: 1.5rem; padding: 1rem; }
+@media (max-height: 760px) { .hero:has(.question-flow) .hero-brand svg { height: 2rem; } .hero:has(.question-flow) .hero-brand span { font-size: 2.5rem; } .hero:has(.question-flow) .hero-brand { margin-bottom: .75rem; } }

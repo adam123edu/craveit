@@ -4,7 +4,7 @@ import './RestaurantCard.css'
 
 export type RestaurantCardProps = {
     restaurant: RestaurantCardData
-    onShowDetails: (restaurant: RestaurantCardData) => void
+    onShowDetails?: (restaurant: RestaurantCardData) => void
 }
 
 const decimal = new Intl.NumberFormat('sv-SE', { maximumFractionDigits: 1 })
@@ -39,7 +39,7 @@ export default function RestaurantCard({ restaurant, onShowDetails }: Restaurant
                 <h3 id={titleId}>{name}</h3>
                 <dl className="restaurant-card-facts">
                     <div><dt>Mat</dt><dd>{category?.trim() || 'Mattyp saknas'}</dd></div>
-                    <div><dt>Prisnivå</dt><dd>{priceLevel?.trim() || 'Prisuppgift saknas'}</dd></div>
+                    {priceLevel?.trim() && <div><dt>Prisnivå</dt><dd>{priceLevel}</dd></div>}
                     <div>
                         <dt>Betyg</dt>
                         <dd>{hasRating ? `${decimal.format(rating)} av 5` : 'Betyg saknas'}</dd>
@@ -58,9 +58,9 @@ export default function RestaurantCard({ restaurant, onShowDetails }: Restaurant
                 </dl>
                 {restaurant.matchedDishes && restaurant.matchedDishes.length > 0 && (
                     <div className="restaurant-card-dishes">
-                        <h4>Matchande maträtter</h4>
+                        <h4>Maträtter</h4>
                         <ul>
-                            {restaurant.matchedDishes.map(dish => (
+                            {restaurant.matchedDishes.slice(0, 3).map(dish => (
                                 <li key={dish.id}>
                                     <span>{dish.name}</span>
                                     {typeof dish.price === 'number' && Number.isFinite(dish.price) && dish.price >= 0 && (
@@ -71,9 +71,9 @@ export default function RestaurantCard({ restaurant, onShowDetails }: Restaurant
                         </ul>
                     </div>
                 )}
-                <button type="button" className="primary restaurant-card-details" onClick={() => onShowDetails(restaurant)}>
+                {onShowDetails && <button type="button" className="primary restaurant-card-details" onClick={() => onShowDetails(restaurant)}>
                     Visa mer <span className="restaurant-card-sr-only">om {name}</span>
-                </button>
+                </button>}
             </div>
         </article>
     )

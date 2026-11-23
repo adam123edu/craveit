@@ -43,7 +43,7 @@ test('card displays supplied restaurant data with explicit units and rating scal
 
 test('current backend DTO works directly without invented enrichment data', () => {
     const html = render({ ...base, city: 'Uppsala', address: 'Testgatan', website: null })
-    assert.match(html, /Prisuppgift saknas/)
+    assert.doesNotMatch(html, /Prisuppgift saknas|Prisnivå/)
     assert.match(html, /Betyg saknas/)
     assert.match(html, /Bild saknas/)
     assert.doesNotMatch(html, /av 5|Recensioner|Avstånd|<img/)
@@ -52,7 +52,7 @@ test('current backend DTO works directly without invented enrichment data', () =
 test('null and blank values use honest fallbacks', () => {
     const html = render({ ...base, category: ' ', priceLevel: null, rating: null, reviewCount: null, distanceMeters: null, imageUrl: ' ' })
     assert.match(html, /Mattyp saknas/)
-    assert.match(html, /Prisuppgift saknas/)
+    assert.doesNotMatch(html, /Prisuppgift saknas|Prisnivå/)
     assert.match(html, /Betyg saknas/)
     assert.match(html, /Bild saknas/)
     assert.doesNotMatch(html, /Recensioner|Avstånd|<img/)
@@ -113,7 +113,7 @@ test('matching dishes show actual prices with cents and keep missing prices abse
         { id: 11, name: 'Sallad', price: null },
         { id: 12, name: 'Tillbehör', price: 0 },
     ] })
-    assert.match(html, /Matchande maträtter/)
+    assert.match(html, /Maträtter/)
     assert.match(html, /Pizza/)
     assert.match(html, /Pris: 125,25/)
     assert.match(html, /Sallad/)
@@ -122,5 +122,13 @@ test('matching dishes show actual prices with cents and keep missing prices abse
 })
 
 test('a restaurant-only match does not invent matching dishes', () => {
-    assert.doesNotMatch(render({ ...base, matchedDishes: [] }), /Matchande maträtter/)
+    assert.doesNotMatch(render({ ...base, matchedDishes: [] }), /Maträtter/)
 })
+
+ test('card caps dishes at three in API order and does not imply unavailable details', () => {
+    const html = renderToStaticMarkup(createElement(RestaurantCard, { restaurant: { ...base, rating: 4.6, matchedDishes: [1,2,3,4].map(id => ({id, name: 'Rätt-' + id, price: 100 + id})) } }))
+    assert.match(html, /4,6 av 5/)
+    assert.match(html, /Pris: 101/)
+    assert.doesNotMatch(html, /Rätt-4|Visa mer|Prisuppgift saknas/)
+    assert.equal((html.match(/<li>/g) ?? []).length, 3)
+ })
