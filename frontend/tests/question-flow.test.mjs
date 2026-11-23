@@ -16,7 +16,7 @@ globalThis.IS_REACT_ACT_ENVIRONMENT = true
 await import('react-dom/client')
 
 const sources = new Map()
-for (const name of ['QuestionFlow', 'RestaurantCard']) {
+for (const name of ['QuestionFlow', 'RestaurantCard', 'RestaurantDetails']) {
     const url = new URL(`../src/components/${name}.tsx`, import.meta.url)
     const { code } = await transformWithOxc(readFileSync(url, 'utf8'), fileURLToPath(url), { jsx: { runtime: 'automatic' } })
     sources.set(url.href, code.replace("import.meta.env.VITE_AI_API_URL", "'http://localhost:8081'"))
@@ -86,8 +86,10 @@ test('answers survive navigation, choices are exclusive, and only the final step
     assert.deepEqual(JSON.parse(calls[0].body), { query: 'pizza', city: 'Uppsala', maxPrice: 999999, allergens: ['gluten', 'vegetariskt'] })
     assert.match(host.textContent, /Inga restauranger hittades/)
     assert.equal(host.querySelector('.flow-progress'), null)
-    await click(host, 'Tillbaka'); assert.equal(host.querySelectorAll('[aria-pressed="true"]').length, 2); await click(host, 'Tillbaka'); await click(host, 'Nej'); await click(host, 'Visa resultat')
-    assert.deepEqual(JSON.parse(calls[1].body).allergens, [])
+    await click(host, 'Tillbaka')
+    assert.equal(host.querySelector('input').value, '')
+    assert.equal(host.querySelector('.flow-progress').textContent, 'Steg 1 av 4')
+
 })
 
 test('API failure permits going back and retrying without losing answers', async t => {
@@ -97,7 +99,7 @@ test('API failure permits going back and retrying without losing answers', async
     await click(host, '200–500 kr'); await click(host, 'Nästa'); await click(host, 'Nej'); await click(host, 'Visa resultat')
     assert.match(host.querySelector('[role="alert"]').textContent, /kunde inte hämtas/)
     fetchMock.mock.mockImplementation(async () => Response.json({ recommendations: [], message: null }))
-    await click(host, 'Tillbaka'); await click(host, 'Visa resultat')
+    await click(host, 'Tillbaka'); await submit(host, 'pizza'); await click(host, 'Stockholm'); await click(host, 'Nästa'); await click(host, '0–200 kr'); await click(host, 'Nästa'); await click(host, 'Nej'); await click(host, 'Visa resultat')
     assert.equal(host.querySelector('[role="alert"]'), null)
     assert.match(host.textContent, /Inga restauranger hittades/)
 })

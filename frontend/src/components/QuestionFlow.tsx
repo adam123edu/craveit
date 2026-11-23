@@ -1,3 +1,6 @@
+import RestaurantDetails from './RestaurantDetails'
+import { guestResults } from '../restaurantViews'
+import { RESTAURANT_API_URL } from '../api'
 import { useEffect, useRef, useState } from 'react'
 import RestaurantCard from './RestaurantCard'
 import { isLoggedIn, keycloak, login } from '../auth'
@@ -10,19 +13,31 @@ const warning = 'Rekommendationerna baseras på tillgänglig information. Vi kan
 const titles = ['Vad är du sugen på?', 'Var vill du äta?', 'Vad är din budget?', 'Har du några allergier eller kostpreferenser?', 'Vilka allergier eller kostpreferenser har du?', 'Dina rekommendationer']
 type Answers = { query: string; city: RecommendationRequest['city'] | ''; budget: number | null; hasAllergies: boolean | null; allergens: Allergen[] }
 export default function QuestionFlow() {
-    const [answers, setAnswers] = useState<Answers>({ query: '', city: '', budget: null, hasAllergies: null, allergens: [] })
-    const [step, setStep] = useState(0)
+    const [restored] = useState<Answers | null>(() => {
+        try {
+            const raw = window.sessionStorage.getItem('craveit-login-search')
+            if (!raw || !isLoggedIn()) return null
+            const v = JSON.parse(raw)
+            if (v.expires <= Date.now() || typeof v.answers.query !== 'string' || !['Stockholm','Uppsala'].includes(v.answers.city) || !budgets.includes(v.answers.budget) || !Array.isArray(v.answers.allergens)) return null
+            return v.answers
+        } catch { return null }
+    })
+    useEffect(() => { try { window.sessionStorage.removeItem('craveit-login-search') } catch { /* lagring kan vara blockerad */ } }, [])
+
+    const [answers, setAnswers] = useState<Answers>(restored ?? { query: '', city: '', budget: null, hasAllergies: null, allergens: [] })
+    const [step, setStep] = useState(restored ? 3 : 0)
     const [results, setResults] = useState<Recommendation[]>([])
     const [message, setMessage] = useState('')
     const [error, setError] = useState('')
     const [loading, setLoading] = useState(false)
+    const [detail, setDetail] = useState<Recommendation | null>(null)
     const controller = useRef<AbortController | null>(null)
     const busy = useRef(false)
     const heading = useRef<HTMLHeadingElement>(null)
     useEffect(() => { heading.current?.focus() }, [step])
     useEffect(() => () => controller.current?.abort(), [])
     function change(patch: Partial<Answers>) { setAnswers(a => ({ ...a, ...patch })); setResults([]); setError(''); setMessage('') }
-    function back() { controller.current?.abort(); busy.current = false; setLoading(false); setStep(s => s === 5 && !answers.hasAllergies ? 3 : Math.max(0, s - 1)); setError('') }
+    function back() { controller.current?.abort(); busy.current = false; setLoading(false); setStep(s => s === 5 ? 0 : Math.max(0, s - 1)); if (step === 5) { setAnswers({ query: '', city: '', budget: null, hasAllergies: null, allergens: [] }); setResults([]); setMessage('') }; setError('') }
     const valid = step === 0 ? !!answers.query.trim() && answers.query.trim().length <= 300 : step === 1 ? !!answers.city : step === 2 ? answers.budget !== null : step === 3 ? answers.hasAllergies !== null : answers.allergens.length > 0
     async function next() {
         if (!valid || busy.current) return
@@ -32,10 +47,11 @@ export default function QuestionFlow() {
         const request = new AbortController(); controller.current = request; busy.current = true
         setStep(5); setLoading(true); setResults([]); setError(''); setMessage('')
         const outcome = await executeSearch(body, async (payload, signal) => {
-            if (!isLoggedIn()) throw new SearchError('Logga in för att hämta AI-rekommendationer. Dina svar finns kvar.')
+            if (!isLoggedIn()) return guestResults(payload, RESTAURANT_API_URL, signal)
             try { await keycloak.updateToken(30) } catch { throw new SearchError('Din inloggning behöver förnyas. Logga in igen.') }
             const response = await getRecommendations(payload, import.meta.env.VITE_AI_API_URL || 'http://localhost:8081', keycloak.token ?? '', signal)
             if (!signal.aborted) setMessage(response.message ?? '')
+            if (response.message) return guestResults(payload, RESTAURANT_API_URL, signal)
             return response.recommendations
         }, { signal: request.signal, service: 'AI-tjänsten', timeoutMs: 30000 })
         if (request.signal.aborted) return
@@ -43,6 +59,11 @@ export default function QuestionFlow() {
         if (outcome.status === 'success') setResults(outcome.results)
         if (outcome.status === 'error') setError(outcome.message)
     }
+    function signIn() {
+        try { window.sessionStorage.setItem('craveit-login-search', JSON.stringify({ answers, expires: Date.now() + 10 * 60 * 1000 })) } catch { setError('Kunde inte spara val tillfälligt.'); return }
+        login()
+    }
+    if (detail) return <RestaurantDetails restaurant={detail} onBack={() => setDetail(null)} />
     const choice = (label: string, active: boolean, action: () => void) => <button type="button" aria-pressed={active} onClick={action}>{label}</button>
     return <section className="question-flow" aria-labelledby="flow-title">
         {step < 5 && <p className="flow-progress">Steg {Math.min(step + 1, 4)} av 4</p>}
@@ -58,8 +79,8 @@ export default function QuestionFlow() {
             {step === 5 && <>
                 <p role="status">{loading ? 'Hämtar rekommendationer…' : !error && !results.length ? 'Inga restauranger hittades. Gå tillbaka och ändra dina val.' : ''}</p>
                 {error && <p role="alert">{error}</p>}{message && <p role="status">{message}</p>}
-                {!isLoggedIn() && <button type="button" onClick={login}>Logga in</button>}
-                <div className="flow-results">{results.map(r => <div key={r.id}><RestaurantCard restaurant={r} />{r.reason && <p>{r.reason}</p>}</div>)}</div>
+                {!isLoggedIn() && <><p>Vill du ha mer personliga AI-rekommendationer?</p><p>Logga in för att få restaurangförslag som bättre matchar dina önskemål.</p><button type="button" onClick={signIn}>Logga in</button></>}
+                <div className="flow-results">{results.map(r => <div key={r.id}><RestaurantCard restaurant={r} onShowDetails={() => setDetail(r)} />{r.reason && <p>{r.reason}</p>}</div>)}</div>
             </>}
             <nav className="flow-navigation" aria-label="Frågenavigation">{step > 0 && <button type="button" onClick={back}>Tillbaka</button>}{step < 5 && <button className="primary" type="submit" disabled={!valid}>{step === 4 || (step === 3 && answers.hasAllergies === false) ? 'Visa resultat' : 'Nästa'}</button>}</nav>
         </form>
