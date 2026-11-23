@@ -67,3 +67,17 @@ GET http://localhost:8080/api/restaurants?city=Uppsala
 
 ### Check existing dishes
 GET http://localhost:8080/api/dishes
+
+### Restaurant-service: kombinerad sökning
+GET http://localhost:8080/api/restaurants/search?city=Stockholm&maxPrice=280
+
+### AI-rekommendation: billig lunch i Stockholm
+POST http://localhost:8081/api/recommendations
+Content-Type: application/json
+
+{
+  "query": "något snabbt och mättande",
+  "city": "Stockholm",
+  "maxPrice": 60,
+  "allergens": []
+}
