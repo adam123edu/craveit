@@ -2,6 +2,10 @@ spring:
   application:
     name: ai-recommendation-service
 
+  # Läser in miljövariabler från .env om filen finns, samma som i restaurant-service
+  config:
+    import: optional:file:.env[.properties]
+
   # Keycloak-realmens adress, Spring Security kontrollerar token mot den
   security:
     oauth2:
@@ -24,7 +28,7 @@ ai:
 # Frontendens adress, används för CORS i SecurityConfig
 app:
   frontend-url: ${FRONTEND_URL:http://localhost:5173}
-  
+
 # Adressen till restaurant-service
 restaurant-service:
-    base-url: ${RESTAURANT_SERVICE_URL:http://localhost:8080}
+  base-url: ${RESTAURANT_SERVICE_URL:http://localhost:8080}

@@ -54,9 +54,8 @@ public class RecommendationService {
         try {
             return new RecommendationResponse(pickWithAi(request, restaurants), null);
         } catch (AiClientException e) {
-            log.warn("AI-tjänsten svarade inte, visar restaurangerna utan AI-urval: {}", e.getMessage());
-            return new RecommendationResponse(withoutAi(restaurants),
-                    "AI-urvalet är inte tillgängligt just nu. Här är restaurangerna sorterade på betyg.");
+            log.warn("AI-tjänsten svarade inte, visar restaurangerna utan AI-urval: {}", e.getMessage(), e);
+            return new RecommendationResponse(withoutAi(restaurants), fallbackMessage(request));
         }
     }
 
@@ -84,6 +83,17 @@ public class RecommendationService {
             result.add(toRanked(r, result.size() + 1, r.dishes(), null));
         }
         return result;
+    }
+
+    // Utan AI:n görs ingen filtrering på önskemål eller allergener, det måste användaren få veta
+    private String fallbackMessage(RecommendationRequest request) {
+        String base = "AI-urvalet är inte tillgängligt just nu. Här är restaurangerna sorterade på betyg, "
+                + "utan hänsyn till vad du sökte efter.";
+        if (request.allergens() == null || request.allergens().isEmpty()) {
+            return base;
+        }
+        return base + " Observera att rätterna inte är filtrerade på dina allergier eller kostval. "
+                + "Kontrollera alltid med restaurangen.";
     }
 
     // Högst betyg först, lika betyg sorteras A-Ö. Saknas betyg hamnar restaurangen sist.
