@@ -30,6 +30,6 @@ public class ApiExceptionHandler {
     public ResponseEntity<ErrorResponse> handleRestaurantServiceFailure(RestaurantServiceException e) {
         log.warn("Anropet till restaurant-service misslyckades: {}", e.getMessage(), e);
         return ResponseEntity.status(HttpStatus.BAD_GATEWAY)
-                .body(new ErrorResponse("Kunde inte hämta resuranger just nu"));
+                .body(new ErrorResponse("Kunde inte hämta restauranger just nu"));
     }
 }
