@@ -1,5 +1,5 @@
 import HealthStatus from './components/HealthStatus'
-import RestaurantSearch from './components/RestaurantSearch'
+import QuestionFlow from './components/QuestionFlow'
 import ThemeSelector from './components/ThemeSelector'
 import { isLoggedIn, login, logout, username } from './auth'
 import './layout.css'
@@ -34,7 +34,7 @@ export default function App() {
                     <span className="slogan-line">Från <em>”Vad är jag sugen på?”</em></span>{' '}
                     <span className="slogan-line">till <em>”Här vill jag äta!”</em></span>
                 </h1>
-                <RestaurantSearch />
+                <QuestionFlow />
             </main>
 
             <footer className="footer">CraveIt © 2026 · Stockholm & Uppsala</footer>
