@@ -16,10 +16,7 @@ import tools.jackson.core.JacksonException;
 import tools.jackson.databind.ObjectMapper;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 @Service
 public class RecommendationService {
@@ -28,6 +25,7 @@ public class RecommendationService {
     private static final int MAX_ATTEMPTS = 2;
     private static final int MAX_RESTAURANTS_TO_AI = 20;
     private static final int MAX_DISHES_PER_RESTAURANT = 10;
+    private static final Set<String> DIETARY_CHOICES = Set.of("vegetariskt");
 
     private final AiClient aiClient;
     private final RestaurantServiceClient restaurantServiceClient;
@@ -148,9 +146,18 @@ public class RecommendationService {
             }
         }
 
-        String allergens = (request.allergens() == null || request.allergens().isEmpty())
-                ? "inga angivna"
-                : String.join(", ", request.allergens());
+        List<String> allergenList = request.allergens() == null ? List.<String>of()
+                : request.allergens().stream()
+                .filter(a -> !DIETARY_CHOICES.contains(a.toLowerCase()))
+                .toList();
+
+        List<String> dietaryList = request.allergens() == null ? List.<String>of()
+                : request.allergens().stream()
+                .filter(a -> DIETARY_CHOICES.contains(a.toLowerCase()))
+                .toList();
+
+        String allergens = allergenList.isEmpty() ? "inga angivna" : String.join(", ", allergenList);
+        String dietary = dietaryList.isEmpty() ? "inga angivna" : String.join(", ", dietaryList);
 
         return """
                 Du är en restaurangguide. Välj ut de restauranger i listan som passar användarens \
@@ -162,6 +169,8 @@ public class RecommendationService {
                 - Allergener: listan nedan har bara rättens namn och beskrivning, inte ingredienser. \
                 Välj bort rätter som uppenbart innehåller ett allergen användaren vill undvika. \
                 Påstå aldrig att en rätt är fri från ett allergen.
+                - Kostval: välj rätter som passar användarens kostval. Samma osäkerhet gäller här, \
+                listan har bara namn och beskrivning.
                 - Om ingen restaurang passar, svara med en tom lista.
                 - Svara ENDAST med JSON, utan förklaringar och utan kodblock, i exakt detta format:
                 {"recommendations":[{"restaurantId":1,"dishIds":[10,11],"reason":"kort motivering på svenska"}]}
@@ -170,7 +179,8 @@ public class RecommendationService {
                 %s
                 Användarens önskemål: %s
                 Allergener att undvika: %s
-                """.formatted(list, request.query(), allergens);
+                Kostval användaren vill ha: %s
+                """.formatted(list, request.query(), allergens, dietary);
     }
 
     private List<RankedRestaurant> parse(String answer, List<RestaurantSearchResponse> restaurants) {

@@ -182,4 +182,17 @@ class RecommendationServiceTest {
         assertTrue(prompt.contains("Toast Skagen"));
         assertTrue(prompt.contains("jordnötter"));
     }
+
+    @Test
+    void separatesDietaryChoicesFromAllergens() {
+        RecommendationService service = serviceWith(prompt -> "{}", allRestaurants);
+        RecommendationRequest withBoth = new RecommendationRequest(
+                "pizza", "Stockholm", new BigDecimal("300"), List.of("gluten", "vegetariskt"));
+
+        String prompt = service.buildPrompt(withBoth, allRestaurants);
+
+        // Vegetariskt är ett kostval, inte något AI:n ska välja bort
+        assertTrue(prompt.contains("Allergener att undvika: gluten"));
+        assertTrue(prompt.contains("Kostval användaren vill ha: vegetariskt"));
+    }
 }
