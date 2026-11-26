@@ -24,6 +24,8 @@ public class Restaurant {
     private String address;
     private String category;
     private String website;
+    @Column(name = "image_url", length = 2048)
+    private String imageUrl;
     // Fictional average rating between 1.0 and 5.0.
     @DecimalMin("1.0")
     @DecimalMax("5.0")
@@ -41,6 +43,7 @@ public class Restaurant {
         this.address = address;
         this.category = category;
         this.website = website;
+
     }
 
     public Long getId() {
@@ -106,4 +109,11 @@ public class Restaurant {
         this.rating = rating;
     }
 
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
+    }
 }

@@ -95,7 +95,8 @@ public class RestaurantService {
                             dish.getId(),
                             dish.getName(),
                             dish.getDescription(),
-                            dish.getPrice()
+                            dish.getPrice(),
+                            dish.getImageUrl()
                     ));
         }
 
@@ -109,7 +110,8 @@ public class RestaurantService {
                         restaurant.getCategory(),
                         restaurant.getWebsite(),
                         restaurant.getRating(),
-                        dishesByRestaurant.get(restaurant.getId())
+                        dishesByRestaurant.get(restaurant.getId()),
+                        restaurant.getImageUrl()
                 ))
                 .toList();
     }

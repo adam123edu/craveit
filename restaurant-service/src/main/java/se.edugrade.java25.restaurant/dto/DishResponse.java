@@ -9,6 +9,7 @@ public record DishResponse(
         String restaurantName,
         String name,
         String description,
-        BigDecimal price
+        BigDecimal price,
+        String imageUrl
 ) {
 }

@@ -10,6 +10,7 @@ public record RestaurantResponse(
         String address,
         String category,
         String website,
-        BigDecimal rating
+        BigDecimal rating,
+        String imageUrl
 ) {
 }
