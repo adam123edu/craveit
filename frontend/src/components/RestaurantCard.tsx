@@ -4,6 +4,7 @@ import './RestaurantCard.css'
 
 export type RestaurantCardProps = {
     restaurant: RestaurantCardData
+    resultImageUrl?: string
     onShowDetails?: (restaurant: RestaurantCardData) => void
 }
 
@@ -11,11 +12,15 @@ const decimal = new Intl.NumberFormat('sv-SE', { maximumFractionDigits: 1 })
 const integer = new Intl.NumberFormat('sv-SE', { maximumFractionDigits: 0 })
 const price = new Intl.NumberFormat('sv-SE', { maximumFractionDigits: 2 })
 
-export default function RestaurantCard({ restaurant, onShowDetails }: RestaurantCardProps) {
+export default function RestaurantCard({ restaurant, resultImageUrl, onShowDetails }: RestaurantCardProps) {
     const titleId = useId()
     const [failedImage, setFailedImage] = useState<string | null>(null)
     const { name, category, priceLevel, rating, reviewCount, distanceMeters } = restaurant
-    const imageUrl = restaurant.imageUrl?.trim()
+    const matchedDish = restaurant.matchedDishes
+        ?.find(dish => dish.imageUrl?.trim())
+    const imageUrl = resultImageUrl?.trim()
+        || matchedDish?.imageUrl?.trim()
+        || restaurant.imageUrl?.trim()
     const hasRating = typeof rating === 'number' && Number.isFinite(rating) && rating >= 0 && rating <= 5
     const hasReviews = typeof reviewCount === 'number' && Number.isSafeInteger(reviewCount) && reviewCount >= 0
     const hasDistance = typeof distanceMeters === 'number' && Number.isFinite(distanceMeters) && distanceMeters >= 0
@@ -26,7 +31,11 @@ export default function RestaurantCard({ restaurant, onShowDetails }: Restaurant
                 {imageUrl && failedImage !== imageUrl ? (
                     <img
                         src={imageUrl}
-                        alt={restaurant.imageAlt?.trim() || `Bild av ${name}`}
+                        alt={resultImageUrl
+                            ? 'Illustrationsbild'
+                            : matchedDish
+                                ? `Illustrationsbild av ${matchedDish.name}`
+                                : restaurant.imageAlt?.trim() || `Bild av ${name}`}
                         loading="lazy"
                         decoding="async"
                         onError={() => setFailedImage(imageUrl)}

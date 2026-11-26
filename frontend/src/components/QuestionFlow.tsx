@@ -3,6 +3,7 @@ import { guestResults } from '../restaurantViews'
 import { RESTAURANT_API_URL } from '../api'
 import { useEffect, useRef, useState } from 'react'
 import RestaurantCard from './RestaurantCard'
+import { selectResultImages } from '../imageSupport'
 import { isLoggedIn, keycloak, login } from '../auth'
 import { executeSearch, SearchError } from '../searchSupport'
 import { budgets, getRecommendations } from '../recommendations'
@@ -63,6 +64,8 @@ export default function QuestionFlow() {
         try { window.sessionStorage.setItem('craveit-login-search', JSON.stringify({ answers, expires: Date.now() + 10 * 60 * 1000 })) } catch { setError('Kunde inte spara val tillfälligt.'); return }
         login()
     }
+    const resultImages = selectResultImages(results)
+
     if (detail) return <RestaurantDetails restaurant={detail} onBack={() => setDetail(null)} />
     const choice = (label: string, active: boolean, action: () => void) => <button type="button" aria-pressed={active} onClick={action}>{label}</button>
     return <section className="question-flow" aria-labelledby="flow-title">
@@ -80,7 +83,7 @@ export default function QuestionFlow() {
                 <p role="status">{loading ? 'Hämtar rekommendationer…' : !error && !results.length ? 'Inga restauranger hittades. Gå tillbaka och ändra dina val.' : ''}</p>
                 {error && <p role="alert">{error}</p>}{message && <p role="status">{message}</p>}
                 {!isLoggedIn() && <><p>Vill du ha mer personliga AI-rekommendationer?</p><p>Logga in för att få restaurangförslag som bättre matchar dina önskemål.</p><button type="button" onClick={signIn}>Logga in</button></>}
-                <div className="flow-results">{results.map(r => <div key={r.id}><RestaurantCard restaurant={r} onShowDetails={() => setDetail(r)} />{r.reason && <p>{r.reason}</p>}</div>)}</div>
+                <div className="flow-results">{results.map((r, i) => <div key={r.id}><RestaurantCard restaurant={r} resultImageUrl={resultImages[i]} onShowDetails={() => setDetail(r)} />{r.reason && <p>{r.reason}</p>}</div>)}</div>
             </>}
             <nav className="flow-navigation" aria-label="Frågenavigation">{step > 0 && <button type="button" onClick={back}>Tillbaka</button>}{step < 5 && <button className="primary" type="submit" disabled={!valid}>{step === 4 || (step === 3 && answers.hasAllergies === false) ? 'Visa resultat' : 'Nästa'}</button>}</nav>
         </form>
