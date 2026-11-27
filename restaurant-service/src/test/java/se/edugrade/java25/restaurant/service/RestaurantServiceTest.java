@@ -44,7 +44,7 @@ class RestaurantServiceTest {
         when(repository.findAll()).thenReturn(List.of(entity));
 
         assertEquals(List.of(new RestaurantResponse(10L, "Testrestaurangen", "Stockholm", "Testgatan 1", "Italienskt",
-                "https://example.com", new BigDecimal("4.5"))), service.getAll());
+                "https://example.com", new BigDecimal("4.5"), null)), service.getAll());
     }
 
     @Test
@@ -63,7 +63,7 @@ class RestaurantServiceTest {
         when(repository.findById(10L)).thenReturn(Optional.of(entity));
 
         assertEquals(Optional.of(new RestaurantResponse(10L, "Testrestaurangen", "Stockholm", "Testgatan 1","Italienskt",
-                "https://example.com",new BigDecimal("4.5"))), service.getById(10L));
+                "https://example.com",new BigDecimal("4.5"), null)), service.getById(10L));
     }
 
     @Test
@@ -141,6 +141,7 @@ class RestaurantServiceTest {
         );
         restaurant.setId(1L);
         restaurant.setRating(new BigDecimal("4.7"));
+        restaurant.setImageUrl("https://example.com/restaurant.jpg");
 
         Dish pasta = new Dish(
                 "Pasta Carbonara", "Creamy pasta",
@@ -167,6 +168,9 @@ class RestaurantServiceTest {
         assertEquals("Stockholm", result.getFirst().city());
         assertEquals(0, new BigDecimal("4.7")
                 .compareTo(result.getFirst().rating()));
+
+        assertEquals("https://example.com/restaurant.jpg",
+                result.getFirst().imageUrl());
 
         assertEquals(2, result.getFirst().dishes().size());
         assertEquals("Pasta Carbonara",

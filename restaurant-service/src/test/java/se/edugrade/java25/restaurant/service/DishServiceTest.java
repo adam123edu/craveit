@@ -35,7 +35,7 @@ class DishServiceTest {
         entity.setId(10L);
         when(repository.findAll()).thenReturn(List.of(entity));
 
-        assertEquals(List.of(new DishResponse(10L, 1L, "Testrestaurangen", "Pasta", "Pasta med tomatsås", new BigDecimal("129.00"))), service.getAll());
+        assertEquals(List.of(new DishResponse(10L, 1L, "Testrestaurangen", "Pasta", "Pasta med tomatsås", new BigDecimal("129.00"), null)), service.getAll());
     }
 
     @Test
@@ -53,7 +53,7 @@ class DishServiceTest {
         entity.setId(10L);
         when(repository.findById(10L)).thenReturn(Optional.of(entity));
 
-        assertEquals(Optional.of(new DishResponse(10L, 1L, "Testrestaurangen", "Pasta","Pasta med tomatsås",  new BigDecimal("129.00"))), service.getById(10L));
+        assertEquals(Optional.of(new DishResponse(10L, 1L, "Testrestaurangen", "Pasta","Pasta med tomatsås",  new BigDecimal("129.00"), null)), service.getById(10L));
     }
 
     @Test

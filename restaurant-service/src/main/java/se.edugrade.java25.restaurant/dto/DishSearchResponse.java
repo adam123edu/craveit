@@ -6,6 +6,7 @@ public record DishSearchResponse(
         Long id,
         String name,
         String description,
-        BigDecimal price
+        BigDecimal price,
+        String imageUrl
 ) {
 }

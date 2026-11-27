@@ -44,9 +44,9 @@ class ReadControllersTest {
 
     private final RestaurantResponse restaurant =
             new RestaurantResponse(1L, "Testrestaurangen", "Stockholm", "Testgatan 1","Italienskt",
-                    "https://example.com", new BigDecimal("4.5"));
+                    "https://example.com", new BigDecimal("4.5"), null);
     private final DishResponse dish =
-            new DishResponse(10L, 1L, "Testrestaurangen", "Pasta", "Pasta med tomatsås", new BigDecimal("129.00"));
+            new DishResponse(10L, 1L, "Testrestaurangen", "Pasta", "Pasta med tomatsås", new BigDecimal("129.00"), null);
 
     @Test
     void anyoneCanReadRestaurants() throws Exception {
@@ -171,7 +171,8 @@ class ReadControllersTest {
                         "Testgatan 2",
                         "Svenskt",
                         "https://example.com",
-                        new BigDecimal("4.5")
+                        new BigDecimal("4.5"),
+                        null
                 );
 
         when(restaurantService.getByCity("Uppsala"))
@@ -264,15 +265,18 @@ class ReadControllersTest {
                                 10L,
                                 "Pasta",
                                 "Fresh pasta",
-                                new BigDecimal("150.00")
+                                new BigDecimal("150.00"),
+                                null
                         ),
                         new DishSearchResponse(
                                 11L,
                                 "Pizza",
                                 "Margherita pizza",
-                                new BigDecimal("200.00")
+                                new BigDecimal("200.00"),
+                                null
                         )
-                )
+                ),
+                "https://example.com/restaurant.jpg"
         );
 
         when(restaurantService.searchRestaurants(
@@ -285,6 +289,7 @@ class ReadControllersTest {
                         .param("maxPrice", "250.00"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].imageUrl").value("https://example.com/restaurant.jpg"))
                 .andExpect(jsonPath("$[0].id").value(1))
                 .andExpect(jsonPath("$[0].name").value("Bella Italia"))
                 .andExpect(jsonPath("$[0].city").value("Stockholm"))

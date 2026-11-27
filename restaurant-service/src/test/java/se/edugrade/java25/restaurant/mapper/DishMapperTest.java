@@ -29,6 +29,8 @@ class DishMapperTest {
         Dish dish = new Dish("Cheeseburger", "Cheeseburgare med ost och pommes", new BigDecimal("129.00"), restaurant);
         dish.setId(10L);
 
+        dish.setImageUrl("https://example.com/dish.jpg");
+
 
         DishResponse response = dishMapper.toResponse(dish);
 
@@ -38,5 +40,6 @@ class DishMapperTest {
         assertEquals("Cheeseburger", response.name());
         assertEquals("Cheeseburgare med ost och pommes", response.description());
         assertEquals(new BigDecimal("129.00"), response.price());
+        assertEquals("https://example.com/dish.jpg", response.imageUrl());
     }
 }

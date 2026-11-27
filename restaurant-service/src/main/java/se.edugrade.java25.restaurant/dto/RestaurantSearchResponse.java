@@ -11,6 +11,7 @@ public record RestaurantSearchResponse(
         String category,
         String website,
         BigDecimal rating,
-        List<DishSearchResponse> dishes
+        List<DishSearchResponse> dishes,
+        String imageUrl
 ) {
 }
