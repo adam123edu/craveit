@@ -40,8 +40,9 @@ class RestaurantServiceClientTest {
                     "category": "Svenskt",
                     "website": "https://kvarnen.com",
                     "rating": 4.2,
+                    "imageUrl": "https://example.com/restaurant.jpg",
                     "dishes": [
-                      {"id": 10, "name": "Köttbullar", "description": "Med potatismos", "price": 275.00}
+                      {"id": 10, "name": "Köttbullar", "description": "Med potatismos", "price": 275.00, "imageUrl": "https://example.com/dish.jpg"}
                     ]
                   }
                 ]
@@ -57,6 +58,8 @@ class RestaurantServiceClientTest {
         assertEquals(new BigDecimal("4.2"), result.getFirst().rating());
         assertEquals(1, result.getFirst().dishes().size());
         assertEquals("Köttbullar", result.getFirst().dishes().getFirst().name());
+        assertEquals("https://example.com/restaurant.jpg", result.getFirst().imageUrl());
+        assertEquals("https://example.com/dish.jpg", result.getFirst().dishes().getFirst().imageUrl());
         server.verify();
 
     }

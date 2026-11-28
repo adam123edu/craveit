@@ -48,8 +48,8 @@ class RecommendationControllerTest {
         RankedRestaurant restaurant = new RankedRestaurant(
                 1, 3L, "Ai Japansk Restaurang", "Uppsala", "Kungsgatan 1", "Ramen",
                 "https://example.com", new BigDecimal("4.3"),
-                List.of(new DishSearchResponse(30L, "Shoyu Ramen", null, new BigDecimal("129"))),
-                "Bra ramen");
+                List.of(new DishSearchResponse(30L, "Shoyu Ramen", null, new BigDecimal("129"), "https://example.com/dish.jpg")),
+                "Bra ramen","https://example.com/restaurant.jpg");
 
         when(recommendationService.recommend(any()))
                 .thenReturn(new RecommendationResponse(List.of(restaurant), null));
@@ -62,7 +62,9 @@ class RecommendationControllerTest {
                 .andExpect(jsonPath("$.recommendations[0].rank").value(1))
                 .andExpect(jsonPath("$.recommendations[0].restaurantName").value("Ai Japansk Restaurang"))
                 .andExpect(jsonPath("$.recommendations[0].rating").value(4.3))
-                .andExpect(jsonPath("$.recommendations[0].dishes[0].name").value("Shoyu Ramen"));
+                .andExpect(jsonPath("$.recommendations[0].dishes[0].name").value("Shoyu Ramen"))
+                .andExpect(jsonPath("$.recommendations[0].imageUrl").value("https://example.com/restaurant.jpg"))
+                .andExpect(jsonPath("$.recommendations[0].dishes[0].imageUrl").value("https://example.com/dish.jpg"));
     }
 
     @Test
