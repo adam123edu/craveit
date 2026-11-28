@@ -8,6 +8,8 @@ export type RestaurantResponse = {
     address: string | null
     category: string | null
     website: string | null
+    imageUrl?: string | null
+
 }
 
 // Valfria visningsfält är inte en del av backendens nuvarande kontrakt.
@@ -22,5 +24,5 @@ export type RestaurantCardData = Pick<RestaurantResponse, 'id' | 'name'>
         distanceMeters?: number | null
         imageUrl?: string | null
         imageAlt?: string | null
-        matchedDishes?: Pick<DishResponse, 'id' | 'name' | 'price'>[]
+        matchedDishes?: Pick<DishResponse, 'id' | 'name' | 'price' | 'imageUrl'>[]
     }

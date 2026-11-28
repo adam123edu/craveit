@@ -16,6 +16,7 @@
     backdrop-filter: blur(12px);
 }
 .detail-intro { text-align: center; padding: 0 0 1rem; }
+.detail-restaurant-image { width: 13.75rem; height: 8.75rem; object-fit: cover; object-position: center; border-radius: .75rem; margin-bottom: 1rem; }
 .detail-intro h2 { font: 400 clamp(1.65rem, 4vw, 2.25rem)/1.2 var(--display-font); margin: .4rem 0; }
 .detail-category { color: var(--accent); font-size: .85rem; letter-spacing: .08em; margin: 0; }
 .detail-address { color: var(--muted); line-height: 1.5; margin: .4rem 0; }

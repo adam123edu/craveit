@@ -37,6 +37,14 @@ export default function RestaurantDetails({ restaurant, onBack }: { restaurant: 
             <button type="button" className="detail-back" onClick={onBack}>← Tillbaka till resultaten</button>
             <div className="detail-panel">
             <header className="detail-intro">
+                {r?.imageUrl && (
+                    <img
+                        src={r.imageUrl}
+                        alt="Illustrationsbild av restaurangmiljö"
+                        className="detail-restaurant-image"
+                        loading="lazy"
+                    />
+                )}
                 {r?.category && <p className="detail-category">{r.category}</p>}
                 <h2 id="detail-title">{r?.name ?? restaurant.name}</h2>
                 {r && <>
