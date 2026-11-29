@@ -13,6 +13,7 @@ public record RankedRestaurant(
         String website,
         BigDecimal rating,
         List<DishSearchResponse> dishes,
-        String reason
+        String reason,
+        String imageUrl
 ) {
 }

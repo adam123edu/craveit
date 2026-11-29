@@ -24,5 +24,6 @@ export type RestaurantCardData = Pick<RestaurantResponse, 'id' | 'name'>
         distanceMeters?: number | null
         imageUrl?: string | null
         imageAlt?: string | null
+        reason?: string | null
         matchedDishes?: Pick<DishResponse, 'id' | 'name' | 'price' | 'imageUrl'>[]
     }

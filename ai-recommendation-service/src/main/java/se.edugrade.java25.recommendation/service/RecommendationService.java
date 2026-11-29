@@ -118,7 +118,7 @@ public class RecommendationService {
                             .limit(MAX_DISHES_PER_RESTAURANT)
                             .toList();
                     return new RestaurantSearchResponse(r.id(), r.name(), r.city(), r.address(),
-                            r.category(), r.website(), r.rating(), fewer);
+                            r.category(), r.website(), r.rating(), fewer, r.imageUrl());
                 })
                 .toList();
     }
@@ -126,7 +126,7 @@ public class RecommendationService {
     private RankedRestaurant toRanked(RestaurantSearchResponse r, int rank,
                                       List<DishSearchResponse> dishes, String reason) {
         return new RankedRestaurant(rank, r.id(), r.name(), r.city(), r.address(),
-                r.category(), r.website(), r.rating(), dishes, reason);
+                r.category(), r.website(), r.rating(), dishes, reason, r.imageUrl());
     }
 
     String buildPrompt(RecommendationRequest request, List<RestaurantSearchResponse> restaurants) {

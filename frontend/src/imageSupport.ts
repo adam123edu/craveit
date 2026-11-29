@@ -111,7 +111,7 @@ export function selectResultImages(
             .toLowerCase() ?? ''
 
         const group = imageGroups.find(group =>
-            group.pattern.test(dishNames)
+            group.pattern.test(dishNames || restaurant.reason?.toLowerCase() || '')
         )
 
         const candidates = [

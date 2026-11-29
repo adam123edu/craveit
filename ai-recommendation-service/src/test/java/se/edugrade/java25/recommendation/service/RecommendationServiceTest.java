@@ -31,18 +31,19 @@ class RecommendationServiceTest {
     private final RestaurantSearchResponse kvarnen = new RestaurantSearchResponse(
             2L, "Kvarnen", "Stockholm", "Tjärhovsgatan 4", "Svenskt", "https://kvarnen.com",
             new BigDecimal("4.2"),
-            List.of(new DishSearchResponse(20L, "Köttbullar", "Med potatismos", new BigDecimal("275"))));
+            List.of(new DishSearchResponse(20L, "Köttbullar", "Med potatismos", new BigDecimal("275"), null)),
+            null);
 
     private final RestaurantSearchResponse riche = new RestaurantSearchResponse(
             1L, "Riche", "Stockholm", "Birger Jarlsgatan 4", "Franskt", "https://riche.se",
             new BigDecimal("4.5"),
-            List.of(new DishSearchResponse(10L, "Toast Skagen", "Med löjrom", new BigDecimal("315")),
-                    new DishSearchResponse(11L, "Biff Rydberg", null, new BigDecimal("545"))));
+            List.of(new DishSearchResponse(10L, "Toast Skagen", "Med löjrom", new BigDecimal("315"), "https://example.com/dish.jpg"),
+                    new DishSearchResponse(11L, "Biff Rydberg", null, new BigDecimal("545"), null)), "https://example.com/restaurant.jpg");
 
     private final RestaurantSearchResponse amazingThai = new RestaurantSearchResponse(
             4L, "Amazing Thai", "Uppsala", "Dragarbrunnsgatan 10", "Thailändskt", null,
             new BigDecimal("4.2"),
-            List.of(new DishSearchResponse(40L, "Grön Curry", "Med jordnötter", new BigDecimal("199"))));
+            List.of(new DishSearchResponse(40L, "Grön Curry", "Med jordnötter", new BigDecimal("199"), null)), null);
 
     private final List<RestaurantSearchResponse> allRestaurants = List.of(kvarnen, riche, amazingThai);
 
@@ -118,6 +119,8 @@ class RecommendationServiceTest {
         // Riche har två rätter, AI:n valde en
         assertEquals(1, response.recommendations().get(0).dishes().size());
         assertEquals("Toast Skagen", response.recommendations().get(0).dishes().get(0).name());
+        assertEquals("https://example.com/restaurant.jpg", response.recommendations().get(0).imageUrl());
+        assertEquals("https://example.com/dish.jpg", response.recommendations().get(0).dishes().get(0).imageUrl());
     }
 
     @Test

@@ -26,7 +26,7 @@ export async function getRecommendations(body: RecommendationRequest, base: stri
             || !Array.isArray(r.dishes) || !r.dishes.every((d: { id: number; name: string; description: unknown; price: number }) => d && Number.isSafeInteger(d.id) && typeof d.name === 'string' && nullableText(d.description) && typeof d.price === 'number' && Number.isFinite(d.price) && d.price >= 0)) throw invalid()
         if (seen.has(r.restaurantId)) continue
         seen.add(r.restaurantId)
-        recommendations.push({ id: r.restaurantId, name: r.restaurantName, category: r.category, rank: r.rank, rating: r.rating, reason: r.reason, city: r.city, address: r.address, website: r.website, matchedDishes: r.dishes })
+        recommendations.push({ id: r.restaurantId, name: r.restaurantName, category: r.category, rank: r.rank, rating: r.rating, reason: r.reason, city: r.city, address: r.address, website: r.website, matchedDishes: r.dishes, imageUrl: r.imageUrl })
     }
     return { recommendations: recommendations.slice(0, 3), message: data.message }
 }
