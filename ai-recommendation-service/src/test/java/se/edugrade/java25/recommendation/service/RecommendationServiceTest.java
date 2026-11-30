@@ -13,10 +13,13 @@ import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.json.JsonMapper;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicReference;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -197,5 +200,45 @@ class RecommendationServiceTest {
         // Vegetariskt är ett kostval, inte något AI:n ska välja bort
         assertTrue(prompt.contains("Allergener att undvika: gluten"));
         assertTrue(prompt.contains("Kostval användaren vill ha: vegetariskt"));
+    }
+
+    @Test
+    void sendsDishesSpreadOverThePriceRange() {
+        // 19 rätter från 10 till 190 kr. Var annan ska skickas, så plats 2 hoppas över
+        List<DishSearchResponse> dishes = new ArrayList<>();
+        for (int i = 0; i < 19; i++) {
+            String name = i == 0 ? "Billigast" : i == 1 ? "Hoppas över" : i == 18 ? "Dyrast" : "Rätt " + i;
+            dishes.add(new DishSearchResponse(100L + i, name, null, new BigDecimal(10 * (i + 1)), null));
+        }
+        RestaurantSearchResponse bigMenu = new RestaurantSearchResponse(
+                5L, "Stor meny", "Stockholm", "Gatan 1", "Blandat", null, new BigDecimal("4.0"), dishes, null);
+
+        // Låtsas-AI:n sparar prompten den får, så att vi kan se vilka rätter som skickades
+        AtomicReference<String> sentPrompt = new AtomicReference<>();
+        RecommendationService service = serviceWith(prompt -> {
+            sentPrompt.set(prompt);
+            return "{\"recommendations\":[]}";
+        }, List.of(bigMenu));
+
+        service.recommend(request);
+
+        String prompt = sentPrompt.get();
+        assertTrue(prompt.contains("Billigast"));
+        assertTrue(prompt.contains("Dyrast"));
+        assertFalse(prompt.contains("Hoppas över"));
+        assertEquals(10, prompt.split("rätt-id").length - 1);
+    }
+
+    @Test
+    void showsTheRestaurantsDishesWhenAiPicksOnlyUnknownDishes() {
+        // Riche finns, men rätt 999 finns inte hos Riche
+        String answer = """
+                {"recommendations":[{"restaurantId":1,"dishIds":[999],"reason":"Gissade rätt"}]}""";
+        RecommendationService service = serviceWith(prompt -> answer, allRestaurants);
+
+        RecommendationResponse response = service.recommend(request);
+
+        // Kortet ska inte bli tomt, Riches två rätter visas i stället
+        assertEquals(2, response.recommendations().get(0).dishes().size());
     }
 }

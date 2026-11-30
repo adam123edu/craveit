@@ -105,7 +105,7 @@ public class RecommendationService {
     }
 
     // Prompten kostar per tecken och har en övre gräns, så vi skickar bara de högst
-    // betygsatta restaurangerna och ett urval av varje restaurangs billigaste rätter
+    // betygsatta restaurangerna och högst tio rätter från varje
     private List<RestaurantSearchResponse> limitForPrompt(List<RestaurantSearchResponse> restaurants) {
         return sortByRating(restaurants).stream()
                 .limit(MAX_RESTAURANTS_TO_AI)
@@ -113,14 +113,25 @@ public class RecommendationService {
                     if (r.dishes() == null || r.dishes().size() <= MAX_DISHES_PER_RESTAURANT) {
                         return r;
                     }
-                    List<DishSearchResponse> fewer = r.dishes().stream()
-                            .sorted(Comparator.comparing(DishSearchResponse::price))
-                            .limit(MAX_DISHES_PER_RESTAURANT)
-                            .toList();
                     return new RestaurantSearchResponse(r.id(), r.name(), r.city(), r.address(),
-                            r.category(), r.website(), r.rating(), fewer, r.imageUrl());
+                            r.category(), r.website(), r.rating(), spreadOverPrices(r.dishes()), r.imageUrl());
                 })
                 .toList();
+    }
+
+    // Väljer rätter med jämna mellanrum i prislistan, från billigast till dyrast, så att AI:n ser
+    // både småsaker, huvudrätter och desserter. De tio billigaste blev mest tillbehör och desserter
+    private List<DishSearchResponse> spreadOverPrices(List<DishSearchResponse> dishes) {
+        List<DishSearchResponse> byPrice = dishes.stream()
+                .sorted(Comparator.comparing(DishSearchResponse::price))
+                .toList();
+        List<DishSearchResponse> picked = new ArrayList<>();
+        for (int i = 0; i < MAX_DISHES_PER_RESTAURANT; i++) {
+            // Med 19 rätter blir det plats 0, 2, 4 ... 18, alltså var annan rätt
+            int index = i * (byPrice.size() - 1) / (MAX_DISHES_PER_RESTAURANT - 1);
+            picked.add(byPrice.get(index));
+        }
+        return picked;
     }
 
     private RankedRestaurant toRanked(RestaurantSearchResponse r, int rank,
@@ -242,9 +253,11 @@ public class RecommendationService {
         if (pick.dishIds() == null || pick.dishIds().isEmpty()) {
             return restaurant.dishes();
         }
-        return restaurant.dishes().stream()
+        List<DishSearchResponse> chosen = restaurant.dishes().stream()
                 .filter(d -> pick.dishIds().contains(d.id()))
                 .toList();
+        // Fanns inget av AI:ns rätt-id hos restaurangen visar vi dess rätter, inte ett tomt kort
+        return chosen.isEmpty() ? restaurant.dishes() : chosen;
     }
 
     // Det vi förväntar oss att AI:n svarar med
