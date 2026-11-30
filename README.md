@@ -1,50 +1,285 @@
-# Grupprojekt: Projektledning och agila metoder
+# CraveIT
 
-En i gruppen forkar det här repot som vanligt. Resten av gruppen arbetar i den forken. Allt ni behöver finns här.
+## Overview
 
-## Läs först
+CraveIT is a web application that helps users find restaurants and dishes in Stockholm and Uppsala based on their food preferences, location and budget.
 
-**[requirements.md](requirements.md)** är uppgiften. Den beskriver produkten, arbetssättet, tidslinjen, slutredovisningen och kraven för G.
+**Live application:** [CraveIT](https://craveit-frontend-jz49.onrender.com/)
 
-Grupprojektet ger IG eller G. VG avgörs av den individuella inlämningen, som har ett eget repo.
+## Features
 
-## Vad som redan finns
+- Search for restaurants and dishes.
+- Filter results by city and maximum price.
+- View menus, prices, ratings and images.
+- AI-powered recommendations based on food preferences, allergies and dietary choices.
+- User authentication through Keycloak.
+- Fallback results when the AI provider is unavailable.
+- Light and dark mode.
 
-Ingen kod. Temat väljer ni själva, så ni bygger projektet från grunden. Repot innehåller bara processdokumentationen, med rubriker att utgå från:
+## Tech Stack
 
-```text
-docs/
-    produktvision.md        vecka 1, presenteras för beställaren
-    kostnadsforslag.md      vecka 1, utfallet fylls i vecka 7
-    swot.md                 vecka 1
-    definition_of_done.md   vecka 2, uppdateras efter retrospektiverna
-    sprintar/
-        sprint_0.md         review- och retroanteckningar, en fil per sprint
-        ...
-        sprint_4.md
-    gruppreflektion.md      efter varje retrospektiv
-    overlamning.md          klar torsdag vecka 5
-    forvaltningsplan.md     vecka 6
-.gitignore                  håller .env och byggresultat utanför Git
+| Area | Technologies |
+|---|---|
+| Frontend | React, TypeScript, Vite, npm |
+| Backend | Java 25, Spring Boot 4.0.6, Spring Data JPA, Maven |
+| Security | Spring Security, OAuth2, JWT, Keycloak |
+| Database | MySQL, PostgreSQL |
+| AI | 1min.ai |
+| Testing | JUnit, Mockito, Testcontainers |
+| Infrastructure | Docker, Docker Compose, GitHub Actions, Render, Railway |
+
+## System Architecture
+
+CraveIT consists of a frontend, two backend microservices, MySQL for restaurant data and Keycloak for authentication. PostgreSQL is used by Keycloak in the hosted environment.
+
+```mermaid
+flowchart TD
+    F[Frontend]
+    R[Restaurant Service]
+    A[AI Recommendation Service]
+    K[Keycloak]
+    DB[(MySQL)]
+    PG[(PostgreSQL - Railway)]
+    AI[1min.ai]
+
+    F -->|REST API| R
+    F -->|REST API with JWT| A
+    F -->|Authentication| K
+    A -->|Restaurant data| R
+    A -->|AI request| AI
+    A -.->|JWT validation| K
+    R --> DB
+    K -->|Production database| PG
 ```
 
-Koden lägger ni bredvid `docs/`, en mapp per mikrotjänst.
+AI recommendations are based on restaurant and dish data from our own database. The backend validates the recommendations and sorts the results by rating.
 
-## Kom igång vecka 1
+## Project Structure
 
-1. Välj Product Owner.
-2. Sätt upp ert Jira-projekt och bjud in beställaren. Vi går igenom Jira under vecka 1.
-3. Fyll i `produktvision.md`, `kostnadsforslag.md` och `swot.md` inför pitchen.
-4. Börja tidrapportera i Jira från första dagen.
+```text
+CraveIT/
+├── frontend/
+├── restaurant-service/
+├── ai-recommendation-service/
+├── keycloak/
+├── docs/
+├── .github/workflows/
+├── docker-compose.yml
+├── .env.example
+└── README.md
+```
 
-## Fyra fällor som kostar tid
+The SQL files are stored in the project root. Detailed project structures are available in each service's README.
 
-**1. API-nyckeln hamnar i Git.** Nyckeln till LLM-tjänsten ska ligga i en `.env`-fil lokalt och som secret i GitHub Actions. Den finns redan i `.gitignore`. En nyckel som har pushats en gång måste bytas, även om ni tar bort den i nästa commit.
+## Getting Started
 
-**2. Tidrapporteringen börjar för sent.** Utan timmar från vecka 1 kan ni inte jämföra kostnadsförslaget med utfallet vid slutredovisningen. Att räkna fram timmarna i efterhand blir gissningar.
+### Prerequisites
 
-**3. En person blir "frontendpersonen".** Alla ska bygga hela features genom hela stacken. Den som bara har rört en del av systemet får svårt i sin individuella del av slutredovisningen.
+- Java 25 and Maven
+- Docker and Docker Compose
+- Node.js 22 (minimum 22.22.2) and npm
+- A 1min.ai API key for AI recommendations
 
-**4. Dokumentationen skrivs i vecka 7.** Anteckningar från review och retrospektiv skrivs samma dag som mötet. Det tar tio minuter då, men en hel dag i efterhand, och då minns ingen vad som sades.
+### 1. Configure Environment Variables
 
-**Lycka till**
+Create a `.env` file in the project root:
+
+```bash
+cp .env.example .env
+```
+
+Configure the database credentials.
+
+Create a `.env` file in `restaurant-service/` with the same database credentials and a `.env` file in `ai-recommendation-service/` with your AI API key.
+
+### Environment Variables
+
+| Variable | Description / Local default |
+|---|---|
+| `DB_USERNAME` | Database username |
+| `DB_PASSWORD` | Database password |
+| `DB_ROOT_PASSWORD` | MySQL root password |
+| `DB_URL` | `jdbc:mysql://localhost:3307/craveit` |
+| `ONEMIN_API_KEY` | API key for 1min.ai |
+| `RESTAURANT_SERVICE_URL` | `http://localhost:8080` |
+| `KEYCLOAK_ISSUER_URI` | `http://localhost:8180/realms/craveit` |
+| `FRONTEND_URL` | `http://localhost:5173` |
+| `PORT` | 8080 for Restaurant Service, 8081 for AI Service |
+| `VITE_RESTAURANT_API_URL` | Restaurant Service URL |
+| `VITE_AI_API_URL` | AI Recommendation Service URL |
+| `VITE_KEYCLOAK_URL` | Keycloak URL |
+| `KC_BOOTSTRAP_ADMIN_USERNAME` | Keycloak administrator username |
+| `KC_BOOTSTRAP_ADMIN_PASSWORD` | Keycloak administrator password |
+
+Frontend variables can be configured in `frontend/.env.local`. Keycloak administrator variables are configured through Docker Compose.
+
+Never commit `.env` files, credentials or API keys to Git.
+
+### 2. Start Infrastructure
+
+From the project root:
+
+```bash
+docker compose up -d
+```
+
+This starts MySQL and Keycloak and imports the `craveit` realm.
+
+### 3. Start Restaurant Service
+
+```bash
+cd restaurant-service
+mvn spring-boot:run
+```
+
+### 4. Import Restaurant Data
+
+Once the Restaurant Service is running, import the following SQL files in order:
+
+1. `CraveIT_Stockholm_UPPDATERAD_SLUTGILTIG_v3.sql`
+2. `CraveIT_Uppsala_UPPDATERAD_SLUTGILTIG_v3.sql`
+3. `CraveIT_restaurant_ratings.sql`
+4. `CraveIT_image_urls.sql`
+
+Follow the import instructions in the [Restaurant Service README](restaurant-service/README.md), using the same import method for the image URL script. The `image_url` columns must exist before importing the image URLs.
+
+### 5. Start AI Recommendation Service
+
+Open a new terminal from the project root:
+
+```bash
+cd ai-recommendation-service
+mvn spring-boot:run
+```
+
+### 6. Start Frontend
+
+Open a new terminal from the project root:
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+Open `http://localhost:5173` in your browser.
+
+### Local Service Addresses
+
+| Component | Address |
+|---|---|
+| Frontend | `http://localhost:5173` |
+| Restaurant Service | `http://localhost:8080` |
+| AI Recommendation Service | `http://localhost:8081` |
+| Keycloak | `http://localhost:8180` |
+| MySQL | `localhost:3307` |
+
+Guests can use the standard restaurant search. AI recommendations require authentication through Keycloak and a valid JWT.
+
+## Building and Testing
+
+### Backend
+
+From the project root:
+
+```bash
+mvn -f restaurant-service/pom.xml clean verify
+mvn -f ai-recommendation-service/pom.xml clean verify
+```
+
+Docker must be running for integration tests using Testcontainers.
+
+### Frontend
+
+From the `frontend/` directory:
+
+```bash
+npm ci
+npm test
+npm run lint
+npm run build
+```
+
+### Health Checks
+
+```bash
+curl http://localhost:8080/health
+curl http://localhost:8081/health
+```
+
+API request examples are available in [requests.http](requests.http) and [backend-requests.http](backend-requests.http).
+
+## CI/CD and Deployment
+
+### Continuous Integration (CI)
+
+GitHub Actions automatically runs the CI pipeline on pull requests targeting `main` and pushes to `main`.
+
+The pipeline includes:
+
+- Build and test both backend services.
+- Test, lint and build the frontend.
+- Build Docker images for both backend services.
+
+See [ci.yml](.github/workflows/ci.yml).
+
+### Continuous Deployment (CD)
+
+Auto-Deploy is enabled in Render for the frontend and both backend services. Changes merged into `main` are automatically deployed after successful CI checks.
+
+```mermaid
+flowchart TD
+    PR[Pull Request] --> CR[Code Review]
+    CR --> M[Merge to main]
+    M --> CI[GitHub Actions]
+    CI --> C{CI passed?}
+    C -->|Yes| CD[Render Auto-Deploy]
+    C -->|No| E[Fix errors]
+    E --> PR
+    CD --> P[Production]
+```
+
+After deployment, verify that the application and backend services are running correctly.
+
+### Hosting
+
+| Component | Platform |
+|---|---|
+| Frontend (static site) | Render |
+| Restaurant Service (Docker) | Render |
+| AI Recommendation Service (Docker) | Render |
+| MySQL | Railway |
+| PostgreSQL (Keycloak database) | Railway |
+
+Production environment variables are configured directly in Render and Railway.
+
+## Current Limitations
+
+- Restaurant data is limited to Stockholm and Uppsala.
+- Restaurant ratings are fictional.
+- Images from Unsplash are illustrative, not verified photos of the actual restaurants or dishes.
+- AI recommendations may vary and depend on available API credits.
+- Allergen information cannot be guaranteed.
+- The restaurant API is read-only.
+
+Users should always confirm ingredients and allergens directly with the restaurant.
+
+## Documentation
+
+### Technical Documentation
+
+- [Frontend](frontend/README.md)
+- [Restaurant Service](restaurant-service/README.md)
+- [AI Recommendation Service](ai-recommendation-service/README.md)
+- [Product Handover](docs/overlamning.md)
+
+### Project Documentation
+
+- [Product Vision](docs/produktvision.md)
+- [Cost Estimate](docs/kostnadsforslag.md)
+- [SWOT Analysis](docs/swot.md)
+- [Definition of Done](docs/definition_of_done.md)
+- [Sprint Documentation](docs/sprintar/)
+- [Group Reflection](docs/gruppreflektion.md)
+- [Maintenance Plan](docs/forvaltningsplan.md)
+- [Requirements](requirements.md)
