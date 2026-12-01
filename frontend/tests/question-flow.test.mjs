@@ -52,7 +52,7 @@ for (const message of [null, 'AI-urvalet är inte tillgängligt just nu. Här ä
         t.mock.method(globalThis, 'fetch', async () => Response.json({ recommendations: [], message }))
         const host = await mount(t, QuestionFlow)
         await submit(host, 'pizza'); await click(host, 'Stockholm'); await click(host, 'Nästa')
-        await click(host, '0–200 kr'); await click(host, 'Nästa')
+        await click(host, '200 kr'); await click(host, 'Nästa')
         assert.equal(host.querySelector('.flow-warning'), null)
         assert.equal(host.querySelector('.flow-progress').textContent, 'Steg 4 av 4')
         await click(host, 'Nej'); await click(host, 'Visa resultat')
@@ -73,7 +73,7 @@ test('answers survive navigation, choices are exclusive, and only the final step
     assert.equal(host.querySelectorAll('[aria-pressed="true"]').length, 1)
     await click(host, 'Nästa')
     assert.equal(host.querySelector('.flow-progress').textContent, 'Steg 3 av 4')
-    await click(host, '0–200 kr'); await click(host, '1000+ kr')
+    await click(host, '200 kr'); await click(host, 'Över 1000 kr')
     assert.equal(host.querySelectorAll('[aria-pressed="true"]').length, 1)
     await click(host, 'Tillbaka')
     assert.equal(host.querySelector('[aria-pressed="true"]').textContent, 'Uppsala')
@@ -92,14 +92,28 @@ test('answers survive navigation, choices are exclusive, and only the final step
 
 })
 
+for (const [label, maxPrice] of [['200 kr', 200], ['500 kr', 500], ['1000 kr', 1000], ['Över 1000 kr', 999999]]) {
+    test(`budget choice "${label}" sends maxPrice ${maxPrice}`, async t => {
+        const fetchMock = t.mock.method(globalThis, 'fetch', async () => Response.json({ recommendations: [], message: null }))
+        const host = await mount(t, QuestionFlow)
+        await submit(host, 'pizza'); await click(host, 'Stockholm'); await click(host, 'Nästa')
+        assert.equal(host.querySelector('h2').textContent, 'Vad är din maxbudget?')
+        await click(host, label)
+        assert.equal(host.querySelector('[aria-pressed="true"]').textContent, label)
+        await click(host, 'Nästa'); await click(host, 'Nej'); await click(host, 'Visa resultat')
+        assert.equal(fetchMock.mock.callCount(), 1)
+        assert.equal(JSON.parse(fetchMock.mock.calls[0].arguments[1].body).maxPrice, maxPrice)
+    })
+}
+
 test('API failure permits going back and retrying without losing answers', async t => {
     const fetchMock = t.mock.method(globalThis, 'fetch', async () => new Response(null, { status: 500 }))
     const host = await mount(t, QuestionFlow)
     await submit(host, 'sushi'); await click(host, 'Stockholm'); await click(host, 'Nästa')
-    await click(host, '200–500 kr'); await click(host, 'Nästa'); await click(host, 'Nej'); await click(host, 'Visa resultat')
+    await click(host, '500 kr'); await click(host, 'Nästa'); await click(host, 'Nej'); await click(host, 'Visa resultat')
     assert.match(host.querySelector('[role="alert"]').textContent, /kunde inte hämtas/)
     fetchMock.mock.mockImplementation(async () => Response.json({ recommendations: [], message: null }))
-    await click(host, 'Tillbaka'); await submit(host, 'pizza'); await click(host, 'Stockholm'); await click(host, 'Nästa'); await click(host, '0–200 kr'); await click(host, 'Nästa'); await click(host, 'Nej'); await click(host, 'Visa resultat')
+    await click(host, 'Tillbaka'); await submit(host, 'pizza'); await click(host, 'Stockholm'); await click(host, 'Nästa'); await click(host, '200 kr'); await click(host, 'Nästa'); await click(host, 'Nej'); await click(host, 'Visa resultat')
     assert.equal(host.querySelector('[role="alert"]'), null)
     assert.match(host.textContent, /Inga restauranger hittades/)
 })

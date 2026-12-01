@@ -11,7 +11,7 @@ import type { Allergen, Recommendation, RecommendationRequest } from '../recomme
 import './QuestionFlow.css'
 
 const warning = 'Rekommendationerna baseras på tillgänglig information. Vi kan inte garantera att maträtterna är fria från allergener. Kontrollera alltid med restaurangen innan du beställer.'
-const titles = ['Vad är du sugen på?', 'Var vill du äta?', 'Vad är din budget?', 'Har du några allergier eller kostpreferenser?', 'Vilka allergier eller kostpreferenser har du?', 'Dina rekommendationer']
+const titles = ['Vad är du sugen på?', 'Var vill du äta?', 'Vad är din maxbudget?', 'Har du några allergier eller kostpreferenser?', 'Vilka allergier eller kostpreferenser har du?', 'Dina rekommendationer']
 type Answers = { query: string; city: RecommendationRequest['city'] | ''; budget: number | null; hasAllergies: boolean | null; allergens: Allergen[] }
 export default function QuestionFlow() {
     const [restored] = useState<Answers | null>(() => {
@@ -75,7 +75,7 @@ export default function QuestionFlow() {
             {step === 0 && <input aria-label="Vad är du sugen på?" placeholder="Pizza, sushi, italienskt…" value={answers.query} maxLength={300} onChange={e => change({ query: e.target.value })} />}
             <div className="flow-choices">
                 {step === 1 && (['Stockholm', 'Uppsala'] as const).map(city => <span key={city}>{choice(city, answers.city === city, () => change({ city }))}</span>)}
-                {step === 2 && budgets.map((budget, i) => <span key={budget}>{choice(['0–200 kr', '200–500 kr', '500–1000 kr', '1000+ kr'][i], answers.budget === budget, () => change({ budget }))}</span>)}
+                {step === 2 && budgets.map((budget, i) => <span key={budget}>{choice(['200 kr', '500 kr', '1000 kr', 'Över 1000 kr'][i], answers.budget === budget, () => change({ budget }))}</span>)}
                 {step === 3 && <>{choice('Ja', answers.hasAllergies === true, () => change({ hasAllergies: true }))}{choice('Nej', answers.hasAllergies === false, () => change({ hasAllergies: false, allergens: [] }))}</>}
             </div>
             {step === 4 && <><div className="flow-choices">{(['gluten', 'laktos', 'vegetariskt', 'nötter', 'skaldjur'] as const).map((value, i) => <span key={value}>{choice(['Gluten', 'Laktos', 'Vegetariskt', 'Nötter', 'Skaldjur'][i], answers.allergens.includes(value), () => change({ allergens: answers.allergens.includes(value) ? answers.allergens.filter(a => a !== value) : [...answers.allergens, value] }))}</span>)}</div><p className="flow-warning">{warning}</p></>}
