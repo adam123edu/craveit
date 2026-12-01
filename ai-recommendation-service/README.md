@@ -59,7 +59,7 @@ The service has no database of its own. All restaurant data comes from the Resta
 
 1. **Fetch candidates.** The service calls the Restaurant Service search endpoint with the city and maximum price. At the highest budget, a search in Stockholm can return close to 50 restaurants and over 1,600 dishes.
 2. **Return early if empty.** If no restaurants match, an empty result is returned and the AI provider is never called.
-3. **Limit the prompt.** Only the 20 highest-rated restaurants are sent, with at most 10 dishes each, the cheapest ones. Cost grows with prompt size, and the provider has an upper limit, so sending everything is not an option.
+3. **Limit the prompt.** Only the 20 highest-rated restaurants are sent, with at most 10 dishes each, picked at even intervals from cheapest to most expensive so the AI sees small dishes, main courses and desserts. Cost grows with prompt size, and the provider has an upper limit, so sending everything is not an option.
 4. **Build the prompt.** The prompt contains the restaurant and dish list with IDs, the user's wish, allergens and dietary choices, and a set of rules: use only items from the list, pick at most five, do not rank them.
 5. **Ask the AI.** If the answer is not valid JSON, one retry is made. After two failed attempts the service falls back.
 6. **Validate the answer.** Every restaurant ID in the response is looked up in the list that was sent. Anything the AI invented is discarded. The same applies to dish IDs: a dish that does not belong to that restaurant is filtered out.
@@ -149,6 +149,7 @@ A failing AI provider does not produce an error status. The user still gets rest
 | AI answers in the wrong format | One retry, then fallback |
 | AI returns an empty list | Empty result, this is a valid answer |
 | AI picks a restaurant but no dishes | All dishes sent for that restaurant are returned, at most 10 |
+| AI picks only dishes that do not exist | Same as above, so a card is never shown without dishes |
 | AI invents restaurants or dishes | Those entries are discarded |
 
 The prompt asks the AI to pick at most five restaurants, but the code does not enforce it. The frontend shows three.
