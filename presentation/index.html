@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CraveIt - Slutpresentation</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="presentation" aria-label="CraveIt slutpresentation">
+    <section class="slide" data-speaker="Katja">
+      <header class="slide-header">
+        <div class="title-group"><p class="eyebrow">Katja</p><h1>CraveIt – Produktvision, Product Owner &amp; Frontend</h1></div>
+        <div class="brand"><img class="brand-mark" src="assets/craveit-mark.svg" alt=""><strong>CraveIt</strong></div>
+      </header>
+      <div class="content katja-combined">
+        <article class="panel">
+          <h2>Produktidé och vision</h2>
+          <ul class="katja-points">
+            <li>CraveIt är en restaurangapplikation som ska hjälpa användaren att snabbt hitta något att äta utifrån vad man är sugen på, stad och budget.</li>
+            <li>Användaren ska slippa söka manuellt på Google, jämföra flera restauranger och klicka mellan olika webbplatser.</li>
+            <li>Man ska kunna beskriva vad man är sugen på, exempelvis "Jag är sugen på något starkt", och få relevanta restaurangförslag.</li>
+            <li>Målet är en enkel och personlig restaurangsökning.</li>
+          </ul>
+        </article>
+        <article class="panel accent-panel">
+          <h2>Product Owner</h2>
+          <ul class="katja-points">
+            <li>Jag har varit Product Owner under hela projektet och även arbetat som frontendutvecklare.</li>
+            <li>Som Product Owner har jag arbetat med produktvisionen, prioriteringar och backloggen.</li>
+          </ul>
+        </article>
+        <article class="panel">
+          <h2>Frontend och användarupplevelse</h2>
+          <ul class="katja-points">
+            <li>Frontend har utformats med användarupplevelsen i fokus.</li>
+            <li>Konceptet är "Klick, klick, klick – klart!".</li>
+            <li>Vi har skapat ett stegvis sökflöde där användaren får en fråga i taget.</li>
+            <li>Användaren väljer bland annat stad, budget och allergier eller kostval.</li>
+            <li>Designen ska vara enkel, tydlig och intuitiv.</li>
+          </ul>
+        </article>
+        <article class="panel accent-panel">
+          <h2>Beställarmöten och kommunikation</h2>
+          <ul class="katja-points">
+            <li>Vi har haft regelbundna möten med beställaren Lars.</li>
+            <li>Under mötena har vi presenterat vårt arbete och fått feedback.</li>
+            <li>Vi har diskuterat prioriteringar och nya önskemål.</li>
+            <li>Vi har ibland behövt förklara tekniska lösningar på ett enklare sätt.</li>
+            <li>Vi har även presenterat och diskuterat ett budgetförslag.</li>
+          </ul>
+        </article>
+      </div>
+      <footer class="slide-footer">CRAVEIT &nbsp;/&nbsp; PRODUKTVISION, PRODUCT OWNER, FRONTEND &amp; BESTÄLLARMÖTEN</footer>
+    </section>
+
+    <section class="slide" data-speaker="Catherine">
+      <header class="slide-header">
+        <div class="title-group"><p class="eyebrow">Catherine</p><h1>Budget &amp; Burndown</h1></div>
+        <div class="brand"><img class="brand-mark" src="assets/craveit-mark.svg" alt=""><strong>CraveIt</strong></div>
+      </header>
+      <div class="budget-layout">
+        <div class="budget-tables">
+          <article class="panel">
+            <h2>Planned Budget</h2>
+            <table class="data-table planned-table">
+              <tbody>
+                <tr><td>Sprint 0 – Planning</td><td>92 h</td><td>46,000 SEK</td></tr>
+                <tr><td>Backend and Database</td><td>105 h</td><td>52,500 SEK</td></tr>
+                <tr><td>Frontend – React</td><td>65 h</td><td>32,500 SEK</td></tr>
+                <tr><td>AI Integration</td><td>50 h</td><td>25,000 SEK</td></tr>
+                <tr><td>Keycloak &amp; Security</td><td>40 h</td><td>20,000 SEK</td></tr>
+                <tr><td>Testing, CI/CD &amp; Deployment</td><td>65 h</td><td>32,500 SEK</td></tr>
+                <tr><td>Integration, Documentation &amp; Demo</td><td>45 h</td><td>22,500 SEK</td></tr>
+                <tr><td>Scrum Meetings (Sprint 1–4)</td><td>70 h</td><td>35,000 SEK</td></tr>
+                <tr><td>Maintenance – Sprint 4</td><td>40 h</td><td>20,000 SEK</td></tr>
+              </tbody>
+              <tfoot><tr><th>Total (Planned)</th><th>572 h</th><th>286,000 SEK</th></tr></tfoot>
+            </table>
+          </article>
+          <article class="panel">
+            <h2>Actual Budget Outcome</h2>
+            <table class="data-table actual-table">
+              <thead><tr><th>Category</th><th>Planned (h)</th><th>Actual (h)</th><th>Variance (h)</th><th>Variance (SEK)</th></tr></thead>
+              <tbody>
+                <tr><td>Sprint 0 – Planning</td><td>92</td><td>92</td><td>0</td><td>0 SEK</td></tr>
+                <tr><td>Backend and Database</td><td>105</td><td>72,75</td><td class="good">-32,25</td><td class="good">-16,125 SEK</td></tr>
+                <tr><td>Frontend – React</td><td>65</td><td>74</td><td class="over">+9</td><td class="over">+4,500 SEK</td></tr>
+                <tr><td>AI Integration</td><td>50</td><td>61,50</td><td class="over">+11,50</td><td class="over">+5,750 SEK</td></tr>
+                <tr><td>Keycloak &amp; Security</td><td>40</td><td>23,25</td><td class="good">-16,75</td><td class="good">-8,375 SEK</td></tr>
+                <tr><td>Testing, CI/CD &amp; Deployment</td><td>65</td><td>64,33</td><td class="good">-0,67</td><td class="good">-333 SEK</td></tr>
+                <tr><td>Integration, Documentation &amp; Demo</td><td>45</td><td>44</td><td>-1</td><td>-500 SEK</td></tr>
+                <tr><td>Scrum Meetings (Sprint 1–4)</td><td>70</td><td>70</td><td>0</td><td>0 SEK</td></tr>
+                <tr><td>Maintenance – Sprint 4</td><td>40</td><td>40</td><td>0</td><td>0 SEK</td></tr>
+              </tbody>
+              <tfoot><tr><th>Total (Actual)</th><th>572</th><th>541,83</th><th>-30,17 h</th><th>-15,083 SEK</th></tr></tfoot>
+            </table>
+          </article>
+        </div>
+        <div class="burndown-grid">
+          <article class="panel chart-card"><img src="assets/charts/sprint1.png" alt="Burndown-diagram Sprint 1"></article>
+          <article class="panel chart-card"><img src="assets/charts/sprint2.png" alt="Burndown-diagram Sprint 2"></article>
+          <article class="panel chart-card"><img src="assets/charts/sprint3.png" alt="Burndown-diagram Sprint 3"></article>
+          <article class="panel chart-card"><img src="assets/charts/sprint4.png" alt="Burndown-diagram Sprint 4"></article>
+        </div>
+      </div>
+      <div class="budget-summary">
+        <article class="panel"><span>Budget Variance</span><strong>–5.27 %</strong><small>Under budget</small><strong>15,083 SEK</strong><small>Below planned cost</small></article>
+        <article class="panel"><strong>Burndown</strong><small>Grey line = planned &nbsp;|&nbsp; Purple line = work left &nbsp;|&nbsp; Up = new tasks</small></article>
+        <article class="panel"><strong>Budget</strong><small>500 SEK/hour &nbsp;|&nbsp; Frontend &amp; AI above estimate &nbsp;|&nbsp; Backend &amp; security below estimate</small></article>
+      </div>
+      <footer class="slide-footer">CRAVEIT &nbsp;/&nbsp; BUDGET &amp; BURNDOWN</footer>
+    </section>
+
+    <section class="slide" data-speaker="Catherine">
+      <header class="slide-header">
+        <div class="title-group"><p class="eyebrow">Catherine</p><h1>From Restaurant Data to Visual Recommendations</h1></div>
+        <div class="brand"><img class="brand-mark" src="assets/craveit-mark.svg" alt=""><strong>CraveIt</strong></div>
+      </header>
+      <div class="recommend-layout">
+        <div class="recommend-left">
+          <article class="panel technical-decision">
+            <h2><span class="decision-icon">▧</span>Technical Decision</h2>
+            <p>Image URLs instead of storing image files.</p>
+            <div class="ticket-list"><span>CRAVE-108</span><span>CRAVE-117</span><span>CRAVE-118</span><span>CRAVE-120</span></div>
+          </article>
+          <div class="stats-grid">
+            <article class="panel"><span class="stat-icon">♨</span><strong>89</strong><span>Restaurants</span></article>
+            <article class="panel"><span class="stat-icon">♧</span><strong>3,183</strong><span>Dishes</span></article>
+            <article class="panel"><span class="stat-icon">★</span><strong>4.2</strong><span>Average Ratings</span></article>
+            <article class="panel"><span class="stat-icon">▧</span><strong>3,183</strong><span>Images</span></article>
+          </div>
+          <article class="panel implementation">
+            <h2>My Implementation</h2>
+            <div class="implementation-row"><span class="impl-icon">⌕</span><b>Research &amp; SQL Seed Data</b><span>Collected restaurant and menu data (Stockholm &amp; Uppsala).</span><em>SQL</em></div>
+            <div class="implementation-row"><span class="impl-icon">▱</span><b>MySQL Database</b><span>Structured data with image URLs and average ratings.</span><em>SQL</em></div>
+            <div class="implementation-row"><span class="impl-icon">☁</span><b>Railway Deployment</b><span>Hosted the MySQL database for the project.</span><em>Railway</em></div>
+            <div class="implementation-row"><span class="impl-icon">&lt;/&gt;</span><b>Restaurant Service – Entities, DTOs &amp; Mappers</b><span>Added imageUrl and updated data flow in the backend.</span><em>Java &nbsp; DTO &nbsp; Mapper</em></div>
+            <div class="implementation-row"><span class="impl-icon">◎</span><b>AI Recommendation Service</b><span>Adapted DTOs and responses to include image URLs.</span><em>Java</em></div>
+            <div class="implementation-row"><span class="impl-icon">▣</span><b>React Frontend</b><span>Displayed restaurant and dish images in the UI.</span><em>React</em></div>
+            <div class="implementation-row"><span class="impl-icon">⚗</span><b>Tests</b><span>Updated and added tests for the changed models and mapping.</span><em>Test</em></div>
+          </article>
+        </div>
+        <div class="recommend-right">
+          <article class="panel recommendation-preview">
+            <div class="preview-toolbar"><span>CraveIt</span><span>Theme &nbsp; Dark</span><span>Log in</span></div>
+            <h2>Your restaurant recommendations</h2>
+            <p>Based on your cravings in Stockholm · Budget: up to 300 SEK</p>
+            <div class="restaurant-cards">
+              <article><img src="assets/food/sushi.png" alt=""><b>Aspa Sushi</b><small>Sushi, Japanese</small><span>★ &nbsp;4.3</span><i>➜</i></article>
+              <article><img src="assets/food/burger.png" alt=""><b>Burgers &amp; More</b><small>Burgers, American</small><span>★ &nbsp;4.1</span><i>➜</i></article>
+              <article><img src="assets/food/pasta.png" alt=""><b>La Piazza</b><small>Italian</small><span>★ &nbsp;4.2</span><i>➜</i></article>
+            </div>
+          </article>
+          <article class="panel code-window">
+            <div class="code-title"><span>TS</span><b>imageSupport.ts</b></div>
+            <pre class="numbered-code"><code><span>function selectResultImages(matchedDishes: string[]) {</span>
+<span>  const usedImages = new Set&lt;string&gt;();</span>
+<span>  return matchedDishes.map(dish =&gt; {</span>
+<span>    const group = imageGroups.find(group =&gt;</span>
+<span>      group.pattern.test(dish)</span>
+<span>    );</span>
+<span>    const candidates = group?.images ?? restaurantImages;</span>
+<span>    const selected = candidates.find(image =&gt;</span>
+<span>      !usedImages.has(image)</span>
+<span>    );</span>
+<span>    if (selected) usedImages.add(selected);</span>
+<span>    return selected ?? undefined;</span>
+<span>  });</span>
+<span>}</span></code></pre>
+          </article>
+        </div>
+      </div>
+      <footer class="slide-footer">CRAVEIT &nbsp;/&nbsp; RESTAURANGDATA</footer>
+    </section>
+
+    <section class="slide" data-speaker="Gabriel">
+      <header class="slide-header">
+        <div class="title-group"><p class="eyebrow">Gabriel</p><h1>Definition of Done</h1></div>
+        <div class="brand"><img class="brand-mark" src="assets/craveit-mark.svg" alt=""><strong>CraveIt</strong></div>
+      </header>
+      <div class="dod-layout">
+        <article class="panel checklist-panel">
+          <div class="checklist-content">
+            <h2>Definition of Done</h2>
+            <p>En story är klar när:</p>
+            <ul class="checklist">
+              <li>Alla acceptance criteria är uppfyllda.</li>
+              <li>Funktionaliteten är implementerad och fungerar enligt kraven.</li>
+              <li>Koden följer projektets kodstandard och struktur.</li>
+              <li>Relevanta tester är skrivna och godkända.</li>
+              <li>GitHub Actions (CI) körs utan fel.</li>
+              <li>Koden har granskats och godkänts av minst en annan gruppmedlem.</li>
+              <li>Pull Request är mergad till main.</li>
+              <li>Dokumentationen är uppdaterad vid behov.</li>
+              <li>Funktionaliteten har verifierats och eventuella kritiska buggar är åtgärdade.</li>
+              <li>Jira-ärendet är uppdaterat till Done.</li>
+            </ul>
+          </div>
+        </article>
+        <div class="dod-points">
+          <article class="panel"><span>1</span><div><h2>Brett skriven</h2><p>Medvetet bred från början, så den täckte i princip allt</p></div></article>
+          <article class="panel"><span>2</span><div><h2>Oförändrad</h2><p>Ändrades inte under projektets gång</p></div></article>
+          <article class="panel"><span>3</span><div><h2>Större projekt</h2><p>Hade säkert ändrats i ett längre projekt</p></div></article>
+        </div>
+      </div>
+      <footer class="slide-footer">CRAVEIT &nbsp;/&nbsp; DEFINITION OF DONE</footer>
+    </section>
+
+    <section class="slide" data-speaker="Gabriel">
+      <header class="slide-header">
+        <div class="title-group"><p class="eyebrow">Gabriel</p><h1>Inloggning med Keycloak</h1></div>
+        <div class="brand"><img class="brand-mark" src="assets/craveit-mark.svg" alt=""><strong>CraveIt</strong></div>
+      </header>
+      <div class="keycloak-layout">
+        <article class="panel login-panel">
+          <h2>Inloggningen i drift</h2>
+          <img src="assets/keycloak-login.png" alt="Keycloak-inloggningsskärm för CraveIt">
+          <code>…up.railway.app/realms/craveit</code>
+        </article>
+        <article class="panel access-panel">
+          <h2>Vem får göra vad</h2>
+          <pre><code class="syntax-highlight">25  .authorizeHttpRequests(auth -&gt; auth
+26    // Hälsokontrollen är öppen, så att frontend kan visa om tjänsten lever
+27    .requestMatchers(HttpMethod.GET, "/health").permitAll()
+28    // Sökningen fungerar utan inloggning
+29    .requestMatchers(HttpMethod.GET, "/api/restaurants/**").permitAll()
+30    .requestMatchers(HttpMethod.GET, "/api/dishes", "/api/dishes/{id}").permitAll()
+31    // Allt annat kräver en giltig token, annars 401 (Unauthorized)
+32    .anyRequest().authenticated()
+33    // Token kontrolleras mot Keycloak, med issuer-uri i application.yaml
+34    .oauth2ResourceServer(oauth -&gt; oauth.jwt(Customizer.withDefaults()))</code></pre>
+          <div class="line-callouts"><span>Öppet utan inloggning</span><span>Allt annat kräver token, annars 401</span><span>Token kollas mot Keycloak</span></div>
+        </article>
+        <article class="panel cors-panel">
+          <h2>CORS: bara vår frontend släpps igenom</h2>
+          <pre><code class="syntax-highlight">44  @Bean
+45  CorsConfigurationSource corsConfigurationSource(@Value("${app.frontend-url}") String frontendUrl) {
+46      CorsConfiguration config = new CorsConfiguration();
+47      config.setAllowedOrigins(List.of(frontendUrl));
+48      // Frontenden behöver bara läsa, därför bara GET
+49      config.setAllowedMethods(List.of("GET"));
+50      config.setAllowedHeaders(List.of("Authorization", "Content-Type"));</code></pre>
+          <span class="cors-callout">Bara vår frontends adress</span>
+        </article>
+        <div class="auth-flow">
+          <article class="panel"><b>1</b><strong>Logga in</strong><span>Keycloak på Railway</span></article><i>→</i>
+          <article class="panel"><b>2</b><strong>Token tillbaka</strong><span>Frontend på Render</span></article><i>→</i>
+          <article class="panel"><b>3</b><strong>AI-sökning</strong><span>Token skickas med</span></article><i>→</i>
+          <article class="panel"><b>4</b><strong>Kontroll</strong><span>AI-tjänsten kollar</span></article>
+        </div>
+      </div>
+      <footer class="slide-footer">CRAVEIT &nbsp;/&nbsp; KEYCLOAK</footer>
+    </section>
+
+    <section class="slide" data-speaker="Anna">
+      <header class="slide-header">
+        <div class="title-group"><p class="eyebrow">Anna · Arkitektur &amp; backend</p><h1>Systemarkitektur</h1><p class="subtitle">Två mikrotjänster med separata ansvarsområden</p></div>
+        <div class="brand"><img class="brand-mark" src="assets/craveit-mark.svg" alt=""><strong>CraveIt</strong></div>
+      </header>
+      <div class="architecture-layout">
+        <article class="panel system-diagram">
+          <svg class="connectors" viewBox="0 0 900 600" aria-hidden="true">
+            <defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#e69ae6"/></marker><marker id="arrow-start" markerWidth="6" markerHeight="6" refX="1" refY="3" markerUnits="userSpaceOnUse" orient="auto"><path d="M6 0 L0 3 L6 6Z" fill="#e69ae6"/></marker></defs>
+            <path d="M351 124 L198 242" marker-end="url(#arrow)"/><path d="M450 124 L603 242" marker-end="url(#arrow)"/>
+            <path d="M505 72 L593 72" marker-start="url(#arrow-start)" marker-end="url(#arrow)"/>
+            <path d="M693 112 L693 152" marker-end="url(#arrow)"/><path d="M413 300 L343 300" marker-end="url(#arrow)"/>
+            <path d="M180 358 L180 446" marker-end="url(#arrow)"/><path d="M603 358 L603 446" marker-start="url(#arrow-start)" marker-end="url(#arrow)"/>
+            <text x="155" y="226" text-anchor="middle">REST API</text><text x="535" y="226" text-anchor="middle">REST API</text><text x="378" y="241" text-anchor="middle">REST API</text><text x="620" y="395">Prompt / svar</text>
+          </svg>
+          <div class="diagram-node frontend-node">React Frontend</div>
+          <div class="diagram-node keycloak-node">Keycloak</div>
+          <div class="diagram-node postgres-node">PostgreSQL</div>
+          <div class="diagram-node restaurant-node">Restaurant Service</div>
+          <div class="diagram-node ai-node">AI Recommendation<br>Service</div>
+          <div class="diagram-node mysql-node">MySQL</div>
+          <div class="diagram-node llm-node">1min.ai · LLM</div>
+        </article>
+        <article class="panel system-details">
+          <div><h2>Frontend</h2><p>Användargränssnitt</p></div>
+          <div><h2>Restaurant Service</h2><p>Hämtning och filtrering av data</p></div>
+          <div><h2>AI Recommendation Service</h2><p>Personliga rekommendationer</p></div>
+          <div><h2>MySQL</h2><p>Lagring av restauranger och maträtter</p></div>
+          <div><h2>Keycloak</h2><p>Autentisering och auktorisering</p></div>
+          <div><h2>PostgreSQL</h2><p>Databas för Keycloak</p></div>
+          <div><h2>1min.ai</h2><p>Extern AI-leverantör</p></div>
+        </article>
+      </div>
+      <footer class="slide-footer">CRAVEIT &nbsp;/&nbsp; ARKITEKTUR &amp; BACKEND</footer>
+    </section>
+
+    <section class="slide" data-speaker="Anna">
+      <header class="slide-header">
+        <div class="title-group"><p class="eyebrow">Anna · Arkitektur &amp; backend</p><h1>Hosting och deployment</h1></div>
+        <div class="brand"><img class="brand-mark" src="assets/craveit-mark.svg" alt=""><strong>CraveIt</strong></div>
+      </header>
+      <div class="hosting-layout">
+        <article class="panel host-card render-card">
+          <h2>Render</h2>
+          <div class="host-map render-map">
+            <svg viewBox="0 0 1000 203.2" aria-hidden="true"><defs><marker id="host-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#e69ae6"/></marker></defs><path d="M500 83.15 L250 120.05" marker-end="url(#host-arrow)"/><path d="M500 83.15 L750 120.05" marker-end="url(#host-arrow)"/><path d="M490 166.62 L510 166.62" marker-end="url(#host-arrow)"/></svg>
+            <span class="host-node frontend-service">Frontend</span><span class="host-node ai-service">AI Recommendation Service</span><span class="host-node restaurant-service">Restaurant Service</span>
+          </div>
+          <p>Static Site · Docker för backend<br>GitHub-integration · Auto-Deploy</p>
+        </article>
+        <article class="panel host-card railway-card">
+          <h2>Railway</h2>
+          <div class="host-map railway-map">
+            <svg viewBox="0 0 1000 203.2" aria-hidden="true"><defs><marker id="rail-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#e69ae6"/></marker></defs><path d="M490 36.58 L510 36.58" marker-end="url(#rail-arrow)"/></svg>
+            <span class="host-node keycloak-service">Keycloak</span><span class="host-node postgres-service">PostgreSQL</span><span class="host-node mysql-service">MySQL</span>
+          </div>
+          <p>Persistent datalagring · Autentisering<br>Manuell import av SQL-data</p>
+        </article>
+        <svg class="deployment-links" viewBox="0 0 1000 394" aria-hidden="true">
+          <defs>
+            <marker id="deploy-arrow-end" markerWidth="6" markerHeight="6" refX="5" refY="3" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#e69ae6"/></marker>
+            <marker id="deploy-arrow-start" markerWidth="6" markerHeight="6" refX="1" refY="3" markerUnits="userSpaceOnUse" orient="auto"><path d="M6 0 L0 3 L6 6Z" fill="#e69ae6"/></marker>
+          </defs>
+          <path class="deployment-arrow" d="M351 58 L518 58" marker-start="url(#deploy-arrow-start)" marker-end="url(#deploy-arrow-end)"/>
+          <path class="deployment-arrow" d="M482 118 L634 118" marker-end="url(#deploy-arrow-end)"/>
+        </svg>
+        <article class="panel cicd-card">
+          <h2>CI/CD · GitHub Actions + Render Auto-Deploy</h2>
+          <div class="pipeline"><span>Pull Request</span><i>→</i><span>Code Review</span><i>→</i><span>CI: Build &amp; Tests</span><i>→</i><span>Merge to main</span><i>→</i><span>Render Auto-Deploy</span></div>
+          <p>Utmaningar: miljövariabler · CORS · databasanslutningar · Keycloak · hostingkostnader</p>
+        </article>
+      </div>
+      <footer class="slide-footer">CRAVEIT &nbsp;/&nbsp; ARKITEKTUR &amp; BACKEND</footer>
+    </section>
+
+    <section class="slide" data-speaker="Anna">
+      <header class="slide-header">
+        <div class="title-group"><p class="eyebrow">Anna · Arkitektur &amp; backend</p><h1>Backend och filtrering</h1></div>
+        <div class="brand"><img class="brand-mark" src="assets/craveit-mark.svg" alt=""><strong>CraveIt</strong></div>
+      </header>
+      <div class="backend-layout">
+        <article class="panel code-card">
+          <h2>DishRepository.java</h2>
+          <pre><code class="syntax-highlight">@EntityGraph(attributePaths = "restaurant")
+@Query("""
+    SELECT d FROM Dish d
+    WHERE LOWER(d.restaurant.city) = LOWER(:city)
+      AND d.price &lt;= :maxPrice
+    """)
+List&lt;Dish&gt; findByCityAndMaxPrice(
+    @Param("city") String city,
+    @Param("maxPrice") BigDecimal maxPrice
+);</code></pre>
+          <p>Stadsfilter &nbsp;·&nbsp; Prisfilter</p>
+        </article>
+        <article class="panel code-card">
+          <h2>RestaurantController.java</h2>
+          <pre><code class="syntax-highlight">@GetMapping("/search")
+public List&lt;RestaurantSearchResponse&gt;
+searchRestaurants(
+    @RequestParam String city,
+    @RequestParam BigDecimal maxPrice
+) {
+    return restaurantService
+        .searchRestaurants(city, maxPrice);
+}</code></pre>
+          <p>Två obligatoriska parametrar</p>
+        </article>
+      </div>
+      <div class="endpoint panel">GET /api/restaurants/search?city=Stockholm&amp;maxPrice=200</div>
+      <div class="request-flow"><span>Frontend</span><i>→</i><span>Controller</span><i>→</i><span>Service</span><i>→</i><span>Repository</span><i>→</i><span>MySQL</span></div>
+      <p class="benefits">Förutsägbara resultat &nbsp;·&nbsp; Mindre data till AI:n &nbsp;·&nbsp; Möjlig besparing av AI-credits</p>
+      <footer class="slide-footer">CRAVEIT &nbsp;/&nbsp; ARKITEKTUR &amp; BACKEND</footer>
+    </section>
+
+    <section class="slide" data-speaker="Adam">
+      <header class="slide-header">
+        <div class="title-group"><p class="eyebrow">Adam</p><h1>AI-rekommendationen: att kunna lita på svaret</h1></div>
+        <div class="brand"><img class="brand-mark" src="assets/craveit-mark.svg" alt=""><strong>CraveIt</strong></div>
+      </header>
+      <div class="adam-trust-layout">
+        <div class="adam-trust-left">
+          <article class="panel adam-step adam-rules">
+            <h2><span class="step-number">1</span> Styra <code>(buildPrompt)</code></h2>
+            <pre><code class="syntax-highlight">Regler:
+- Använd BARA restauranger och rätter ur listan nedan. Hitta aldrig på egna.
+- Allergener: ... Påstå aldrig att en rätt är fri från ett allergen.
+- Svara ENDAST med JSON, utan förklaringar och utan kodblock, i exakt detta format:
+{"recommendations":[{"restaurantId":1,"dishIds":[10,11],"reason":"kort motivering på svenska"}]}</code></pre>
+          </article>
+          <article class="panel adam-search-flow">
+            <h2>Så går en sökning till</h2>
+            <ol>
+              <li>Restaurant Service filtrerar på stad och maxpris</li>
+              <li><code>limitForPrompt</code>: högst 20 restauranger × 10 rätter</li>
+              <li><code>buildPrompt</code>: vår data + reglerna</li>
+              <li><code>aiClient.ask</code>: frågan går till 1min.ai</li>
+              <li><code>parse</code>: svaret läses och kontrolleras</li>
+              <li>Sortering på betyg → korten i appen</li>
+            </ol>
+          </article>
+        </div>
+        <div class="adam-trust-right">
+          <article class="panel adam-step adam-retry">
+            <h2><span class="step-number">2</span> Fråga igen vid fel <code>(pickWithAi)</code></h2>
+            <pre><code class="syntax-highlight">List&lt;RestaurantSearchResponse&gt; forPrompt = limitForPrompt(restaurants);
+String prompt = buildPrompt(request, forPrompt);
+
+for (int attempt = 1; attempt &lt;= MAX_ATTEMPTS; attempt++) {
+    String answer = aiClient.ask(prompt);
+    try {
+        return parse(answer, forPrompt);
+    } catch (IllegalArgumentException e) {
+        log.warn("AI:s svar hade fel format (försök {}): {}",
+                 attempt, e.getMessage());
+    }
+}
+throw new AiClientException("AI-tjänsten svarade inte i rätt format");</code></pre>
+          </article>
+          <div class="adam-step-connector" aria-hidden="true">↓</div>
+          <article class="panel adam-step adam-validate">
+            <h2><span class="step-number">3</span> Kontrollera <code>(parse)</code></h2>
+            <pre><code class="syntax-highlight">for (AiPick pick : picks.recommendations()) {
+    Optional&lt;RestaurantSearchResponse&gt; found = restaurants.stream()
+        .filter(r -&gt; r.id().equals(pick.restaurantId()))
+        .findFirst();
+    if (found.isEmpty()) {
+        continue;
+    }
+    ...
+}</code></pre>
+          </article>
+        </div>
+      </div>
+      <footer class="slide-footer">CRAVEIT &nbsp;/&nbsp; AI &amp; REKOMMENDATIONER</footer>
+    </section>
+    <section class="slide" data-speaker="Adam">
+      <header class="slide-header">
+        <div class="title-group"><p class="eyebrow">Adam</p><h1>Varje tecken kostar</h1></div>
+        <div class="brand"><img class="brand-mark" src="assets/craveit-mark.svg" alt=""><strong>CraveIt</strong></div>
+      </header>
+      <div class="adam-cost-layout">
+        <article class="panel adam-limits">
+          <h2 class="adam-kicker">BEGRÄNSNINGEN</h2>
+          <div class="adam-metrics">
+            <div><strong>1 338</strong><span>rätter (Stockholm, max 280 kr)</span></div>
+            <div><strong>20 × 10</strong><span>som skickas till AI:n</span></div>
+            <div><strong>≈ 8 000</strong><span>credits per sökning</span></div>
+          </div>
+          <div class="limit-code">
+            <span>limitForPrompt</span>
+            <pre><code class="syntax-highlight">private static final int MAX_RESTAURANTS_TO_AI = 20;
+private static final int MAX_DISHES_PER_RESTAURANT = 10;</code></pre>
+          </div>
+        </article>
+        <article class="panel adam-decision">
+          <h2 class="adam-kicker">BESLUTET</h2>
+          <h3>Inte låst vid en leverantör</h3>
+          <div class="provider-map">
+            <svg viewBox="0 0 600 270" aria-hidden="true">
+              <defs><marker id="provider-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#e69ae6"/></marker></defs>
+              <path d="M300 92 L150 180" marker-end="url(#provider-arrow)"/>
+              <path d="M300 92 L450 180" marker-end="url(#provider-arrow)"/>
+            </svg>
+            <div class="provider-node provider-interface"><strong>AiClient</strong><span>(ett interface)</span></div>
+            <div class="provider-node provider-active"><strong>OneMinAiClient</strong><span>i drift</span></div>
+            <div class="provider-node provider-alternative"><strong>OpenRouter</strong><span>möjligt byte</span></div>
+          </div>
+          <div class="provider-notes">
+            <p><strong>1min.ai:</strong> gratis att komma igång</p>
+            <p><strong>Tester med låtsas-AI:</strong> 0 credits i CI</p>
+          </div>
+        </article>
+      </div>
+      <footer class="slide-footer">CRAVEIT &nbsp;/&nbsp; AI &amp; REKOMMENDATIONER</footer>
+    </section>
+  </main>
+  <button class="nav prev" id="prev" aria-label="Föregående slide">‹</button>
+  <button class="nav next" id="next" aria-label="Nästa slide">›</button>
+  <button class="fullscreen" id="fullscreen" aria-label="Helskärm">Helskärm</button>
+  <div class="progress" id="progress"></div>
+  <script src="app.js"></script>
+</body>
+</html>
