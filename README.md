@@ -287,11 +287,11 @@ Users should always confirm ingredients and allergens directly with the restaura
 
 CraveIT was built by a team of five over four sprints in the Agile Java Developer program at Edugrade, using Scrum, Jira and pull requests with code review.
 
-- Anna Chulkova
-- Adam Chartoi – AI Recommendation Service: recommendation endpoint, `AiClient` abstraction and 1min.ai client, AI ranking, client for the Restaurant Service, prompt size limits, fallback handling and the evaluation behind the choice of AI provider
-- Catherine Peralta
-- Gabriel Quinones
-- Katja Sobredo
+- Anna Chulkova ([achulkova](https://github.com/achulkova))
+- Adam Chartoi ([adam123edu](https://github.com/adam123edu)) – AI Recommendation Service: recommendation endpoint, `AiClient` abstraction and 1min.ai client, AI ranking, client for the Restaurant Service, prompt size limits, fallback handling and the evaluation behind the choice of AI provider
+- Catherine Peralta ([cathycperalta](https://github.com/cathycperalta))
+- Gabriel Quinones ([geku12](https://github.com/geku12))
+- Katia Sobredo ([Katiasobredo890-prog](https://github.com/Katiasobredo890-prog))
 
 The original repository is maintained by the team; this is a public copy with full commit history.
 
