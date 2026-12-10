@@ -282,4 +282,16 @@ Users should always confirm ingredients and allergens directly with the restaura
 - [Sprint Documentation](docs/sprintar/)
 - [Group Reflection](docs/gruppreflektion.md)
 - [Maintenance Plan](docs/forvaltningsplan.md)
-- [Requirements](requirements.md)
+
+## Team
+
+CraveIT was built by a team of five over four sprints in the Agile Java Developer program at Edugrade, using Scrum, Jira and pull requests with code review.
+
+- Anna Chulkova
+- Adam Chartoi – AI Recommendation Service: recommendation endpoint, `AiClient` abstraction and 1min.ai client, AI ranking, client for the Restaurant Service, prompt size limits, fallback handling and the evaluation behind the choice of AI provider
+- Catherine Peralta
+- Gabriel Quinones
+- Katja Sobredo
+
+The original repository is maintained by the team; this is a public copy with full commit history.
+
